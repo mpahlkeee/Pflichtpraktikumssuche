@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="alert alert-warning" role="alert">
+    <h1 class="h4">Seite nicht gefunden</h1>
+    <p class="mb-3">
+        {% if fehler.description %}
+            {{ fehler.description }}
+        {% else %}
+            Die angeforderte Seite existiert nicht.
+        {% endif %}
+    </p>
+    <a class="btn btn-primary" href="{{ url_for('praktika') }}">
+        Zur Praktikumsübersicht
+    </a>
+</div>
+
+{% endblock %}

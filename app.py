@@ -21,7 +21,7 @@ from werkzeug.security import (
 )
 
 from db import db
-from models import Category, User, Company
+from models import Category, User, Company, Internship
 from values import CATEGORIES, Role
 from forms import (
     AnzeigeForm,
@@ -100,7 +100,28 @@ def index():
 @app.route("/praktika")
 def praktika():
 
-    return render_template("praktika.html")
+    anzeigen = db.session.execute(
+        db.select(Internship).order_by(Internship.id.desc())
+    ).scalars().all()
+
+    return render_template("praktika.html", anzeigen=anzeigen)
+
+
+@app.route("/praktikum/<int:anzeige_id>")
+def praktikum_detail(anzeige_id):
+
+    anzeige = db.session.get(Internship, anzeige_id)
+
+    if anzeige is None:
+        abort(404, description="Das gesuchte Praktikum wurde nicht gefunden.")
+
+    return render_template("praktikum_detail.html", anzeige=anzeige)
+
+
+@app.errorhandler(404)
+def nicht_gefunden(error):
+
+    return render_template("404.html", fehler=error), 404
 
 
 @app.route("/favoriten")

@@ -37,19 +37,31 @@ Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-
 
 ## Vertical Feature Ownership
 
-[First, briefly describe the vertical feature(s) that you owned.
+## Praktikumsdetailseite
 
-Next, provide a **step-by-step walkthrough** of owned vertical feature(s) that examiner can follow in app. Ensure this matches actually implemented functionality.
+Ich war für die Implementierung der Praktikumsdetailseite verantwortlich. Das Feature ermöglicht es Nutzer*innen, ein einzelnes Praktikum aus der Praktikumsübersicht auszuwählen und anschließend alle relevanten Informationen zur jeweiligen Praktikumsanzeige einzusehen.
 
-**In addition**, supply ample proof of ownership, primarily through exemplary git commit traces. For every vertical feature you owned, maintain a table like this.]
+Die Implementierung umfasst sowohl das Backend mit Flask und den Datenbankzugriff als auch die Darstellung im Frontend mithilfe von Jinja2-Templates. Zusätzlich wurden die Verlinkung von der Praktikumsübersicht zur Detailseite und eine Fehlerbehandlung für nicht vorhandene Praktika implementiert.
 
-| Activities | Proof, e.g., git commits | Sources used |
-| :-- | :-- | :-- |
-| [Design Challenge research] | [Research traces](../product-discovery/01-design-challenge.md#raw-materia) | See left |
-| [Refactor to use Flask Blueprints] | [d816e4](https://github.com/hwrberlin/fswd/commit/d816e4), [75a6c1](https://github.com/hwrberlin/fswd/commit/75a6c1) | [Flask Documentation](https://flask.palletsprojects.com/en/stable/blueprints/#the-concept-of-blueprints) |
-|  |  |  |
-|  |  |  |
-|  |  |  |
+### Schritt-für-Schritt-Anleitung zur Überprüfung
+
+1. Öffnen Sie die Praktikumsübersicht in der Anwendung.
+2. Wählen Sie ein beliebiges Praktikum aus.
+3. Klicken Sie auf den Link zur Detailseite.
+4. Die Detailseite zeigt die gespeicherten Informationen der jeweiligen Praktikumsanzeige an, darunter Titel, Unternehmensname, Tätigkeitsbereich, Standort, Stellenbeschreibung, Anforderungen, Arbeitsmodell, Praktikumsbeginn, Dauer, Vergütung und Bewerbungslink.
+5. Über den Bewerbungslink können Nutzer*innen zur entsprechenden Bewerbungsseite gelangen, sofern ein Link hinterlegt ist.
+6. Testen Sie die Fehlerbehandlung, indem Sie eine nicht vorhandene Praktikums-ID in der URL aufrufen. In diesem Fall wird eine verständliche 404-Fehlerseite angezeigt.
+
+### Eigentumsnachweise
+
+| **Aktivitäten** | **Beweis, z. B. git Commits** | **Verwendete Quellen** |
+|---|---|---|
+| Implementierung einer dynamischen Flask-Route zum Abrufen eines Praktikums anhand seiner ID | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | [HWR FS-WD Tutorial](https://hwrberlin.github.io/fswd/), Flask-Routing und Datenbankabfragen |
+| Implementierung der Praktikumsdetailseite zur Darstellung aller gespeicherten Informationen einer Anzeige | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | HWR-FS-WD-Tutorial, Jinja2-Templates und `render_template()` |
+| Ergänzung von Links in der Praktikumsübersicht zur jeweiligen Detailseite | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | HWR-FS-WD-Tutorial, Flask `url_for()` |
+| Implementierung einer Fehlerbehandlung für nicht vorhandene Praktika mit HTTP 404 | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | HWR-FS-WD-Tutorial, Flask-Fehlerbehandlung |
+| Erstellung einer verständlichen 404-Fehlerseite mit Rückweg zur Praktikumsübersicht | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | Bestehende Projektstruktur und Jinja2-Templates |
+
 
 ---
 
@@ -81,11 +93,10 @@ Ich habe das Portfolio **A** in unserem **4-köpfigen** Team betreut.
 
 ## AI Directory
 
-[You must maintain a comprehensive AI Directory, as per [FB1 Regulations on Generative AI Use](../assets/pdf/FB1_KI_Regelung_DE_ENG.pdf). "Catch-all" disclosure (like "AI Tool used for bugfixing") is generally not sufficient. You may list an *AI Tool* multiple times, e.g., if you have used it for different purposes / in different parts of your project. Any use of Agentic AI is **strictly prohibited**.]
-
-| #   | AI Tool | Purpose of Use | Affected Sections (Code + Docs) | Remarks, Procedure, Prompts |
-| :-- | :--     | :--            | :--                             | :--                         |
-| 01  |         |                |                                 |                             |
-| 02  |         |                |                                 |                             |
-| ... |         |                |                                 |                             |
+| AI Tool | Purpose of Use | Affected Sections (Code + Docs) | Remarks, Procedure, Prompts |
+|---|---|---|---|
+| ChatGPT | Unterstützung beim Verständnis der Funktionsweise von Flask-Routen und der Verbindung zwischen Datenbank und Website | `app.py`, `models.py` | ChatGPT wurde verwendet, um die Funktionsweise von Flask-Routen und Datenbankabfragen besser zu verstehen. **Prompt:** „Erkläre mir, wie Flask-Routen funktionieren und wie ich in meiner Flask-Anwendung einen Datensatz anhand seiner ID aus der Datenbank abrufen kann. Erkläre die einzelnen Schritte verständlich, ohne den Code für mich zu schreiben.“ |
+| ChatGPT | Unterstützung beim Verständnis von Jinja2 und dynamischer Darstellung von Daten | `templates/praktika.html`, `templates/praktikum_detail.html` | ChatGPT wurde genutzt, um zu verstehen, wie Daten aus Flask an HTML-Templates übergeben und dort dynamisch dargestellt werden. **Prompt:** „Erkläre mir, wie Jinja2 in Flask funktioniert und wie ich Daten aus einer Python-Route in einem HTML-Template anzeigen kann.“ |
+| ChatGPT | Unterstützung beim Verständnis der Fehlerbehandlung in Flask | `app.py`, `templates/404.html` | ChatGPT erklärte die Bedeutung von HTTP-Fehlercodes und die Fehlerbehandlung bei nicht vorhandenen Datensätzen. **Prompt:** „Wie kann ich in Flask mit einer nicht vorhandenen Datenbank-ID umgehen? Erkläre mir, was ein 404-Fehler bedeutet und wie ich ihn verständlich für Nutzer darstellen kann.“ |
+| ChatGPT | Unterstützung beim Verständnis von Git und GitHub | Git, GitHub, Feature-Branch und Pull Request | ChatGPT wurde verwendet, um den Git-Workflow besser zu verstehen und die eigenen Änderungen über einen Feature-Branch und Pull Request in den Hauptbranch zu integrieren. **Prompt:** „Erkläre mir Schritt für Schritt, wie ich meinen Feature-Branch auf GitHub hochlade, einen Pull Request erstelle und die Änderungen anschließend in den Main-Branch merge.“ |
 

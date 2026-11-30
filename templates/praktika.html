@@ -2,10 +2,41 @@
 
 {% block content %}
 
-<h1>Praktika finden</h1>
+<h1 class="mb-4">Praktika finden</h1>
 
-<p>
-    Praktikumsangebote
-</p>
+{% for anzeige in anzeigen %}
+    <article class="card mb-3">
+        <div class="card-body">
+            <div class="d-flex flex-wrap justify-content-between gap-3">
+                <div>
+                    <h2 class="card-title h4">
+                        <a class="text-decoration-none"
+                           href="{{ url_for('praktikum_detail', anzeige_id=anzeige.id) }}">
+                            {{ anzeige.title }}
+                        </a>
+                    </h2>
+                    {% if anzeige.company %}
+                        <p class="mb-1">{{ anzeige.company.name }}</p>
+                    {% endif %}
+                    {% if anzeige.location %}
+                        <p class="text-muted mb-2">{{ anzeige.location }}</p>
+                    {% endif %}
+                </div>
+                <a class="btn btn-outline-primary align-self-start"
+                   href="{{ url_for('praktikum_detail', anzeige_id=anzeige.id) }}">
+                    Details ansehen
+                </a>
+            </div>
+            <p class="mb-2">{{ anzeige.description|truncate(220) }}</p>
+            {% for kategorie in anzeige.categories %}
+                <span class="badge bg-secondary">{{ kategorie.name }}</span>
+            {% endfor %}
+        </div>
+    </article>
+{% else %}
+    <div class="alert alert-info">
+        Zurzeit sind keine Praktika verfügbar.
+    </div>
+{% endfor %}
 
 {% endblock %}

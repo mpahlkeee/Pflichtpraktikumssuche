@@ -51,10 +51,10 @@
                         Praktika
                     </a>
 
-                    {% if session.get("role") != "company" %}
-                        <a class="nav-link" href="{{ url_for('favoriten') }}">
-                            Favoriten
-                        </a>
+                    {% if session.get("user_id") and session.get("role") == "student" %}
+                    <a class="nav-link" href="{{ url_for('favoriten') }}">
+                         Favoriten
+                    </a>
                     {% endif %}
 
                     {% if session.get("role") == "company" %}

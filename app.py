@@ -22,10 +22,11 @@ from werkzeug.security import (
 
 from db import db
 from models import Category, User, Company, Internship
-from values import CATEGORIES, Role
+from values import CATEGORIES, TAETIGKEITSBEREICHE, CompensationStatus, Role, WorkModel
 from forms import (
     AnzeigeForm,
     AnzeigeLoeschenForm,
+    BeginnFilterForm,
     LoginForm,
     RegistrierungForm,
     UnternehmensprofilForm
@@ -91,6 +92,47 @@ with app.app_context():
 
 # Allgemeine Seiten
 
+VERGUETUNGSOPTIONEN = {
+    CompensationStatus.PAID.value: "Bezahlt",
+    CompensationStatus.UNPAID.value: "Unbezahlt",
+}
+
+ARBEITSMODELLOPTIONEN = {
+    WorkModel.ONSITE.value: "Vor Ort",
+    WorkModel.REMOTE.value: "Remote",
+    WorkModel.HYBRID.value: "Hybrid",
+}
+
+DAUEROPTIONEN = {
+    "6-8-wochen": ("6–8 Wochen", 6, 8),
+    "8-12-wochen": ("8–12 Wochen", 8, 12),
+    "4-monate": ("4 Monate", 16, 16),
+    "5-6-monate": ("5–6 Monate", 20, 24),
+}
+
+
+def dauer_passt(anzeige, dauer):
+    _, minimum, maximum = DAUEROPTIONEN[dauer]
+    wochen_min = anzeige.duration_min_weeks
+    wochen_max = anzeige.duration_max_weeks
+
+    if anzeige.duration_months is not None:
+        # Die Umrechnung gilt nur für die Suche.
+        monatsdauer_in_wochen = anzeige.duration_months * 4
+        if wochen_min is not None and monatsdauer_in_wochen < wochen_min:
+            return False
+        if wochen_max is not None and monatsdauer_in_wochen > wochen_max:
+            return False
+        if wochen_min is None or wochen_max is None:
+            return minimum <= monatsdauer_in_wochen <= maximum
+
+    return (
+        wochen_min is not None
+        and wochen_max is not None
+        and minimum <= wochen_min <= wochen_max <= maximum
+    )
+
+
 @app.route("/")
 def index():
 
@@ -100,11 +142,63 @@ def index():
 @app.route("/praktika")
 def praktika():
 
-    anzeigen = db.session.execute(
-        db.select(Internship).order_by(Internship.id.desc())
-    ).scalars().all()
+    kategorie = request.args.get("kategorie", "")
+    verguetung = request.args.get("verguetung", "")
+    arbeitsmodell = request.args.get("arbeitsmodell", "")
+    dauer = request.args.get("dauer", "")
+    beginn = request.args.get("beginn", "")
+    beginn_datum = None
+    ungueltiger_beginn = False
+    if beginn:
+        beginn_form = BeginnFilterForm(request.args)
+        if beginn_form.validate() and str(beginn_form.beginn.data) == beginn:
+            beginn_datum = beginn_form.beginn.data
+        else:
+            ungueltiger_beginn = True
 
-    return render_template("praktika.html", anzeigen=anzeigen)
+    ungueltige_kategorie = bool(kategorie) and kategorie not in TAETIGKEITSBEREICHE
+    ungueltiger_filter = (
+        (verguetung and verguetung not in VERGUETUNGSOPTIONEN)
+        or (arbeitsmodell and arbeitsmodell not in ARBEITSMODELLOPTIONEN)
+        or (dauer and dauer not in DAUEROPTIONEN)
+    )
+    abfrage = db.select(Internship).order_by(Internship.id.desc())
+
+    anzeigen = []
+    if not (ungueltige_kategorie or ungueltiger_filter or ungueltiger_beginn):
+        if kategorie:
+            abfrage = abfrage.where(Internship.categories.any(Category.slug == kategorie))
+        if verguetung:
+            abfrage = abfrage.filter_by(compensation_status=verguetung)
+        if arbeitsmodell:
+            abfrage = abfrage.filter_by(work_model=arbeitsmodell)
+
+        for anzeige in db.session.execute(abfrage).scalars():
+            if (
+                (not dauer or dauer_passt(anzeige, dauer))
+                and (
+                    beginn_datum is None
+                    or (anzeige.start_date is not None and anzeige.start_date >= beginn_datum)
+                )
+            ):
+                anzeigen.append(anzeige)
+
+    return render_template(
+        "praktika.html",
+        anzeigen=anzeigen,
+        kategorien=CATEGORIES,
+        kategorie=kategorie,
+        ungueltige_kategorie=ungueltige_kategorie,
+        verguetung=verguetung,
+        verguetungsoptionen=VERGUETUNGSOPTIONEN,
+        arbeitsmodell=arbeitsmodell,
+        arbeitsmodelloptionen=ARBEITSMODELLOPTIONEN,
+        dauer=dauer,
+        daueroptionen=DAUEROPTIONEN,
+        beginn=beginn,
+        ungueltiger_beginn=ungueltiger_beginn,
+        ungueltiger_filter=ungueltiger_filter,
+    )
 
 
 @app.route("/praktikum/<int:anzeige_id>")
@@ -115,7 +209,19 @@ def praktikum_detail(anzeige_id):
     if anzeige is None:
         abort(404, description="Das gesuchte Praktikum wurde nicht gefunden.")
 
-    return render_template("praktikum_detail.html", anzeige=anzeige)
+    kategorie = request.args.get("kategorie")
+    if kategorie not in TAETIGKEITSBEREICHE:
+        kategorie = None
+
+    return render_template(
+        "praktikum_detail.html",
+        anzeige=anzeige,
+        kategorie=kategorie,
+        verguetung=request.args.get("verguetung") or None,
+        arbeitsmodell=request.args.get("arbeitsmodell") or None,
+        dauer=request.args.get("dauer") or None,
+        beginn=request.args.get("beginn") or None,
+    )
 
 
 @app.errorhandler(404)

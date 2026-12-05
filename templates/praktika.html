@@ -4,14 +4,66 @@
 
 <h1 class="mb-4">Praktika finden</h1>
 
+<form method="get" action="{{ url_for('praktika') }}" class="row g-2 align-items-end mb-4">
+    <div class="col-sm-auto">
+        <label for="kategorie" class="form-label">Tätigkeitsbereich</label>
+        <select id="kategorie" name="kategorie" class="form-select">
+            <option value="">Alle Tätigkeitsbereiche</option>
+            {% for slug, name in kategorien %}
+                <option value="{{ slug }}"{% if slug == kategorie %} selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-sm-auto">
+        <label for="verguetung" class="form-label">Vergütung</label>
+        <select id="verguetung" name="verguetung" class="form-select">
+            <option value="">Alle Vergütungsarten</option>
+            {% for wert, name in verguetungsoptionen.items() %}
+                <option value="{{ wert }}"{% if wert == verguetung %} selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-sm-auto">
+        <label for="arbeitsmodell" class="form-label">Arbeitsmodell</label>
+        <select id="arbeitsmodell" name="arbeitsmodell" class="form-select">
+            <option value="">Alle Arbeitsmodelle</option>
+            {% for wert, name in arbeitsmodelloptionen.items() %}
+                <option value="{{ wert }}"{% if wert == arbeitsmodell %} selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-sm-auto">
+        <label for="dauer" class="form-label">Dauer</label>
+        <select id="dauer" name="dauer" class="form-select">
+            <option value="">Alle Zeiträume</option>
+            {% for wert, option in daueroptionen.items() %}
+                <option value="{{ wert }}"{% if wert == dauer %} selected{% endif %}>{{ option[0] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-sm-auto">
+        <label for="beginn" class="form-label">Beginn</label>
+        <input type="date" id="beginn" name="beginn" class="form-control" value="{{ beginn }}">
+    </div>
+    <div class="col-sm-auto">
+        <button type="submit" class="btn btn-primary">Filtern</button>
+        {% if kategorie or verguetung or arbeitsmodell or dauer or beginn %}
+            <a href="{{ url_for('praktika') }}" class="btn btn-outline-secondary">Filter zurücksetzen</a>
+        {% endif %}
+    </div>
+</form>
+
 {% for anzeige in anzeigen %}
+    {% set detail_url = url_for('praktikum_detail', anzeige_id=anzeige.id,
+        kategorie=kategorie or none, verguetung=verguetung or none,
+        arbeitsmodell=arbeitsmodell or none, dauer=dauer or none, beginn=beginn or none) %}
     <article class="card mb-3">
         <div class="card-body">
             <div class="d-flex flex-wrap justify-content-between gap-3">
                 <div>
                     <h2 class="card-title h4">
                         <a class="text-decoration-none"
-                           href="{{ url_for('praktikum_detail', anzeige_id=anzeige.id) }}">
+                           href="{{ detail_url }}">
                             {{ anzeige.title }}
                         </a>
                     </h2>
@@ -23,7 +75,7 @@
                     {% endif %}
                 </div>
                 <a class="btn btn-outline-primary align-self-start"
-                   href="{{ url_for('praktikum_detail', anzeige_id=anzeige.id) }}">
+                   href="{{ detail_url }}">
                     Details ansehen
                 </a>
             </div>
@@ -35,7 +87,19 @@
     </article>
 {% else %}
     <div class="alert alert-info">
-        Zurzeit sind keine Praktika verfügbar.
+        {% if ungueltige_kategorie %}
+            Dieser Tätigkeitsbereich ist unbekannt. Bitte wähle einen Tätigkeitsbereich aus der Liste.
+        {% elif ungueltiger_filter %}
+            Mindestens ein Filterwert ist unbekannt. Bitte verwende die angebotenen Optionen.
+        {% elif ungueltiger_beginn %}
+            Bitte wähle für den Beginn ein gültiges Datum aus.
+        {% elif kategorie and not (verguetung or arbeitsmodell or dauer or beginn) %}
+            Für den ausgewählten Tätigkeitsbereich wurden keine Praktika gefunden.
+        {% elif kategorie or verguetung or arbeitsmodell or dauer or beginn %}
+            Für die ausgewählten Filter wurden keine Praktika gefunden.
+        {% else %}
+            Zurzeit sind keine Praktika verfügbar.
+        {% endif %}
     </div>
 {% endfor %}
 

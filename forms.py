@@ -4,6 +4,7 @@ from decimal import Decimal
 from flask_wtf import FlaskForm
 
 from wtforms import (
+    Form,
     StringField,
     TextAreaField,
     SelectField,
@@ -26,6 +27,10 @@ from wtforms.validators import (
 )
 
 from values import CATEGORIES, WorkModel, CompensationStatus
+
+
+class BeginnFilterForm(Form):
+    beginn = DateField("Beginn", format="%Y-%m-%d")
 
 
 # Formular zum Erstellen und Bearbeiten von Praktikumsanzeigen

@@ -3,7 +3,8 @@
 {% block content %}
 
 <p class="mb-3">
-    <a href="{{ url_for('praktika') }}">&larr; Zur Praktikumsübersicht</a>
+    <a href="{{ url_for('praktika', kategorie=kategorie, verguetung=verguetung,
+        arbeitsmodell=arbeitsmodell, dauer=dauer, beginn=beginn) }}">&larr; Zur Praktikumsübersicht</a>
 </p>
 
 <article class="card">

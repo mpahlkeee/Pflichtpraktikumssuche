@@ -158,10 +158,9 @@ Ich mache Portfolio **C** in unserem **4-Person** Team.
 
 ## AI Directory
 
-[You must maintain a comprehensive AI Directory, as per [FB1 Regulations on Generative AI Use](../assets/pdf/FB1_KI_Regelung_DE_ENG.pdf). "Catch-all" disclosure (like "AI Tool used for bugfixing") is generally not sufficient. You may list an *AI Tool* multiple times, e.g., if you have used it for different purposes / in different parts of your project. Any use of Agentic AI is **strictly prohibited**.]
-
-| #   | AI Tool | Purpose of Use | Affected Sections (Code + Docs) | Remarks, Procedure, Prompts |
-| :-- | :--     | :--            | :--                             | :--                         |
-| 01  |         |                |                                 |                             |
-| 02  |         |                |                                 |                             |
-| ... |         |                |                                 |                             |
+| # | AI Tool | Purpose of Use | Affected Sections (Code + Docs) | Remarks, Procedure, Prompts |
+|---|---|---|---|---|
+| 01 | ChatGPT | Erklärung von Git-Befehlen und Versionsverwaltung | - | Erklärung von Git-Befehlen, Branches, Commits und Merge-Konflikten. Die Befehle wurden eigenständig ausgeführt. Prompt sinngemäß: „Wie kann ich meine Änderungen auf einen separaten Branch pushen und wie können meine Teammitglieder diese Änderungen übernehmen?“ |
+| 02 | ChatGPT | Verständnis der Praktikumssuche und Filterlogik | `app.py`, `templates/praktika.html` | Erklärung von GET-Parametern, Filterbedingungen und der Verarbeitung von Formulareingaben. Prompt sinngemäß: „Wie funktioniert die Filterung von Praktikumsanzeigen über GET-Parameter in Flask und wie bleiben ausgewählte Filter erhalten?“ |
+| 03 | ChatGPT | Verständnis der Anbindung externer Stellenangebote | Arbeitnow-API-Integration | Erklärung grundlegender Konzepte zur Verarbeitung externer API-Daten und zum Umgang mit fehlenden Angaben. Prompt sinngemäß: „Wie werden Daten aus einer externen API verarbeitet und wie kann man mit fehlenden Angaben umgehen, ohne falsche Werte anzuzeigen?“ |
+| 04 | ChatGPT | Zuordnung von Git-Commits zu dokumentierten Tätigkeiten | `docs/contributors/Maja-Pahlke.md` | Unterstützung bei der Zuordnung selbst bereitgestellter Commit-Hashes zu den implementierten Funktionen. Prompt sinngemäß: „Ordne meine Git-Commits den jeweiligen Tätigkeiten in meiner Activities-and-Proof-Tabelle zu.“ |

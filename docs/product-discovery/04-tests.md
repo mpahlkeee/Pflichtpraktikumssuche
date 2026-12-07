@@ -55,7 +55,6 @@ Die Möglichkeit, zukünftig weitere APIs einzubinden, bleibt bestehen.
 - Bundesagentur für Arbeit
 - Arbeitnow
 
----
 
 ## Test 03 – Erweiterung des Suchgebiets von Berlin auf Deutschland
 

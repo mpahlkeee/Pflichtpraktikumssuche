@@ -88,7 +88,7 @@ aufeinander abgestimmt sind und ein konsistentes Gesamtergebnis bilden.
 
 ## Design Decisions that I led
 
-- [02: Filter und vereinfachtes Nutzerprofil](../design-decisions/dd-02.md)
+- [02: Filterbasierte Praktikumssuche und vereinfachtes Nutzerprofil](../design-decisions/dd-02.md)
 - [11: Zentralisierte HTTP-404-Fehlerbehandlung](../design-decisions/dd-11.md)
 - [12: Öffentlicher Zugriff auf Praktikumsdetailseiten](../design-decisions/dd-12.md)
 

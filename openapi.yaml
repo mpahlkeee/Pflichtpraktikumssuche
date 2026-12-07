@@ -1,0 +1,145 @@
+
+openapi: 3.2.0
+
+info:
+  title: Praktify API
+  version: 1.0.0
+
+servers:
+  - url: /api
+
+paths:
+  /kategorien/:
+    get:
+      summary: Alle Tätigkeitsbereiche abrufen
+      operationId: kategorienAbrufen
+      responses:
+        "200":
+          description: Liste aller Tätigkeitsbereiche
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Category"
+
+        "400":
+          description: Ungültige Anfrage
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+        "500":
+          description: Interner API-Fehler
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /praktika/:
+    get:
+      summary: Alle direkten und externen Praktikumsanzeigen abrufen
+      operationId: praktikaAbrufen
+      responses:
+        "200":
+          description: Liste aller Praktikumsanzeigen
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Internship"
+
+        "400":
+          description: Ungültige Anfrage
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+        "500":
+          description: Interner API-Fehler
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+        "503":
+          description: Arbeitnow-Daten nicht verfügbar
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+components:
+  schemas:
+    Category:
+      type: object
+      required:
+        - id
+        - slug
+        - name
+      properties:
+        id:
+          type: integer
+        slug:
+          type: string
+        name:
+          type: string
+
+    Internship:
+      type: object
+      required:
+        - id
+        - source
+        - title
+        - description
+        - company
+        - location
+        - categories
+      properties:
+        id:
+          type: [integer, string]
+        source:
+          type: string
+          enum: [direct, arbeitnow]
+        title:
+          type: string
+        description:
+          type: [string, "null"]
+        company:
+          type: string
+        location:
+          type: string
+        requirements:
+          type: [string, "null"]
+        categories:
+          type: array
+          items:
+            $ref: "#/components/schemas/Category"
+        work_model:
+          type: [string, "null"]
+        compensation_status:
+          type: [string, "null"]
+        compensation_amount:
+          type: [number, "null"]
+        duration_months:
+          type: [integer, "null"]
+        duration_min_weeks:
+          type: [integer, "null"]
+        duration_max_weeks:
+          type: [integer, "null"]
+        start_date:
+          type: [string, "null"]
+          format: date
+        application_url:
+          type: [string, "null"]
+
+    Error:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string

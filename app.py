@@ -1,4 +1,5 @@
 
+from api import api
 import os
 from pathlib import Path
 
@@ -77,6 +78,7 @@ db.init_app(app)
 
 bootstrap = Bootstrap5(app)
 
+app.register_blueprint(api)
 
 # Datenbanktabellen und Tätigkeitsbereiche anlegen
 

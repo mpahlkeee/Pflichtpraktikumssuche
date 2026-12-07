@@ -3,5 +3,56 @@
 {% block title %}Praktify – Pflichtpraktika für BWL-Studierende in Deutschland{% endblock %}
 
 {% block content %}
-    <h1>Pflichtpraktika für BWL-Studierende in Deutschland</h1>
+    <section class="bg-white border rounded p-4 p-md-5 mb-4">
+        <h1>Praktify</h1>
+        <p class="lead">Die Plattform für Pflichtpraktika im wirtschaftlichen Bereich, deutschlandweit und unkompliziert.</p>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-primary" href="{{ url_for('praktika') }}">Praktika entdecken</a>
+            <a class="btn btn-outline-primary" href="{{ url_for('erstellen') }}">Praktikum anbieten</a>
+        </div>
+    </section>
+
+    <section class="mb-5">
+        <h2 class="h4">So funktioniert Praktify</h2>
+        <div class="row row-cols-1 row-cols-md-3 g-3">
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h3 class="card-title h5">Entdecken</h3>
+                        <p class="card-text">Finde Pflichtpraktika im wirtschaftlichen Bereich.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h3 class="card-title h5">Verbinden</h3>
+                        <p class="card-text">Studierende und Unternehmen kommen zusammen.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h3 class="card-title h5">Durchstarten</h3>
+                        <p class="card-text">Bewirb dich auf ein Praktikum oder veröffentliche ein Angebot.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-4">
+        <h2 class="h4">Tätigkeitsbereiche</h2>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+            {% for slug, name in kategorien %}
+                <div class="col">
+                    <a class="card h-100 text-decoration-none text-break" href="{{ url_for('praktika', kategorie=slug) }}">
+                        <div class="card-body d-flex align-items-center">{{ name }}</div>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
 {% endblock %}

@@ -146,7 +146,7 @@ def dauer_passt(dauer, monate, wochen_min=None, wochen_max=None):
 @app.route("/")
 def index():
 
-    return render_template("index.html")
+    return render_template("index.html", kategorien=CATEGORIES)
 
 
 def externe_anzeige_fuer_template(anzeige):
@@ -594,6 +594,13 @@ def erstellen():
             )
 
     except PermissionError:
+
+        if session.get("role") == Role.STUDENT.value:
+            flash(
+                "Nur Unternehmen sind berechtigt, Praktikumsangebote zu erstellen.",
+                "warning"
+            )
+            return redirect(url_for("index"))
 
         abort(403)
 

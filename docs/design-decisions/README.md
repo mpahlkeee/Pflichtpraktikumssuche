@@ -14,5 +14,5 @@
 - [10: Abruf und Speicherung externer Praktikumsanzeigen](dd-10.md) (Maja Pahlke)
 - [11: Zentralisierte HTTP-404-Fehlerbehandlung](dd-11.md) (Mehmet Arif Baykal)
 - [12: Öffentlicher Zugriff auf Praktikumsdetailseiten](dd-12.md) (Mehmet Arif Baykal)
-- [13: Rollenbasierte Benutzerverwaltung] (Lea Karadas)
-- [14: Gestaltung des Registrierungsprozesses] (Leonie Apel)
+- [13: Rollenbasierte Benutzerverwaltung](dd-13.md) (Lea Karadas)
+- [14: Gestaltung des Registrierungsprozesses](dd-14.md) (Leonie Apel)

@@ -23,7 +23,7 @@ Login und Registrierung wurden voneinander getrennt und als eigenständige Butto
 
 **Vorher:**
 
-[Login – Before](material/04-te/Login%20Before.png)
+![Login – Before](material/04-te/Login%20Before.png)
 
 **Nachher:**
 

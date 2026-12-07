@@ -38,19 +38,93 @@ Mir ist weiterhin bewusst, dass ich, sofern ich zur Erstellung dieser Arbeit KI-
 
 ## Vertical Feature Ownership
 
-[First, briefly describe the vertical feature(s) that you owned.
+### Grundlegende Flask-Anwendung und Datenbankanbindung
 
-Next, provide a **step-by-step walkthrough** of owned vertical feature(s) that examiner can follow in app. Ensure this matches actually implemented functionality.
+Ich habe an der grundlegenden Einrichtung unserer Flask-Anwendung und der Anbindung der Datenbank gearbeitet.
 
-**In addition**, supply ample proof of ownership, primarily through exemplary git commit traces. For every vertical feature you owned, maintain a table like this.]
+Dabei wurden die benötigten Strukturen geschaffen, um die verschiedenen Funktionen unserer Plattform innerhalb einer gemeinsamen Anwendung bereitzustellen.
+
+Die Flask-Anwendung bildet die Grundlage für die Verarbeitung von Benutzeranfragen, die Navigation zwischen den einzelnen Seiten sowie den Zugriff auf die gespeicherten Daten.
+
+### Filterfunktionen
+
+Studierende können die verfügbaren Pflichtpraktikumsanzeigen nach verschiedenen Kriterien filtern. Dadurch wird die Suche nach passenden Praktikumsstellen erleichtert und die Übersichtlichkeit der Ergebnisse verbessert.
+
+Das Feature umfasst die Implementierung der Backend-Logik, die Anpassung der Benutzeroberfläche sowie die Verarbeitung der Filteroptionen über GET-Parameter.
+
+Neben den vorgegebenen Tätigkeitsbereichen wurden Filtermöglichkeiten für Standort, Vergütung, Arbeitsmodell, Praktikumsdauer und Beginn umgesetzt.
+
+Die ausgewählten Filteroptionen bleiben nach dem Absenden des Formulars erhalten. Außerdem können die Filter zurückgesetzt werden. 
+
+#### Step-by-Step Walkthrough
+
+1. Über die Navigation die Praktikumssuche aufrufen.
+2. Einen Tätigkeitsbereich auswählen.
+3. Weitere Filteroptionen wie Vergütung, Arbeitsmodell oder Praktikumsdauer auswählen.
+4. Die Suche ausführen.
+5. Die gefilterten Praktikumsanzeigen einsehen.
+6. Eine Praktikumsanzeige öffnen und die Details betrachten.
+7. Zur Praktikumssuche zurückkehren.
+8. Die Filter zurücksetzen, um wieder alle verfügbaren Anzeigen anzuzeigen.
+
+Die Filterung erfolgt über GET-Parameter. Es werden nur Praktikumsanzeigen angezeigt, die den ausgewählten Kriterien entsprechen.
+
+### Anbindung externer Stellenangebote über die Arbeitnow-API
+
+Über die Arbeitnow-API werden externe Stellenangebote für die Praktikumssuche bereitgestellt. Dadurch wird das Angebot der direkt von Unternehmen veröffentlichten Praktikumsanzeigen ergänzt.
+
+Das Feature umfasst die technische Anbindung der API, die Verarbeitung der zurückgegebenen Daten sowie die Integration eines Importmoduls in die bestehende Anwendung.
+
+Bei der Umsetzung wurde berücksichtigt, dass die API auch Stellenangebote zurückgibt, die nicht den Anforderungen unserer Plattform entsprechen. Daher ist eine Überprüfung und Filterung der externen Angebote notwendig.
+
+Zusätzlich wurde die Zuordnung externer Stellenangebote zu den zentral definierten Tätigkeitsbereichen untersucht, um eine einheitliche Darstellung der Praktikumsanzeigen zu ermöglichen.
+
+#### Step-by-Step Walkthrough
+
+1. Die Praktikumssuche aufrufen.
+2. Die verfügbaren Praktikumsanzeigen einsehen.
+3. Einen Tätigkeitsbereich auswählen.
+4. Die Suchergebnisse überprüfen.
+5. Eine Praktikumsanzeige öffnen und die verfügbaren Informationen betrachten.
+
+Da die Arbeitnow-API nicht für jedes Stellenangebot alle benötigten Informationen bereitstellt, werden fehlende Angaben bei der Verarbeitung berücksichtigt. Nicht vorhandene Daten werden weggelassen, anstatt sie durch erfundene oder unzutreffende Werte zu ersetzen. Dadurch werden ausschließlich tatsächlich verfügbare Informationen angezeigt und die Darstellung der Stellenangebote bleibt nachvollziehbar.
+
+### Startseite 
+
+Die Startseite dient als zentraler Einstiegspunkt unserer Anwendung und ermöglicht den Zugriff auf die wichtigsten Funktionen der Plattform.
+
+Das Feature umfasst die Erstellung der Startseite sowie die Implementierung der benötigten Navigationsrouten innerhalb der Flask-Anwendung.
+
+Die Navigation berücksichtigt die unterschiedlichen Benutzerrollen von Studierenden, Unternehmen und nicht angemeldeten Besuchern. Dadurch sollen die jeweils relevanten Funktionen übersichtlich und nachvollziehbar erreichbar sein.
+
+Zusätzlich wurden die bestehenden Zugriffsbeschränkungen überprüft, insbesondere für Funktionen, die ausschließlich Unternehmen zur Verfügung stehen.
+
+#### Step-by-Step Walkthrough
+
+1. Die Anwendung ohne Anmeldung öffnen.
+2. Die Startseite und die verfügbaren Navigationsmöglichkeiten ansehen.
+3. Über die Navigation zur Praktikumssuche wechseln.
+4. Als Studierende anmelden und die verfügbaren Funktionen überprüfen.
+5. Abmelden und als Unternehmen anmelden.
+6. Die Navigation für Unternehmen ansehen.
+7. Die Funktion „Praktikum anbieten“ aufrufen.
+8. Die rollenabhängigen Zugriffsbeschränkungen überprüfen.
+
+Die Navigation richtet sich nach der jeweiligen Benutzerrolle.
+
+### Activities and Proof
 
 | Activities | Proof, e.g., git commits | Sources used |
-| :-- | :-- | :-- |
-| [Design Challenge research] | [Research traces](../product-discovery/01-design-challenge.md#raw-materia) | See left |
-| [Refactor to use Flask Blueprints] | [d816e4](https://github.com/hwrberlin/fswd/commit/d816e4), [75a6c1](https://github.com/hwrberlin/fswd/commit/75a6c1) | [Flask Documentation](https://flask.palletsprojects.com/en/stable/blueprints/#the-concept-of-blueprints) |
-|  |  |  |
-|  |  |  |
-|  |  |  |
+|---|---|---|
+| Einrichtung der Flask-Anwendung und Datenbankanbindung | `b3387e8` | [HWR – Full Stack Web Development](https://hwrberlin.github.io/fswd/) |
+| Implementierung der Praktikumssuche mit kategoriebasierten Filterfunktionen | `9218796` | [HWR – Full Stack Web Development](https://hwrberlin.github.io/fswd/) |
+| Umsetzung der Filterung über GET-Parameter | `9218796` | [HWR – Full Stack Web Development](https://hwrberlin.github.io/fswd/)|
+| Erstellung und Anpassung der Benutzeroberfläche für die Praktikumssuche | `9218796` | [HWR – Full Stack Web Development](https://hwrberlin.github.io/fswd/) |
+| Implementierung zusätzlicher Filtermöglichkeiten für Vergütung, Arbeitsmodell und Praktikumsdauer | `9218796` | [HWR – Full Stack Web Development](https://hwrberlin.github.io/fswd/) |
+| Korrektur der Filterung nach dem genauen Praktikumsbeginn | `1efd02b` | [HWR – Full Stack Web Development](https://hwrberlin.github.io/fswd/) |
+| Implementierung der Arbeitnow-API-Anbindung | `137b616` | [Arbeitnow-API-Dokumentation](https://documenter.getpostman.com/view/18545278/UVJbJdKh), [HWR – Full Stack Web Development](https://hwrberlin.github.io/fswd/) |
+| Implementierung der Startseite | `6fa9b9b` | [HWR – Full Stack Web Development](https://hwrberlin.github.io/fswd/)|
+| Implementierung der Navigationsrouten | `6c26c7a` | [HWR – Full Stack Web Development](https://hwrberlin.github.io/fswd/)|
 
 ---
 

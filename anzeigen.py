@@ -53,8 +53,6 @@ def anzeigendaten_uebertragen(anzeige, form):
     anzeige.requirements = anzeige.requirements.strip()
     anzeige.application_url = anzeige.application_url.strip()
 
-    anzeige.location = "Berlin"
-
     anzeige.work_model = WorkModel(form.work_model.data)
 
     anzeige.compensation_status = CompensationStatus(

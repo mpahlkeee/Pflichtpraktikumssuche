@@ -22,7 +22,11 @@ from werkzeug.security import (
 
 from db import db
 from models import Category, User, Company, Internship
-from values import CATEGORIES, TAETIGKEITSBEREICHE, CompensationStatus, Role, WorkModel
+from imports.arbeitnow import ZWISCHENSTAND, zwischenstand_abrufen
+from values import (
+    CATEGORIES, TAETIGKEITSBEREICHE, CompensationStatus, Role, WorkModel,
+    standort_anzeige, standort_schluessel,
+)
 from forms import (
     AnzeigeForm,
     AnzeigeLoeschenForm,
@@ -57,6 +61,14 @@ app.config["SQLALCHEMY_DATABASE_URI"] = (
 )
 
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+app.config["ARBEITNOW_LOKAL"] = os.environ.get("PRAKTIFY_ARBEITNOW_LOKAL", "1") == "1"
+
+if app.config["ARBEITNOW_LOKAL"] and not ZWISCHENSTAND.is_file():
+    print(
+        "Arbeitnow: Noch kein vollständiger Import vorhanden. "
+        "Der Import startet mit venv/bin/python -m imports.arbeitnow.",
+        flush=True,
+    )
 
 
 # Datenbank und Bootstrap initialisieren
@@ -111,14 +123,12 @@ DAUEROPTIONEN = {
 }
 
 
-def dauer_passt(anzeige, dauer):
+def dauer_passt(dauer, monate, wochen_min=None, wochen_max=None):
     _, minimum, maximum = DAUEROPTIONEN[dauer]
-    wochen_min = anzeige.duration_min_weeks
-    wochen_max = anzeige.duration_max_weeks
 
-    if anzeige.duration_months is not None:
+    if monate is not None:
         # Die Umrechnung gilt nur für die Suche.
-        monatsdauer_in_wochen = anzeige.duration_months * 4
+        monatsdauer_in_wochen = monate * 4
         if wochen_min is not None and monatsdauer_in_wochen < wochen_min:
             return False
         if wochen_max is not None and monatsdauer_in_wochen > wochen_max:
@@ -139,6 +149,17 @@ def index():
     return render_template("index.html")
 
 
+def externe_anzeige_fuer_template(anzeige):
+    return {
+        **anzeige,
+        "company": {"name": anzeige["company_name"]},
+        "categories": [
+            {"name": TAETIGKEITSBEREICHE[slug]} for slug in anzeige["category_slugs"]
+        ],
+        "compensation_amount": anzeige.get("compensation_amount"),
+    }
+
+
 @app.route("/praktika")
 def praktika():
 
@@ -147,6 +168,13 @@ def praktika():
     arbeitsmodell = request.args.get("arbeitsmodell", "")
     dauer = request.args.get("dauer", "")
     beginn = request.args.get("beginn", "")
+    standort = standort_schluessel(request.args.get("standort", ""))
+    standortvarianten = {}
+    gespeicherte_standorte = db.session.scalars(
+        db.select(Internship.location).distinct().order_by(Internship.location)
+    )
+    for ort in gespeicherte_standorte:
+        standortvarianten.setdefault(standort_schluessel(ort), []).append(ort)
     beginn_datum = None
     ungueltiger_beginn = False
     if beginn:
@@ -165,7 +193,17 @@ def praktika():
     abfrage = db.select(Internship).order_by(Internship.id.desc())
 
     anzeigen = []
+    ergebnisse_vollstaendig = True
+    standorte = {
+        schluessel: standort_anzeige(varianten[0])
+        for schluessel, varianten in standortvarianten.items()
+        if schluessel
+    }
     if not (ungueltige_kategorie or ungueltiger_filter or ungueltiger_beginn):
+        if standort:
+            abfrage = abfrage.where(
+                Internship.location.in_(standortvarianten.get(standort, []))
+            )
         if kategorie:
             abfrage = abfrage.where(Internship.categories.any(Category.slug == kategorie))
         if verguetung:
@@ -175,7 +213,10 @@ def praktika():
 
         for anzeige in db.session.execute(abfrage).scalars():
             if (
-                (not dauer or dauer_passt(anzeige, dauer))
+                (not dauer or dauer_passt(
+                    dauer, anzeige.duration_months,
+                    anzeige.duration_min_weeks, anzeige.duration_max_weeks,
+                ))
                 and (
                     beginn_datum is None
                     or (anzeige.start_date is not None and anzeige.start_date >= beginn_datum)
@@ -183,10 +224,33 @@ def praktika():
             ):
                 anzeigen.append(anzeige)
 
+        if app.config["ARBEITNOW_LOKAL"]:
+            externe_anzeigen = zwischenstand_abrufen()
+            ergebnisse_vollstaendig = externe_anzeigen is not None
+            for anzeige in externe_anzeigen or []:
+                ort = standort_schluessel(anzeige["location"])
+                standorte.setdefault(ort, anzeige["location"])
+                start_datum = anzeige.get("start_date")
+                if (
+                    (not standort or standort == ort)
+                    and (not kategorie or kategorie in anzeige["category_slugs"])
+                    and (not verguetung or verguetung == anzeige.get("compensation_status"))
+                    and (not arbeitsmodell or arbeitsmodell == anzeige.get("work_model"))
+                    and (not dauer or dauer_passt(
+                        dauer, anzeige.get("duration_months"),
+                        anzeige.get("duration_min_weeks"), anzeige.get("duration_max_weeks"),
+                    ))
+                    and (beginn_datum is None or (start_datum is not None and start_datum >= beginn_datum))
+                ):
+                    anzeigen.append(externe_anzeige_fuer_template(anzeige))
+
     return render_template(
         "praktika.html",
         anzeigen=anzeigen,
+        ergebnisse_vollstaendig=ergebnisse_vollstaendig,
         kategorien=CATEGORIES,
+        standorte=dict(sorted(standorte.items())),
+        standort=standort,
         kategorie=kategorie,
         ungueltige_kategorie=ungueltige_kategorie,
         verguetung=verguetung,
@@ -204,8 +268,23 @@ def praktika():
 @app.route("/praktikum/<int:anzeige_id>")
 def praktikum_detail(anzeige_id):
 
-    anzeige = db.session.get(Internship, anzeige_id)
+    return praktikum_detail_rendern(db.session.get(Internship, anzeige_id))
 
+
+@app.route("/praktikum/arbeitnow/<slug>")
+def praktikum_detail_extern(slug):
+    if not app.config["ARBEITNOW_LOKAL"]:
+        abort(404)
+
+    anzeigen = zwischenstand_abrufen()
+    if anzeigen is None:
+        abort(503, description="Das Praktikum ist vorübergehend nicht verfügbar. Bitte lade die Seite später neu.")
+
+    anzeige = next((eintrag for eintrag in anzeigen if eintrag["external_id"] == slug), None)
+    return praktikum_detail_rendern(externe_anzeige_fuer_template(anzeige) if anzeige else None)
+
+
+def praktikum_detail_rendern(anzeige):
     if anzeige is None:
         abort(404, description="Das gesuchte Praktikum wurde nicht gefunden.")
 
@@ -217,6 +296,7 @@ def praktikum_detail(anzeige_id):
         "praktikum_detail.html",
         anzeige=anzeige,
         kategorie=kategorie,
+        standort=request.args.get("standort") or None,
         verguetung=request.args.get("verguetung") or None,
         arbeitsmodell=request.args.get("arbeitsmodell") or None,
         dauer=request.args.get("dauer") or None,

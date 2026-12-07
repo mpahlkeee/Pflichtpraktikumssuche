@@ -177,3 +177,31 @@ API_SUCHBEGRIFFE = {
         "Risk Management",
     ],
 }
+
+# Standortangaben für Suche und externe Quellen vereinheitlichen.
+
+STANDORT_ALIASE = {
+    "munich": "München",
+    "muenchen": "München",
+    "cologne": "Köln",
+    "koeln": "Köln",
+    "hanover": "Hannover",
+    "nuremberg": "Nürnberg",
+    "nuernberg": "Nürnberg",
+}
+
+
+def standort_schluessel(standort):
+    schluessel = " ".join(standort.split()).casefold()
+    return STANDORT_ALIASE.get(schluessel, schluessel).casefold()
+
+
+def standort_anzeige(standort):
+    name = " ".join(standort.split())
+    return STANDORT_ALIASE.get(name.casefold(), name)
+
+
+UNGENAUE_STANDORTE = frozenset({
+    "deutschland", "germany", "bundesweit", "remote", "remote job",
+    "homeoffice", "hybrid", "europa", "europe", "weltweit", "worldwide",
+})

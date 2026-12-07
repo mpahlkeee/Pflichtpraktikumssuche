@@ -3,7 +3,7 @@
 {% block content %}
 
 <p class="mb-3">
-    <a href="{{ url_for('praktika', kategorie=kategorie, verguetung=verguetung,
+    <a href="{{ url_for('praktika', standort=standort, kategorie=kategorie, verguetung=verguetung,
         arbeitsmodell=arbeitsmodell, dauer=dauer, beginn=beginn) }}">&larr; Zur Praktikumsübersicht</a>
 </p>
 
@@ -22,10 +22,12 @@
             {% endfor %}
         </header>
 
-        <section class="mb-4">
-            <h2 class="h4">Über das Praktikum</h2>
-            <p class="mb-0">{{ anzeige.description }}</p>
-        </section>
+        {% if anzeige.description %}
+            <section class="mb-4">
+                <h2 class="h4">Über das Praktikum</h2>
+                <p class="mb-0">{{ anzeige.description }}</p>
+            </section>
+        {% endif %}
 
         {% if anzeige.requirements %}
             <section class="mb-4">
@@ -34,42 +36,55 @@
             </section>
         {% endif %}
 
-        <section class="mb-4">
-            <h2 class="h4">Rahmenbedingungen</h2>
-            <dl class="row mb-0">
-                {% if anzeige.work_model %}
-                    <dt class="col-sm-4">Arbeitsmodell</dt>
-                    <dd class="col-sm-8">
-                        {% if anzeige.work_model == "onsite" %}Vor Ort
-                        {% elif anzeige.work_model == "hybrid" %}Hybrid
-                        {% elif anzeige.work_model == "remote" %}Remote
-                        {% else %}{{ anzeige.work_model }}{% endif %}
-                    </dd>
-                {% endif %}
-                {% if anzeige.start_date %}
-                    <dt class="col-sm-4">Praktikumsbeginn</dt>
-                    <dd class="col-sm-8">{{ anzeige.start_date.strftime('%d.%m.%Y') }}</dd>
-                {% endif %}
-                {% if anzeige.duration_months %}
-                    <dt class="col-sm-4">Praktikumsdauer</dt>
-                    <dd class="col-sm-8">{{ anzeige.duration_months }} Monate</dd>
-                {% endif %}
-                {% if anzeige.compensation_status %}
-                    <dt class="col-sm-4">Vergütung</dt>
-                    <dd class="col-sm-8">
-                        {% if anzeige.compensation_status == "paid" %}
-                            Bezahlt{% if anzeige.compensation_amount is not none %}
-                                – {{ "%.2f"|format(anzeige.compensation_amount)|replace('.', ',') }} € pro Monat
+        {% set dauer_in_wochen = anzeige.duration_min_weeks and anzeige.duration_max_weeks %}
+        {% if anzeige.work_model or anzeige.start_date or anzeige.duration_months
+            or dauer_in_wochen or anzeige.compensation_status %}
+            <section class="mb-4">
+                <h2 class="h4">Rahmenbedingungen</h2>
+                <dl class="row mb-0">
+                    {% if anzeige.work_model %}
+                        <dt class="col-sm-4">Arbeitsmodell</dt>
+                        <dd class="col-sm-8">
+                            {% if anzeige.work_model == "onsite" %}Vor Ort
+                            {% elif anzeige.work_model == "hybrid" %}Hybrid
+                            {% elif anzeige.work_model == "remote" %}Remote
+                            {% else %}{{ anzeige.work_model }}{% endif %}
+                        </dd>
+                    {% endif %}
+                    {% if anzeige.start_date %}
+                        <dt class="col-sm-4">Praktikumsbeginn</dt>
+                        <dd class="col-sm-8">{{ anzeige.start_date.strftime('%d.%m.%Y') }}</dd>
+                    {% endif %}
+                    {% if anzeige.duration_months %}
+                        <dt class="col-sm-4">Praktikumsdauer</dt>
+                        <dd class="col-sm-8">{{ anzeige.duration_months }} Monate</dd>
+                    {% elif dauer_in_wochen %}
+                        <dt class="col-sm-4">Praktikumsdauer</dt>
+                        <dd class="col-sm-8">
+                            {% if anzeige.duration_min_weeks == anzeige.duration_max_weeks %}
+                                {{ anzeige.duration_min_weeks }} Wochen
+                            {% else %}
+                                {{ anzeige.duration_min_weeks }}–{{ anzeige.duration_max_weeks }} Wochen
                             {% endif %}
-                        {% elif anzeige.compensation_status == "unpaid" %}
-                            Unbezahlt
-                        {% else %}
-                            {{ anzeige.compensation_status }}
-                        {% endif %}
-                    </dd>
-                {% endif %}
-            </dl>
-        </section>
+                        </dd>
+                    {% endif %}
+                    {% if anzeige.compensation_status %}
+                        <dt class="col-sm-4">Vergütung</dt>
+                        <dd class="col-sm-8">
+                            {% if anzeige.compensation_status == "paid" %}
+                                Bezahlt{% if anzeige.compensation_amount is not none %}
+                                    – {{ "%.2f"|format(anzeige.compensation_amount)|replace('.', ',') }} € pro Monat
+                                {% endif %}
+                            {% elif anzeige.compensation_status == "unpaid" %}
+                                Unbezahlt
+                            {% else %}
+                                {{ anzeige.compensation_status }}
+                            {% endif %}
+                        </dd>
+                    {% endif %}
+                </dl>
+            </section>
+        {% endif %}
 
         {% if anzeige.application_url %}
             <section>

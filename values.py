@@ -1,4 +1,3 @@
-
 from enum import StrEnum
 
 
@@ -22,6 +21,18 @@ class WorkModel(StrEnum):
 class CompensationStatus(StrEnum):
     PAID = "paid"
     UNPAID = "unpaid"
+
+
+ARBEITSMODELLOPTIONEN = {
+    WorkModel.ONSITE.value: "Vor Ort",
+    WorkModel.REMOTE.value: "Remote",
+    WorkModel.HYBRID.value: "Hybrid",
+}
+
+VERGUETUNGSOPTIONEN = {
+    CompensationStatus.PAID.value: "Bezahlt",
+    CompensationStatus.UNPAID.value: "Unbezahlt",
+}
 
 
 # Tätigkeitsbereiche
@@ -182,14 +193,17 @@ STANDORT_ALIASE = {
 }
 
 
-def standort_schluessel(standort):
-    schluessel = " ".join(standort.split()).casefold()
-    return STANDORT_ALIASE.get(schluessel, schluessel).casefold()
+def standort_bereinigen(standort):
+    return " ".join((standort or "").split())
 
 
 def standort_anzeige(standort):
-    name = " ".join(standort.split())
+    name = standort_bereinigen(standort)
     return STANDORT_ALIASE.get(name.casefold(), name)
+
+
+def standort_schluessel(standort):
+    return standort_anzeige(standort).casefold()
 
 
 UNGENAUE_STANDORTE = frozenset({

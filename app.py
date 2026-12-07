@@ -1,50 +1,40 @@
-
-from api import api
 import os
 from pathlib import Path
 
-from flask import (
-    Flask,
-    render_template,
-    redirect,
-    url_for,
-    session,
-    abort,
-    flash,
-    request
-)
-
+from flask import Flask, abort, flash, redirect, render_template, request, session, url_for
 from flask_bootstrap import Bootstrap5
+from werkzeug.security import check_password_hash, generate_password_hash
 
-from werkzeug.security import (
-    generate_password_hash,
-    check_password_hash
+from anzeigen import (
+    anzeige_abrufen,
+    anzeige_bearbeiten,
+    anzeige_erstellen,
+    anzeige_loeschen,
+    anzeigen_abrufen,
+    direkte_anzeigen_abfrage,
+    direkte_anzeigen_abrufen,
+    unternehmen_abrufen,
 )
-
+from api import api
 from db import db
-from models import Category, User, Company, Internship
-from imports.arbeitnow import ZWISCHENSTAND, zwischenstand_abrufen
-from values import (
-    CATEGORIES, TAETIGKEITSBEREICHE, CompensationStatus, Role, WorkModel,
-    standort_anzeige, standort_schluessel,
-)
 from forms import (
     AnzeigeForm,
     AnzeigeLoeschenForm,
     BeginnFilterForm,
     LoginForm,
     RegistrierungForm,
-    UnternehmensprofilForm
+    UnternehmensprofilForm,
 )
-
-from anzeigen import (
-    unternehmen_abrufen,
-    anzeigen_abrufen,
-    direkte_anzeigen_abrufen,
-    anzeige_abrufen,
-    anzeige_erstellen,
-    anzeige_bearbeiten,
-    anzeige_loeschen
+from imports.arbeitnow import ZWISCHENSTAND, zwischenstand_abrufen
+from models import Category, Company, Internship, User
+from values import (
+    ARBEITSMODELLOPTIONEN,
+    CATEGORIES,
+    TAETIGKEITSBEREICHE,
+    VERGUETUNGSOPTIONEN,
+    Role,
+    standort_anzeige,
+    standort_schluessel,
 )
 
 
@@ -105,17 +95,6 @@ with app.app_context():
 
 
 # Allgemeine Seiten
-
-VERGUETUNGSOPTIONEN = {
-    CompensationStatus.PAID.value: "Bezahlt",
-    CompensationStatus.UNPAID.value: "Unbezahlt",
-}
-
-ARBEITSMODELLOPTIONEN = {
-    WorkModel.ONSITE.value: "Vor Ort",
-    WorkModel.REMOTE.value: "Remote",
-    WorkModel.HYBRID.value: "Hybrid",
-}
 
 DAUEROPTIONEN = {
     "6-8-wochen": ("6–8 Wochen", 6, 8),
@@ -192,7 +171,7 @@ def praktika():
         or (arbeitsmodell and arbeitsmodell not in ARBEITSMODELLOPTIONEN)
         or (dauer and dauer not in DAUEROPTIONEN)
     )
-    abfrage = db.select(Internship).order_by(Internship.id.desc())
+    abfrage = direkte_anzeigen_abfrage()
 
     anzeigen = []
     ergebnisse_vollstaendig = True
@@ -318,7 +297,17 @@ def favoriten():
     return render_template("favoriten.html")
 
 
-# Login
+# Anmeldung und Registrierung
+
+def benutzer_nach_email_abrufen(email):
+    abfrage = db.select(User).filter_by(email=email.strip().lower())
+    return db.session.scalars(abfrage).first()
+
+
+def benutzer_anmelden(user):
+    session.clear()
+    session["user_id"] = user.id
+    session["role"] = user.role.value
 
 @app.route("/login", methods=["GET", "POST"])
 def login():
@@ -333,12 +322,8 @@ def login():
 
     if form.validate_on_submit():
 
-        email = form.email.data.strip().lower()
-
+        user = benutzer_nach_email_abrufen(form.email.data)
         password = form.password.data
-
-        # Nutzer anhand der E-Mail suchen
-        user = User.query.filter_by(email=email).first()
 
         # Login überprüfen
         if user and check_password_hash(
@@ -346,12 +331,7 @@ def login():
             password
         ):
 
-            # Alte Session löschen
-            session.clear()
-
-            # Nutzer anmelden
-            session["user_id"] = user.id
-            session["role"] = user.role.value
+            benutzer_anmelden(user)
 
             flash(
                 "Du bist erfolgreich angemeldet!",
@@ -393,9 +373,7 @@ def register():
         email = form.email.data.strip().lower()
 
         # Prüfen, ob die E-Mail bereits existiert
-        existing_user = User.query.filter_by(
-            email=email
-        ).first()
+        existing_user = benutzer_nach_email_abrufen(email)
 
         if existing_user:
 
@@ -409,7 +387,7 @@ def register():
                 form=form
             )
 
-        # Passwort verschlüsseln
+        # Passwort hashen
         password_hash = generate_password_hash(
             form.password.data
         )
@@ -426,7 +404,7 @@ def register():
         db.session.flush()
 
         # Falls sich ein Unternehmen registriert
-        if form.role.data == "company":
+        if form.role.data == Role.COMPANY:
 
             company = Company(
                 user_id=user.id,
@@ -438,12 +416,7 @@ def register():
         # Daten speichern
         db.session.commit()
 
-        # Alte Session löschen
-        session.clear()
-
-        # Nutzer direkt anmelden
-        session["user_id"] = user.id
-        session["role"] = user.role.value
+        benutzer_anmelden(user)
 
         flash(
             "Registrierung erfolgreich! Du bist jetzt angemeldet.",
@@ -579,7 +552,7 @@ def erstellen():
 
         form = AnzeigeForm()
 
-        if request.method == "POST" and form.validate():
+        if form.validate_on_submit():
 
             anzeige_erstellen(
                 form,

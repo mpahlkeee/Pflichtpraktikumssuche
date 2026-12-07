@@ -1,4 +1,3 @@
-
 from pathlib import Path
 
 from flask import (
@@ -15,9 +14,10 @@ from openapi_core.contrib.flask import (
 )
 from openapi_core.exceptions import OpenAPIError
 
+from anzeigen import direkte_anzeigen_abfrage
 from db import db
-from models import Category, Internship
 from imports.arbeitnow import zwischenstand_abrufen
+from models import Category
 
 
 # REST-API initialisieren
@@ -181,9 +181,7 @@ def externes_praktikum_serialisieren(anzeige, kategorien):
 @api.get("/kategorien/")
 def kategorien_abrufen():
 
-    kategorien = db.session.execute(
-        db.select(Category).order_by(Category.name)
-    ).scalars().all()
+    kategorien = db.session.scalars(db.select(Category).order_by(Category.name))
 
     return jsonify([
         kategorie_serialisieren(kategorie)
@@ -196,11 +194,7 @@ def kategorien_abrufen():
 @api.get("/praktika/")
 def praktika_abrufen():
 
-    direkte_anzeigen = db.session.execute(
-        db.select(Internship).order_by(
-            Internship.id.desc()
-        )
-    ).scalars().all()
+    direkte_anzeigen = db.session.scalars(direkte_anzeigen_abfrage()).all()
 
     ergebnisse = [
         praktikum_serialisieren(anzeige)

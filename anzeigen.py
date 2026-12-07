@@ -1,15 +1,13 @@
-
 from decimal import Decimal
 
 from db import db
-from models import Internship, Category, Company
-from values import Role, WorkModel, CompensationStatus
+from models import Category, Company, Internship
+from values import CompensationStatus, Role, WorkModel
 
 
 # Unternehmen abrufen
 
 def unternehmen_abrufen(user_id):
-
     unternehmen = db.session.execute(
         db.select(Company).filter_by(user_id=user_id)
     ).scalar_one_or_none()
@@ -28,7 +26,6 @@ def unternehmen_abrufen(user_id):
 # Kategorie abrufen
 
 def kategorie_abrufen(slug):
-
     kategorie = db.session.execute(
         db.select(Category).filter_by(slug=slug)
     ).scalar_one_or_none()
@@ -44,15 +41,16 @@ def kategorie_abrufen(slug):
 # Formulardaten übertragen
 
 def anzeigendaten_uebertragen(anzeige, form):
-
     kategorie = kategorie_abrufen(form.category_slug.data)
 
-    form.populate_obj(anzeige)
-
-    anzeige.title = anzeige.title.strip()
-    anzeige.description = anzeige.description.strip()
-    anzeige.requirements = (anzeige.requirements or "").strip()
-    anzeige.application_url = (anzeige.application_url or "").strip()
+    anzeige.title = form.title.data.strip()
+    anzeige.description = form.description.data.strip()
+    anzeige.requirements = (form.requirements.data or "").strip()
+    anzeige.location = form.location.data
+    anzeige.start_date = form.start_date.data
+    anzeige.duration_months = form.duration_months.data
+    anzeige.application_url = (form.application_url.data or "").strip()
+    anzeige.compensation_amount = form.compensation_amount.data
 
     anzeige.work_model = WorkModel(form.work_model.data)
 
@@ -69,7 +67,6 @@ def anzeigendaten_uebertragen(anzeige, form):
 # Anzeige erstellen
 
 def anzeige_erstellen(form, user_id):
-
     unternehmen = unternehmen_abrufen(user_id)
 
     anzeige = Internship(
@@ -91,21 +88,20 @@ def anzeige_erstellen(form, user_id):
     return anzeige
 
 
+def direkte_anzeigen_abfrage():
+    return db.select(Internship).order_by(Internship.id.desc())
+
+
 # Direkt veröffentlichte Anzeigen eines Unternehmens abrufen
 
 def direkte_anzeigen_abrufen(unternehmen_id):
-
-    return db.session.execute(
-        db.select(Internship)
-        .filter_by(company_id=unternehmen_id)
-        .order_by(Internship.id.desc())
-    ).scalars().all()
+    abfrage = direkte_anzeigen_abfrage().filter_by(company_id=unternehmen_id)
+    return db.session.scalars(abfrage).all()
 
 
 # Alle eigenen Anzeigen abrufen
 
 def anzeigen_abrufen(user_id):
-
     unternehmen = unternehmen_abrufen(user_id)
 
     return direkte_anzeigen_abrufen(unternehmen.id)
@@ -114,27 +110,27 @@ def anzeigen_abrufen(user_id):
 # Einzelne eigene Anzeige abrufen
 
 def anzeige_abrufen(anzeige_id, user_id):
-
     unternehmen = unternehmen_abrufen(user_id)
 
-    anzeige = db.session.execute(
-        db.select(Internship).filter_by(
-            id=anzeige_id,
-            company_id=unternehmen.id,
-        )
-    ).scalar_one_or_none()
+    abfrage = db.select(Internship).filter_by(
+        id=anzeige_id,
+        company_id=unternehmen.id,
+    )
+    return db.session.execute(abfrage).scalar_one_or_none()
 
+
+def eigene_anzeige_erfordern(anzeige_id, user_id):
+    anzeige = anzeige_abrufen(anzeige_id, user_id)
+
+    if anzeige is None:
+        raise LookupError("Anzeige nicht gefunden.")
     return anzeige
 
 
 # Anzeige bearbeiten
 
 def anzeige_bearbeiten(anzeige_id, form, user_id):
-
-    anzeige = anzeige_abrufen(anzeige_id, user_id)
-
-    if anzeige is None:
-        raise LookupError("Anzeige nicht gefunden.")
+    anzeige = eigene_anzeige_erfordern(anzeige_id, user_id)
 
     try:
 
@@ -153,11 +149,7 @@ def anzeige_bearbeiten(anzeige_id, form, user_id):
 # Anzeige löschen
 
 def anzeige_loeschen(anzeige_id, user_id):
-
-    anzeige = anzeige_abrufen(anzeige_id, user_id)
-
-    if anzeige is None:
-        raise LookupError("Anzeige nicht gefunden.")
+    anzeige = eigene_anzeige_erfordern(anzeige_id, user_id)
 
     try:
 

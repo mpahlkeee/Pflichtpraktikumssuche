@@ -1,4 +1,3 @@
-
 from decimal import Decimal
 
 from flask_wtf import FlaskForm
@@ -26,7 +25,15 @@ from wtforms.validators import (
     Regexp,
 )
 
-from values import CATEGORIES, WorkModel, CompensationStatus
+from values import (
+    ARBEITSMODELLOPTIONEN,
+    CATEGORIES,
+    VERGUETUNGSOPTIONEN,
+    CompensationStatus,
+    Role,
+    WorkModel,
+    standort_bereinigen,
+)
 
 
 class BeginnFilterForm(Form):
@@ -48,7 +55,7 @@ class AnzeigeForm(FlaskForm):
 
     location = StringField(
         "Standort",
-        filters=[lambda value: " ".join((value or "").split())],
+        filters=[standort_bereinigen],
         validators=[DataRequired(message="Bitte einen Standort eingeben.")],
     )
 
@@ -82,11 +89,9 @@ class AnzeigeForm(FlaskForm):
 
     work_model = SelectField(
         "Arbeitsmodell",
-        choices=[
-            ("", "Bitte auswählen"),
-            (WorkModel.ONSITE.value, "Vor Ort"),
-            (WorkModel.HYBRID.value, "Hybrid"),
-            (WorkModel.REMOTE.value, "Remote"),
+        choices=[("", "Bitte auswählen")] + [
+            (modell.value, ARBEITSMODELLOPTIONEN[modell.value])
+            for modell in WorkModel
         ],
         validators=[
             DataRequired(
@@ -120,11 +125,7 @@ class AnzeigeForm(FlaskForm):
 
     compensation_status = SelectField(
         "Vergütungsstatus",
-        choices=[
-            ("", "Bitte auswählen"),
-            (CompensationStatus.PAID.value, "Bezahlt"),
-            (CompensationStatus.UNPAID.value, "Unbezahlt"),
-        ],
+        choices=[("", "Bitte auswählen")] + list(VERGUETUNGSOPTIONEN.items()),
         validators=[
             DataRequired(
                 message="Bitte einen Vergütungsstatus auswählen."
@@ -217,20 +218,24 @@ class AnzeigeLoeschenForm(FlaskForm):
     submit = SubmitField("Löschen")
 
 
-# Loginformular
-
-class LoginForm(FlaskForm):
-
-    email = StringField(
+def email_feld():
+    return StringField(
         "E-Mail",
         validators=[
             DataRequired(message="Bitte eine E-Mail-Adresse eingeben."),
             Regexp(
                 r"^[^@\s]+@[^@\s]+\.[^@\s]+$",
-                message="Bitte eine gültige E-Mail-Adresse eingeben."
+                message="Bitte eine gültige E-Mail-Adresse eingeben.",
             ),
-        ]
+        ],
     )
+
+
+# Loginformular
+
+class LoginForm(FlaskForm):
+
+    email = email_feld()
 
     password = PasswordField(
         "Passwort",
@@ -244,24 +249,13 @@ class LoginForm(FlaskForm):
 
 class RegistrierungForm(FlaskForm):
 
-    email = StringField(
-        "E-Mail",
-        validators=[
-            DataRequired(
-                message="Bitte eine E-Mail-Adresse eingeben."
-            ),
-            Regexp(
-                r"^[^@\s]+@[^@\s]+\.[^@\s]+$",
-                message="Bitte eine gültige E-Mail-Adresse eingeben."
-            ),
-        ]
-    )
+    email = email_feld()
 
     role = SelectField(
         "Ich registriere mich als",
         choices=[
-            ("student", "Studierende/r"),
-            ("company", "Unternehmen"),
+            (Role.STUDENT.value, "Studierende/r"),
+            (Role.COMPANY.value, "Unternehmen"),
         ],
         validators=[
             DataRequired(
@@ -307,7 +301,7 @@ class RegistrierungForm(FlaskForm):
 
     def validate_company_name(self, field):
 
-        if self.role.data == "company" and not (field.data or "").strip():
+        if self.role.data == Role.COMPANY and not (field.data or "").strip():
 
             raise ValidationError(
                 "Bitte einen Unternehmensnamen eingeben."

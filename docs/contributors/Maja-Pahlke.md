@@ -75,8 +75,10 @@ Ich mache Portfolio **C** in unserem **4-Person** Team.
 
 ## Design Decisions that I led
 
-- [00: Title](../design-decisions/dd-00.md)
-- [01: How to access the database - SQL or SQLAlchemy](../design-decisions/dd-01.md)
+- [01: Vorgegebene Tätigkeitsbereiche](../design-decisions/dd-01.md)
+- [08: Einheitliches Datenmodell für Praktikumsanzeigen](../design-decisions/dd-08.md)
+- [09: Auswahl geeigneter externer APIs](../design-decisions/dd-09.md)
+- [10: Abruf und Speicherung externer Praktikumsanzeigen](../design-decisions/dd-10.md)
 
 ---
 

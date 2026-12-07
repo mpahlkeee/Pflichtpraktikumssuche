@@ -130,20 +130,27 @@ Die Navigation richtet sich nach der jeweiligen Benutzerrolle.
 
 ## Portfolio Ownership
 
-Ich mache Portfolio **C** in unserem **4-Person** Team.
+Ich übernehme in unserem vierköpfigen Team **Portfolio A** und bin damit für die Bereiche **Discovery Process** und **API** verantwortlich.
 
-**In addition**, supply ample proof of ownership, primarily through work diary entries, git commit traces, and other useful artifacts. Maintain a table like this.]
+Im Bereich Discovery Process achte ich darauf, dass die Recherche und die Untersuchung der Nutzerprobleme nachvollziehbar durchgeführt und dokumentiert werden. Dazu gehören die Planung der Recherche, die Überprüfung der gesammelten Informationen sowie die Identifikation von offenen Fragen und unzureichend belegten Annahmen.
+
+Im Bereich API bin ich dafür verantwortlich, dass die API-Anbindung einen nachvollziehbaren Zweck erfüllt, mit den Anforderungen unserer Anwendung übereinstimmt und die entsprechenden Funktionen überprüft werden.
+
+### Discovery Process
 
 | Portfolio Task | Proof |
-| :-- | :-- |
-| **Discovery Process** | |
-| Plan discovery activities | [Discovery Plan](../product-discovery/material/02-up/.todo) |
-| Maintain discovery evidence | *01.11.:* I reminded everybody to upload their discovery evidence |
-| | *05.11.:* I checked all uploads for completeness |
-**API** | |
-| Integrate API behavior | [74a6b7](https://github.com/hwrberlin/fswd/commit/74a6b7) |
-| | |
-| | |
+|---|---|
+| Plan discovery activities | **09.11.:** Auseinandersetzung mit den Problemen unserer Zielgruppen und Ausarbeitung eines gemeinsamen Lösungsansatzes anhand der Discovery-Dokumentation. |
+| Maintain discovery evidence | **09.11.:** Zusammenstellung und Ergänzung von Quellen zu den Problemen von Studierenden und Unternehmen. Dokumentation der verwendeten Quellen und Einbindung der Mindmap in die Discovery-Unterlagen. |
+| Identify discovery gaps | **09.11.:** Überprüfung der beschriebenen Nutzerprobleme und der daraus abgeleiteten Lösung. Diskussion darüber, weshalb sowohl Studierende als auch Unternehmen bei der Entwicklung berücksichtigt werden müssen. <br> **19.11.:** Untersuchung der Herausforderungen bei der Zuordnung externer Stellenangebote zu den vorgegebenen Tätigkeitsbereichen. |
+
+### API
+
+| Portfolio Task | Proof |
+|---|---|
+| Define the API purpose | **19.11.:** Entscheidung zur Einbindung externer Stellenangebote und zur Verwendung vorgegebener Tätigkeitsbereiche. <br> **06.–07.12.:** Konkretisierung der externen Datenanbindung über die Arbeitnow-API zur Ergänzung der von Unternehmen erstellten Praktikumsanzeigen (`137b616`). |
+| Integrate API behavior | **06.–07.12.:** Implementierung der Arbeitnow-API-Anbindung (`137b616`). <br> |
+| Verify API readiness | **07.12.:** Überprüfung der API-Integration und Korrektur des fehlenden Importmoduls (`b6623a1`). |
 
 ---
 

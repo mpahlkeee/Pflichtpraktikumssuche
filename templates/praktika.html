@@ -1,10 +1,19 @@
- {% extends "base.html" %}
+{% extends "base.html" %}
 
 {% block content %}
 
 <h1 class="mb-4">Praktika finden</h1>
 
 <form method="get" action="{{ url_for('praktika') }}" class="row g-2 align-items-end mb-4">
+    <div class="col-sm-auto">
+        <label for="standort" class="form-label">Standort</label>
+        <select id="standort" name="standort" class="form-select">
+            <option value="">Alle Standorte</option>
+            {% for wert, name in standorte.items() %}
+                <option value="{{ wert }}"{% if wert == standort %} selected{% endif %}>{{ name }}</option>
+            {% endfor %}
+        </select>
+    </div>
     <div class="col-sm-auto">
         <label for="kategorie" class="form-label">Tätigkeitsbereich</label>
         <select id="kategorie" name="kategorie" class="form-select">
@@ -47,16 +56,22 @@
     </div>
     <div class="col-sm-auto">
         <button type="submit" class="btn btn-primary">Filtern</button>
-        {% if kategorie or verguetung or arbeitsmodell or dauer or beginn %}
+        {% if standort or kategorie or verguetung or arbeitsmodell or dauer or beginn %}
             <a href="{{ url_for('praktika') }}" class="btn btn-outline-secondary">Filter zurücksetzen</a>
         {% endif %}
     </div>
 </form>
 
+{% set suchfilter = dict(standort=standort or none, kategorie=kategorie or none,
+    verguetung=verguetung or none, arbeitsmodell=arbeitsmodell or none,
+    dauer=dauer or none, beginn=beginn or none) %}
+
 {% for anzeige in anzeigen %}
-    {% set detail_url = url_for('praktikum_detail', anzeige_id=anzeige.id,
-        kategorie=kategorie or none, verguetung=verguetung or none,
-        arbeitsmodell=arbeitsmodell or none, dauer=dauer or none, beginn=beginn or none) %}
+    {% if anzeige.source == "arbeitnow" %}
+        {% set detail_url = url_for('praktikum_detail_extern', slug=anzeige.external_id, **suchfilter) %}
+    {% else %}
+        {% set detail_url = url_for('praktikum_detail', anzeige_id=anzeige.id, **suchfilter) %}
+    {% endif %}
     <article class="card mb-3">
         <div class="card-body">
             <div class="d-flex flex-wrap justify-content-between gap-3">
@@ -79,7 +94,9 @@
                     Details ansehen
                 </a>
             </div>
-            <p class="mb-2">{{ anzeige.description|truncate(220) }}</p>
+            {% if anzeige.description %}
+                <p class="mb-2">{{ anzeige.description|truncate(220) }}</p>
+            {% endif %}
             {% for kategorie in anzeige.categories %}
                 <span class="badge bg-secondary">{{ kategorie.name }}</span>
             {% endfor %}
@@ -93,9 +110,11 @@
             Mindestens ein Filterwert ist unbekannt. Bitte verwende die angebotenen Optionen.
         {% elif ungueltiger_beginn %}
             Bitte wähle für den Beginn ein gültiges Datum aus.
-        {% elif kategorie and not (verguetung or arbeitsmodell or dauer or beginn) %}
+        {% elif not ergebnisse_vollstaendig %}
+            Die Suche ist noch nicht vollständig. Bitte lade die Seite später neu.
+        {% elif kategorie and not (standort or verguetung or arbeitsmodell or dauer or beginn) %}
             Für den ausgewählten Tätigkeitsbereich wurden keine Praktika gefunden.
-        {% elif kategorie or verguetung or arbeitsmodell or dauer or beginn %}
+        {% elif standort or kategorie or verguetung or arbeitsmodell or dauer or beginn %}
             Für die ausgewählten Filter wurden keine Praktika gefunden.
         {% else %}
             Zurzeit sind keine Praktika verfügbar.

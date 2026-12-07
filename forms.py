@@ -46,6 +46,12 @@ class AnzeigeForm(FlaskForm):
         ]
     )
 
+    location = StringField(
+        "Standort",
+        filters=[lambda value: " ".join((value or "").split())],
+        validators=[DataRequired(message="Bitte einen Standort eingeben.")],
+    )
+
     category_slug = SelectField(
         "Tätigkeitsbereich",
         choices=[("", "Bitte auswählen")] + list(CATEGORIES),

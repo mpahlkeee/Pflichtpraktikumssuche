@@ -117,7 +117,7 @@ class Internship(db.Model):
         ),
 
         db.CheckConstraint(
-            "location = 'Berlin'",
+            "length(trim(location)) > 0",
             name="ck_internships_location",
         ),
 
@@ -168,12 +168,7 @@ class Internship(db.Model):
 
     requirements = db.Column(db.Text)
 
-    location = db.Column(
-        db.Text,
-        nullable=False,
-        default="Berlin",
-        server_default="Berlin",
-    )
+    location = db.Column(db.Text, nullable=False)
 
     work_model = db.Column(
         enum_column(WorkModel, "ck_internships_work_model")

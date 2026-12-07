@@ -64,24 +64,30 @@ Die Implementierung umfasst sowohl das Backend mit Flask und den Datenbankzugrif
 
 
 ---
-
 ## Portfolio Ownership
 
-Ich habe das Portfolio **A** in unserem **4-köpfigen** Team betreut.
+Ich übernehme Portfolio **A** in unserem **4-Personen-Team**.
 
-**In addition**, supply ample proof of ownership, primarily through work diary entries, git commit traces, and other useful artifacts. Maintain a table like this.]
+Meine Verantwortung umfasst die Koordination des Discovery Process
+sowie die Planung, Integration und Überprüfung der REST API.
+Dabei stelle ich sicher, dass die Beiträge aller Teammitglieder
+aufeinander abgestimmt sind und ein konsistentes Gesamtergebnis bilden.
 
 | Portfolio Task | Proof |
-| :-- | :-- |
+| --- | --- |
 | **Discovery Process** | |
-| Plan discovery activities | [Discovery Plan](../product-discovery/material/02-up/.todo) |
-| Maintain discovery evidence | *01.11.:* I reminded everybody to upload their discovery evidence |
-| | *05.11.:* I checked all uploads for completeness |
-**API** | |
-| Integrate API behavior | [74a6b7](https://github.com/hwrberlin/fswd/commit/74a6b7) |
+| Plan discovery activities | *08.11.2026* Koordination der Zielgruppenanalyse und Planung geeigneter Methoden zur Untersuchung der Probleme von Studierenden bei der Pflichtpraktikumssuche. | [Product Discovery](https://github.com/mpahlkeee/Pflichtpraktikumssuche/tree/main/docs/product-discovery) |
+| Maintain discovery evidence | *08.11.2026* Koordination der Sammlung und Dokumentation von Rechercheergebnissen, Nutzerfeedback und weiteren Erkenntnissen innerhalb des Teams. [Discovery Material](https://github.com/mpahlkeee/Pflichtpraktikumssuche/tree/main/docs/product-discovery/material) |
+| | *30.11.2026:* Besprechung der Usability-Tests zur Anmeldung und Registrierung durch das Team. [Testing Material](https://github.com/mpahlkeee/Pflichtpraktikumssuche/tree/main/docs/product-discovery/material/04-te) |
+| Identify discovery gaps | *10.11.2026* Identifikation offener Fragestellungen und Überprüfung, welche Annahmen über die Zielgruppe durch tatsächliche Erkenntnisse gestützt werden. |
+| |
+| **API** | |
+| Define the API purpose | *07.12.2026:* Auseinandersetzung mit der Unterscheidung zwischen der Integration externer Stellenanzeigen und der Bereitstellung einer eigenen REST API. |
 | | |
-| | |
-
+| Integrate API behavior | *07.12.2026:* Abstimmung der API mit dem bestehenden Datenmodell und der Geschäftslogik. Sicherstellung einheitlicher JSON-Antworten, HTTP-Statuscodes und Fehlerbehandlungen. |
+|  |
+| Verify API readiness | xxx.2026 Überprüfung der implementierten API-Endpunkte anhand erfolgreicher und fehlerhafter Anfragen. Sicherstellung der Funktionsfähigkeit in der finalen Version der Anwendung. |
+| |
 ---
 
 ## Design Decisions that I led

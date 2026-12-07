@@ -8,3 +8,4 @@
 - [04: Externer Bewerbungsprozess](dd-04.md) (Lea Karadas)
 - [05: Rollenabhängige Navigationsleiste für Unternehmen](dd-05.md) (Lea Karadas)
 - [06: Mehrstufige Datenvalidierung](dd-06.md) (Leonie Apel)
+- [07: Öffentliche Unternehmensprofile](dd-07.md) (Leonie Apel)

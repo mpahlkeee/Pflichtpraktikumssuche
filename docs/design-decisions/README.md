@@ -12,3 +12,4 @@
 - [08: Einheitliches Datenmodell für Praktikumsanzeigen](dd-08.md) (Maja Pahlke)
 - [09: Auswahl geeigneter externer APIs](dd-09.md) (Maja Pahlke)
 - [10: Abruf und Speicherung externer Praktikumsanzeigen](dd-10.md) (Maja Pahlke)
+- [11: Zentralisierte HTTP-404-Fehlerbehandlung](dd-11.md) (Mehmet Arif Baykal)

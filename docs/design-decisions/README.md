@@ -7,3 +7,4 @@
 - [03: Eigene Stellenanzeigen für Unternehmen](dd-03.md) (Leonie Apel)
 - [04: Externer Bewerbungsprozess](dd-04.md) (Lea Karadas)
 - [05: Rollenabhängige Navigationsleiste für Unternehmen](dd-05.md) (Lea Karadas)
+- [06: Mehrstufige Datenvalidierung](dd-06.md) (Leonie Apel)

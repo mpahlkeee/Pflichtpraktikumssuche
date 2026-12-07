@@ -9,3 +9,4 @@
 - [05: Rollenabhängige Navigationsleiste für Unternehmen](dd-05.md) (Lea Karadas)
 - [06: Mehrstufige Datenvalidierung](dd-06.md) (Leonie Apel)
 - [07: Öffentliche Unternehmensprofile](dd-07.md) (Leonie Apel)
+- [08: Einheitliches Datenmodell für Praktikumsanzeigen] (Maja Pahlke)

@@ -219,7 +219,7 @@ def praktika():
                 ))
                 and (
                     beginn_datum is None
-                    or (anzeige.start_date is not None and anzeige.start_date >= beginn_datum)
+                    or anzeige.start_date == beginn_datum
                 )
             ):
                 anzeigen.append(anzeige)
@@ -240,7 +240,7 @@ def praktika():
                         dauer, anzeige.get("duration_months"),
                         anzeige.get("duration_min_weeks"), anzeige.get("duration_max_weeks"),
                     ))
-                    and (beginn_datum is None or (start_datum is not None and start_datum >= beginn_datum))
+                    and (beginn_datum is None or start_datum == beginn_datum)
                 ):
                     anzeigen.append(externe_anzeige_fuer_template(anzeige))
 

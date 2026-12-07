@@ -51,7 +51,7 @@
         </select>
     </div>
     <div class="col-sm-auto">
-        <label for="beginn" class="form-label">Beginn</label>
+        <label for="beginn" class="form-label">Beginn am</label>
         <input type="date" id="beginn" name="beginn" class="form-control" value="{{ beginn }}">
     </div>
     <div class="col-sm-auto">
@@ -87,6 +87,9 @@
                     {% endif %}
                     {% if anzeige.location %}
                         <p class="text-muted mb-2">{{ anzeige.location }}</p>
+                    {% endif %}
+                    {% if anzeige.source == "direct" and anzeige.start_date %}
+                        <p class="mb-2">Praktikumsbeginn: {{ anzeige.start_date.strftime('%d.%m.%Y') }}</p>
                     {% endif %}
                 </div>
                 <a class="btn btn-outline-primary align-self-start"

@@ -27,4 +27,4 @@ Login und Registrierung wurden voneinander getrennt und als eigenständige Butto
 
 **Nachher:**
 
-![Überarbeitete Navigation]([material/04-te/Login-After.png](https://github.com/mpahlkeee/Pflichtpraktikumssuche/blob/main/docs/product-discovery/material/04-te/Login%20After.png))
+![Login – After](material/04-te/Login%20After.png)

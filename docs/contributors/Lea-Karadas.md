@@ -67,11 +67,14 @@ Nutzer können sich mit ihrer E-Mail-Adresse und ihrem Passwort registrieren und
 | Rollenabhängige Navigation | [Commit e7332cc](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/e7332cc) | Projekt-Tutorials und bestehende Projektstruktur |
 | Anpassung der Navigation für Unternehmen (Entfernung der Favoriten) | [Commit e7332cc](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/e7332cc) | Bestehende Projektstruktur und Benutzerrollen |
 ---
+## Portfolio Ownership
 
+---
 ## Design Decisions that I led
 
-- [00: Title](../design-decisions/dd-00.md)
-- [01: How to access the database - SQL or SQLAlchemy](../design-decisions/dd-01.md)
+- [04: Externer Bewerbungsprozess](../design-decisions/dd-04.md)
+- [05: Rollenabhängige Navigationsleiste für Unternehmen](../design-decisions/dd-05.md)
+- [13: Rollenbasierte Nutzerverwaltung](../design-decisions/dd-13.md)
 
 ---
 

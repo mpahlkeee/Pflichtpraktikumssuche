@@ -145,7 +145,7 @@ koordinieren und die finale Abgabe des Projekts vorzubereiten.
 
 - [03: Eigene Stellenanzeigen für Unternehmen](https://github.com/mpahlkeee/Pflichtpraktikumssuche/blob/main/docs/design-decisions/dd-03.md)
 - [06: Mehrstufige Datenvalidierung](https://github.com/mpahlkeee/Pflichtpraktikumssuche/blob/main/docs/design-decisions/dd-06.md)
-
+- [14: Gestaltung des Registrierungsprozesses](https://github.com/mpahlkeee/Pflichtpraktikumssuche/blob/main/docs/design-decisions/dd-14.md)
 ---
 
 ## AI Directory

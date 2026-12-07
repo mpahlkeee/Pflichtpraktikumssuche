@@ -80,20 +80,17 @@ aufeinander abgestimmt sind und ein konsistentes Gesamtergebnis bilden.
 | Maintain discovery evidence | *08.11.2026* Koordination der Sammlung und Dokumentation von Rechercheergebnissen, Nutzerfeedback und weiteren Erkenntnissen innerhalb des Teams. [Discovery Material](https://github.com/mpahlkeee/Pflichtpraktikumssuche/tree/main/docs/product-discovery/material) |
 | | *30.11.2026:* Besprechung der Usability-Tests zur Anmeldung und Registrierung durch das Team. [Testing Material](https://github.com/mpahlkeee/Pflichtpraktikumssuche/tree/main/docs/product-discovery/material/04-te) |
 | Identify discovery gaps | *10.11.2026* Identifikation offener Fragestellungen und Überprüfung, welche Annahmen über die Zielgruppe durch tatsächliche Erkenntnisse gestützt werden. |
-| |
 | **API** | |
 | Define the API purpose | *07.12.2026:* Auseinandersetzung mit der Unterscheidung zwischen der Integration externer Stellenanzeigen und der Bereitstellung einer eigenen REST API. |
-| | |
 | Integrate API behavior | *07.12.2026:* Abstimmung der API mit dem bestehenden Datenmodell und der Geschäftslogik. Sicherstellung einheitlicher JSON-Antworten, HTTP-Statuscodes und Fehlerbehandlungen. |
-|  |
 | Verify API readiness | xxx.2026 Überprüfung der implementierten API-Endpunkte anhand erfolgreicher und fehlerhafter Anfragen. Sicherstellung der Funktionsfähigkeit in der finalen Version der Anwendung. |
-| |
 ---
 
 ## Design Decisions that I led
 
-- [00: Title](../design-decisions/dd-00.md)
-- [01: How to access the database - SQL or SQLAlchemy](../design-decisions/dd-01.md)
+- [02: Filter und vereinfachtes Nutzerprofil](../design-decisions/dd-02.md)
+- [11: Zentralisierte HTTP-404-Fehlerbehandlung](../design-decisions/dd-11.md)
+- [12: Öffentlicher Zugriff auf Praktikumsdetailseiten](../design-decisions/dd-12.md)
 
 ---
 

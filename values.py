@@ -9,15 +9,6 @@ class Role(StrEnum):
     COMPANY = "company"
 
 
-# Quellen der Praktikumsanzeigen
-
-class Source(StrEnum):
-    DIRECT = "direct"
-    JOOBLE = "jooble"
-    ADZUNA = "adzuna"
-    BA = "ba"
-
-
 # Arbeitsmodelle
 
 class WorkModel(StrEnum):

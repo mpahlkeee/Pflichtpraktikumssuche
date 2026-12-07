@@ -111,21 +111,34 @@ Die Verlinkung von der Praktikumsdetailseite zum Unternehmensprofil erfolgt zu e
 
 ## Portfolio Ownership
 
-Ich mache Portfolio **D** in unserem **4-Personen** Team.
+Ich übernehme Portfolio **D** in unserem **4-Personen-Team**.
 
-**In addition**, supply ample proof of ownership, primarily through work diary entries, git commit traces, and other useful artifacts. Maintain a table like this.]
+Meine Verantwortung besteht darin, die teamübergreifende
+Konsistenz der Produktregeln sicherzustellen, die Qualität und
+Vollständigkeit der gemeinsamen Projektdokumentation zu
+koordinieren und die finale Abgabe des Projekts vorzubereiten.
 
 | Portfolio Task | Proof |
-| :-- | :-- |
-| **Discovery Process** | |
-| Plan discovery activities | [Discovery Plan](../product-discovery/material/02-up/.todo) |
-| Maintain discovery evidence | *01.11.:* I reminded everybody to upload their discovery evidence |
-| | *05.11.:* I checked all uploads for completeness |
-**API** | |
-| Integrate API behavior | [74a6b7](https://github.com/hwrberlin/fswd/commit/74a6b7) |
-| | |
-| | |
-
+| --- | --- |
+| **Product Rules** | |
+| Identify shared product rules | *19.11.2026:* Abstimmung gemeinsamer Produktregeln hinsichtlich der Benutzerrollen, der Erstellung eigener Praktikumsanzeigen durch Unternehmen und der geografischen Beschränkung auf Berlin. |
+| | *24.11.2026:* Festlegung einheitlicher Tätigkeitsbereiche für Praktikumsanzeigen als Grundlage für die Anzeigenerstellung und die Such- und Filterfunktionen. |
+| Integrate domain behavior | *25.11.2026:* Abstimmung der Produktregeln zwischen Benutzerverwaltung, Anzeigenverwaltung und Datenmodell. |
+| | *27.11.2026:* Abgleich der Zugriffsberechtigungen und Eigentümerschaft zwischen Unternehmensprofilen und Praktikumsanzeigen. |
+| Align HTML and API behavior | *xxx.2026:* Überprüfung, ob die API-Endpunkte und die Benutzeroberfläche dieselben Produktregeln, Validierungen und Zugriffsberechtigungen berücksichtigen. |
+| **Documentation Quality** | |
+| Maintain documentation structure | *05.12.2026:* Überprüfung der gemeinsamen Dokumentationsstruktur hinsichtlich der vorgegebenen Markdown-Dateien, Ordnerstruktur und internen Verlinkungen. |
+| Coordinate documentation quality | *29.11.2026:* Abgleich des gemeinsamen Datenmodells mit der tatsächlichen Implementierung und Überprüfung der beschriebenen Entitäten und Beziehungen. |
+| | *30.11.2026:* Abstimmung der Dokumentation der Usability-Tests und der daraus abgeleiteten Anpassungen. |
+| | *07.12.2026:* Überprüfung der Dokumentation hinsichtlich einheitlicher Begriffe, verständlicher Beschreibungen und funktionierender Verlinkungen. |
+| Review design decisions | *07.12.2026:* Überprüfung der gemeinsamen Design Decisions hinsichtlich der vorgegebenen Struktur, nachvollziehbarer Entscheidungsbegründungen und der Bewertung möglicher Alternativen. [Design Decisions](https://github.com/mpahlkeee/Pflichtpraktikumssuche/tree/main/docs/design-decisions) |
+| Verify contribution documentation | *xxx.2026:* Überprüfung der Contribution Pages aller vier Teammitglieder hinsichtlich der vollständigen Beschreibung ihrer Vertical Features, Portfolio-Aufgaben und entsprechender Nachweise. [Contributors](https://github.com/mpahlkeee/Pflichtpraktikumssuche/tree/main/docs/contributors) |
+| **Repository Delivery** | |
+| Coordinate release identification | *06.12.2026:* Abstimmung mit allen Teammitgliedern hinsichtlich noch ausstehender Implementierungs- und Dokumentationsaufgaben. |
+| | *xxxx.2026:* Überprüfung, ob alle relevanten Features und Dokumentationsänderungen in den Main-Branch integriert wurden. |
+| | *xxxx.2026:* Gemeinsame Festlegung und Dokumentation des finalen Submission-Commits. |
+| Verify readme instructions | *07.12.2026:* Ausarbeitung einer einheitlichen Installations- und Startanleitung für das gesamte Projekt, damit externe Personen die Anwendung selbstständig einrichten und ausführen können. [README](https://github.com/mpahlkeee/Pflichtpraktikumssuche/blob/main/README.md) |
+| | *xxxx.2026:* Überprüfung der vollständigen Installationsanleitung durch einen Test in einer neuen lokalen Umgebung. |
 ---
 
 ## Design Decisions that I led

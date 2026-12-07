@@ -1,8 +1,9 @@
+
 from decimal import Decimal
 
 from db import db
 from models import Internship, Category, Company
-from values import Source, Role, WorkModel, CompensationStatus
+from values import Role, WorkModel, CompensationStatus
 
 
 # Unternehmen abrufen
@@ -50,8 +51,8 @@ def anzeigendaten_uebertragen(anzeige, form):
 
     anzeige.title = anzeige.title.strip()
     anzeige.description = anzeige.description.strip()
-    anzeige.requirements = anzeige.requirements.strip()
-    anzeige.application_url = anzeige.application_url.strip()
+    anzeige.requirements = (anzeige.requirements or "").strip()
+    anzeige.application_url = (anzeige.application_url or "").strip()
 
     anzeige.work_model = WorkModel(form.work_model.data)
 
@@ -73,8 +74,6 @@ def anzeige_erstellen(form, user_id):
 
     anzeige = Internship(
         company_id=unternehmen.id,
-        source=Source.DIRECT,
-        external_id=None
     )
 
     try:
@@ -98,10 +97,7 @@ def direkte_anzeigen_abrufen(unternehmen_id):
 
     return db.session.execute(
         db.select(Internship)
-        .filter_by(
-            company_id=unternehmen_id,
-            source=Source.DIRECT
-        )
+        .filter_by(company_id=unternehmen_id)
         .order_by(Internship.id.desc())
     ).scalars().all()
 
@@ -125,7 +121,6 @@ def anzeige_abrufen(anzeige_id, user_id):
         db.select(Internship).filter_by(
             id=anzeige_id,
             company_id=unternehmen.id,
-            source=Source.DIRECT
         )
     ).scalar_one_or_none()
 

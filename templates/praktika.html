@@ -67,7 +67,7 @@
     dauer=dauer or none, beginn=beginn or none) %}
 
 {% for anzeige in anzeigen %}
-    {% if anzeige.source == "arbeitnow" %}
+    {% if anzeige.external_id is defined %}
         {% set detail_url = url_for('praktikum_detail_extern', slug=anzeige.external_id, **suchfilter) %}
     {% else %}
         {% set detail_url = url_for('praktikum_detail', anzeige_id=anzeige.id, **suchfilter) %}
@@ -88,7 +88,7 @@
                     {% if anzeige.location %}
                         <p class="text-muted mb-2">{{ anzeige.location }}</p>
                     {% endif %}
-                    {% if anzeige.source == "direct" and anzeige.start_date %}
+                    {% if anzeige.external_id is not defined and anzeige.start_date %}
                         <p class="mb-2">Praktikumsbeginn: {{ anzeige.start_date.strftime('%d.%m.%Y') }}</p>
                     {% endif %}
                 </div>

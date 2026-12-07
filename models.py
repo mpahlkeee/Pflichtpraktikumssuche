@@ -1,5 +1,6 @@
+
 from db import db
-from values import CompensationStatus, Role, Source, WorkModel
+from values import CompensationStatus, Role, WorkModel
 
 
 def enum_column(enum_class, constraint_name):
@@ -84,22 +85,6 @@ class Internship(db.Model):
     __tablename__ = "internships"
 
     __table_args__ = (
-        db.UniqueConstraint(
-            "source",
-            "external_id",
-            name="uq_internships_source_external_id",
-        ),
-
-        db.CheckConstraint(
-            f"(source = '{Source.DIRECT.value}' "
-            "AND company_id IS NOT NULL "
-            "AND external_id IS NULL) "
-            f"OR (source <> '{Source.DIRECT.value}' "
-            "AND external_id IS NOT NULL "
-            "AND length(trim(external_id)) > 0)",
-            name="ck_internships_source_identity",
-        ),
-
         db.CheckConstraint(
             "duration_min_weeks IS NULL OR duration_min_weeks > 0",
             name="ck_internships_duration_min",
@@ -153,14 +138,8 @@ class Internship(db.Model):
     company_id = db.Column(
         db.Integer,
         db.ForeignKey("companies.id", ondelete="RESTRICT"),
-    )
-
-    source = db.Column(
-        enum_column(Source, "ck_internships_source"),
         nullable=False,
     )
-
-    external_id = db.Column(db.Text)
 
     title = db.Column(db.Text, nullable=False)
 
@@ -217,7 +196,9 @@ class Category(db.Model):
     __tablename__ = "categories"
 
     id = db.Column(db.Integer, primary_key=True)
+
     slug = db.Column(db.Text, unique=True, nullable=False)
+
     name = db.Column(db.Text, nullable=False)
 
     internships = db.relationship(

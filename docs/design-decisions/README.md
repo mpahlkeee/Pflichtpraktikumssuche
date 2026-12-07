@@ -9,7 +9,7 @@
 - [05: Rollenabhängige Navigationsleiste für Unternehmen](dd-05.md) (Lea Karadas)
 - [06: Mehrstufige Datenvalidierung](dd-06.md) (Leonie Apel)
 - [07: Öffentliche Unternehmensprofile](dd-07.md) (Leonie Apel)
-- [08: Einheitliches Datenmodell für Praktikumsanzeigen](dd-08.md) (Maja Pahlke)
+- [08: Umgang mit fehlenden Angaben bei der Praktikumsfilterung](dd-08.md) (Maja Pahlke)
 - [09: Auswahl geeigneter externer APIs](dd-09.md) (Maja Pahlke)
 - [10: Abruf und Speicherung externer Praktikumsanzeigen](dd-10.md) (Maja Pahlke)
 - [11: Zentralisierte HTTP-404-Fehlerbehandlung](dd-11.md) (Mehmet Arif Baykal)

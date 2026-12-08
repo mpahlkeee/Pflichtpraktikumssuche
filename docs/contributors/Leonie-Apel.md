@@ -113,32 +113,48 @@ Die Verlinkung von der Praktikumsdetailseite zum Unternehmensprofil erfolgt zu e
 
 Ich übernehme Portfolio **D** in unserem **4-Personen-Team**.
 
-Meine Verantwortung besteht darin, die teamübergreifende
-Konsistenz der Produktregeln sicherzustellen, die Qualität und
-Vollständigkeit der gemeinsamen Projektdokumentation zu
-koordinieren und die finale Abgabe des Projekts vorzubereiten.
+Meine Verantwortung besteht darin, die teamübergreifende Konsistenz der Produktregeln sicherzustellen, die Qualität und Vollständigkeit der gemeinsamen Projektdokumentation zu koordinieren und die finale Abgabe des Projekts vorzubereiten.
+
+Dabei unterstütze ich die Integration der einzelnen Vertical Features in eine gemeinsame Anwendungsstruktur und achte darauf, dass technische Implementierung, fachliche Anforderungen und Projektdokumentation aufeinander abgestimmt sind.
+
+## Portfolio Ownership
+
+Ich übernehme Portfolio **D** in unserem **4-Personen-Team**.
+
+Meine Verantwortung besteht darin, die teamübergreifende Konsistenz der Produktregeln sicherzustellen, die Qualität und Vollständigkeit der gemeinsamen Projektdokumentation zu koordinieren und die finale Abgabe des Projekts vorzubereiten.
+
+Dabei unterstütze ich die Integration der einzelnen Vertical Features in eine gemeinsame Anwendungsstruktur und achte darauf, dass technische Implementierung, fachliche Anforderungen und Projektdokumentation aufeinander abgestimmt sind.
 
 | Portfolio Task | Proof |
-| --- | --- |
+|---|---|
 | **Product Rules** | |
-| Identify shared product rules | *19.11.2026:* Abstimmung gemeinsamer Produktregeln hinsichtlich der Benutzerrollen, der Erstellung eigener Praktikumsanzeigen durch Unternehmen und der geografischen Beschränkung auf Berlin. |
-| | *24.11.2026:* Festlegung einheitlicher Tätigkeitsbereiche für Praktikumsanzeigen als Grundlage für die Anzeigenerstellung und die Such- und Filterfunktionen. |
-| Integrate domain behavior | *25.11.2026:* Abstimmung der Produktregeln zwischen Benutzerverwaltung, Anzeigenverwaltung und Datenmodell. |
-| | *27.11.2026:* Abgleich der Zugriffsberechtigungen und Eigentümerschaft zwischen Unternehmensprofilen und Praktikumsanzeigen. |
-| Align HTML and API behavior | *xxx.2026:* Überprüfung, ob die API-Endpunkte und die Benutzeroberfläche dieselben Produktregeln, Validierungen und Zugriffsberechtigungen berücksichtigen. |
+| Identify shared product rules | *19.11.2026:* Abstimmung gemeinsamer Produktregeln hinsichtlich der Benutzerrollen, der Erstellung eigener Praktikumsanzeigen durch Unternehmen und der ursprünglichen geografischen Beschränkung auf Berlin. Dokumentation der Entscheidung zur Erstellung von Unternehmensanzeigen. [da65195](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/da65195) |
+| | *24.–25.11.2026:* Festlegung einheitlicher Tätigkeitsbereiche für Praktikumsanzeigen als Grundlage für die Anzeigenerstellung sowie die Such- und Filterfunktionen. Integration der Kategorien in die zentrale Anwendungsstruktur. [a7a6f36](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/a7a6f36) |
+| Integrate domain behavior | *25.11.2026:* Abstimmung und Integration der Produktregeln zwischen Benutzerverwaltung, Anzeigenverwaltung, Formularen und Datenmodell. [a7a6f36](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/a7a6f36) |
+| | *07.12.2026:* Überarbeitung des gemeinsamen Datenmodells und Anpassung der davon abhängigen Geschäftslogik. Entfernung nicht mehr benötigter Datenfelder und Erstellung einer SQL-Migration. [9d756a5](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/9d756a5) |
+| | *07.12.2026:* Übergreifendes Refactoring der Geschäftslogik zur Reduzierung redundanter Implementierungen und zur Vereinheitlichung der Verarbeitung von Anfragen, Formularen und Praktikumsanzeigen. [6976071](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/6976071) |
+| Align HTML and API behavior | *07.12.2026:* Implementierung der REST-API einschließlich OpenAPI-Spezifikation sowie Validierung der HTTP-Anfragen und -Antworten. [a547ec0](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/a547ec0) |
+| | *07.12.2026:* Vereinheitlichung der gemeinsamen Geschäftslogik zwischen HTML-Routen, REST-API, Anzeigenverwaltung und Formularverarbeitung, um redundante und potenziell widersprüchliche Implementierungen zu vermeiden. [6976071](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/6976071) |
+| | *08.12.2026:* Überarbeitung der REST-API und Integration der API-Endpunkte in die zentrale Anwendungsstruktur. [2ae44b3](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/2ae44b3) |
 | **Documentation Quality** | |
-| Maintain documentation structure | *05.12.2026:* Überprüfung der gemeinsamen Dokumentationsstruktur hinsichtlich der vorgegebenen Markdown-Dateien, Ordnerstruktur und internen Verlinkungen. |
-| Coordinate documentation quality | *29.11.2026:* Abgleich des gemeinsamen Datenmodells mit der tatsächlichen Implementierung und Überprüfung der beschriebenen Entitäten und Beziehungen. |
-| | *30.11.2026:* Abstimmung der Dokumentation der Usability-Tests und der daraus abgeleiteten Anpassungen. |
-| | *07.12.2026:* Überprüfung der Dokumentation hinsichtlich einheitlicher Begriffe, verständlicher Beschreibungen und funktionierender Verlinkungen. |
-| Review design decisions | *07.12.2026:* Überprüfung der gemeinsamen Design Decisions hinsichtlich der vorgegebenen Struktur, nachvollziehbarer Entscheidungsbegründungen und der Bewertung möglicher Alternativen. [Design Decisions](https://github.com/mpahlkeee/Pflichtpraktikumssuche/tree/main/docs/design-decisions) |
-| Verify contribution documentation | *xxx.2026:* Überprüfung der Contribution Pages aller vier Teammitglieder hinsichtlich der vollständigen Beschreibung ihrer Vertical Features, Portfolio-Aufgaben und entsprechender Nachweise. [Contributors](https://github.com/mpahlkeee/Pflichtpraktikumssuche/tree/main/docs/contributors) |
+| Maintain documentation structure | *29.10.2026:* Vereinheitlichung der Struktur und Formatierung der Contributor Pages. [9eff48c](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/9eff48c), [bfe6493](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bfe6493) |
+| | *02.11.2026:* Überarbeitung der Struktur der Value Proposition und Korrektur der Zuordnung von Dokumentationsinhalten innerhalb der Product Discovery. [997cf4b](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/997cf4b), [429129a](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/429129a) |
+| | *09.11.2026:* Überarbeitung der Design-Challenge-Dokumentation sowie strukturierte Ablage und Verlinkung der Recherche- und Brainstorming-Materialien innerhalb der vorgesehenen Ordnerstruktur. [a7647de](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/a7647de), [dc95544](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/dc95544), [9ab7fc4](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/9ab7fc4) |
+| | *05.12.2026:* Überprüfung der gemeinsamen Dokumentationsstruktur hinsichtlich der vorgegebenen Markdown-Dateien, Ordnerstruktur und internen Verlinkungen. |
+| | *07.12.2026:* Aktualisierung der zentralen Design-Decision-Übersicht, Ergänzung fehlender Einträge und Korrektur interner Verlinkungen. [7174c61](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/7174c61), [656adfb](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/656adfb), [6d3da63](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/6d3da63) |
+| Coordinate documentation quality | *29.11.2026:* Ausarbeitung der gemeinsamen Datenmodell-Dokumentation und Abgleich mit der tatsächlichen Implementierung hinsichtlich der Entitäten, Attribute und Beziehungen. [f9f591e](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/f9f591e) |
+| | *30.11.2026:* Dokumentation des Usability-Tests für Login und Registrierung sowie der daraus abgeleiteten Anpassungen. Ergänzung entsprechender Vorher-Nachher-Nachweise. [665bb78](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/665bb78), [695f4a7](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/695f4a7), [4388d64](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/4388d64) |
+| | *07.–08.12.2026:* Sicherstellung der inhaltlichen Konsistenz zwischen Value Proposition, Design Challenge, Target Users + Problems, Solution Elements und Projektbeschreibung nach der Erweiterung des geografischen Anwendungsumfangs von Berlin auf ganz Deutschland. [d64ed5d](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/d64ed5d), [cbb5478](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/cbb5478), [edd72e0](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/edd72e0), [13531c4](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/13531c4), [d025f15](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/d025f15) |
+| Review design decisions | *06.12.2026:* Überprüfung der gemeinsamen Design Decisions hinsichtlich der vorgegebenen Struktur, nachvollziehbarer Entscheidungsbegründungen, der Bewertung möglicher Alternativen sowie der Vollständigkeit und Qualität der zugehörigen Referenzen. [Design Decisions](https://github.com/mpahlkeee/Pflichtpraktikumssuche/tree/main/docs/design-decisions) |
+| | *08.12.2026:* Abschließende Überprüfung der zuvor überarbeiteten Design Decisions und ihrer Referenzen. Nachweise der Änderungen vom 07.–08.12.2026: [DD-01](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/435c16b), [DD-02](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/145be78), [DD-03](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/af9ba68), [DD-05](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/7635e1e), [DD-06](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/a82cc6e), [DD-07](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/5642f17), [DD-08](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/901da7e), [DD-09](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/a3a4030), [DD-10](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/33adf48), [DD-11](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/4f65542), [DD-12](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/f138bd1), [DD-13](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/59ffd5e), [DD-14](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/6405f27). |
+| Verify contribution documentation | *08.12.2026:* Überprüfung der Contribution Pages aller vier Teammitglieder hinsichtlich der vollständigen Beschreibung ihrer Vertical Features, Portfolio-Aufgaben, Design Decisions und entsprechender Nachweise. [Lea](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/715c6fc), [Maja](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/9c83439), [Mehmet](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/84adc87), [Mehmet – weitere Anpassungen](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/be76d86), [Leonie](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/3e0cfd6), [Contributors](https://github.com/mpahlkeee/Pflichtpraktikumssuche/tree/main/docs/contributors) |
 | **Repository Delivery** | |
-| Coordinate release identification | *06.12.2026:* Abstimmung mit allen Teammitgliedern hinsichtlich noch ausstehender Implementierungs- und Dokumentationsaufgaben. |
-| | *xxxx.2026:* Überprüfung, ob alle relevanten Features und Dokumentationsänderungen in den Main-Branch integriert wurden. |
-| | *xxxx.2026:* Gemeinsame Festlegung und Dokumentation des finalen Submission-Commits. |
-| Verify readme instructions | *07.12.2026:* Ausarbeitung einer einheitlichen Installations- und Startanleitung für das gesamte Projekt, damit externe Personen die Anwendung selbstständig einrichten und ausführen können. [README](https://github.com/mpahlkeee/Pflichtpraktikumssuche/blob/main/README.md) |
-| | *xxxx.2026:* Überprüfung der vollständigen Installationsanleitung durch einen Test in einer neuen lokalen Umgebung. |
+| Coordinate release identification | *05.12.2026:* Abstimmung mit allen Teammitgliedern hinsichtlich noch ausstehender Implementierungs- und Dokumentationsaufgaben. |
+| | *XX.12.2026:* Abschließende Überprüfung, ob alle relevanten Features und Dokumentationsänderungen in den Main-Branch integriert wurden. |
+| |
+| Verify readme instructions | *07.12.2026:* Ausarbeitung einer einheitlichen und ausführlichen Installations- und Startanleitung für das gesamte Projekt, damit externe Personen die Anwendung selbstständig einrichten und ausführen können. [f67ee71](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/f67ee71), [README](https://github.com/mpahlkeee/Pflichtpraktikumssuche/blob/main/README.md) |
+| | *xxx.2026:* Aktualisierung der Projektbeschreibung entsprechend dem erweiterten Anwendungsumfang und der aktuellen Ausrichtung von Praktify.|
+| | *XX.12.2026:* Überprüfung der vollständigen Installationsanleitung durch einen Test in einer neuen lokalen Umgebung. |
 ---
 
 ## Design Decisions that I led

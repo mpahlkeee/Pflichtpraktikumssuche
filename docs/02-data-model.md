@@ -4,15 +4,15 @@
 
 ## Overview
 
-Unsere Plattform verwendet eine relationale SQLite-Datenbank, auf die über Flask-SQLAlchemy zugegriffen wird. Das Datenmodell umfasst Benutzerkonten, Unternehmensprofile, Praktikumsanzeigen, Tätigkeitsbereiche, Kategoriezuordnungen und Favoriten.
+Unsere Plattform basiert auf einer relationalen SQLite-Datenbank, auf die mithilfe von Flask-SQLAlchemy zugegriffen wird. Das Datenmodell umfasst Benutzerkonten, Unternehmensprofile, Praktikumsanzeigen, Tätigkeitsbereiche, Kategoriezuordnungen und Favoriten.
 
-Die beiden Nutzergruppen, Studierende und Unternehmen, werden über eine gemeinsame Benutzerentität mit unterschiedlichen Rollen abgebildet. Unternehmen besitzen zusätzlich ein Unternehmensprofil, über das sie eigene Praktikumsanzeigen veröffentlichen und verwalten können.
+Die beiden Nutzergruppen – Studierende und Unternehmen – werden über eine gemeinsame Benutzerentität mit unterschiedlichen Rollen abgebildet. Unternehmensspezifische Informationen werden zusätzlich in einem separaten Unternehmensprofil gespeichert. Dadurch können Unternehmen eigene Praktikumsanzeigen veröffentlichen und verwalten, während Studierende die Plattform zur Suche und Verwaltung interessanter Praktikumsangebote nutzen können.
 
-Die Plattform kombiniert direkt von Unternehmen veröffentlichte Praktikumsanzeigen mit externen Praktikumsanzeigen, die über die Arbeitnow-API bezogen werden. Während direkt veröffentlichte Anzeigen dauerhaft in der relationalen Datenbank gespeichert werden, werden externe Anzeigen separat zwischengespeichert und für die gemeinsame Darstellung aufbereitet.
+Die Plattform kombiniert direkt von Unternehmen veröffentlichte Praktikumsanzeigen mit externen Stellenangeboten, die über die Arbeitnow-API bezogen werden. Während direkt veröffentlichte Anzeigen dauerhaft in der relationalen Datenbank gespeichert werden, werden externe Anzeigen separat zwischengespeichert und für die gemeinsame Darstellung aufbereitet.
 
-Der geografische Fokus der Plattform umfasst ganz Deutschland. Die ursprüngliche Beschränkung auf Berlin wurde aufgehoben, um eine größere Auswahl an geeigneten Praktikumsstellen zu ermöglichen.
+Der geografische Fokus der Plattform erstreckt sich auf ganz Deutschland. Die ursprüngliche Beschränkung auf Berlin wurde aufgehoben, um Studierenden eine größere Auswahl an geeigneten Praktikumsstellen zu bieten.
 
-Vordefinierte Tätigkeitsbereiche bilden die Grundlage für die Kategorisierung und Filterung der Praktikumsanzeigen. Ergänzend ermöglicht eine Suchfunktion das gezielte Auffinden relevanter Stellenangebote. Über die Favoritenverwaltung können Studierende interessante Praktikumsanzeigen speichern und später erneut aufrufen.
+Für die Kategorisierung und Filterung der Praktikumsanzeigen stehen vordefinierte Tätigkeitsbereiche zur Verfügung. Ergänzend ermöglicht eine Suchfunktion das gezielte Auffinden relevanter Stellenangebote. Angemeldete Studierende können interessante Praktikumsanzeigen außerdem über eine persönliche Favoritenverwaltung speichern und zu einem späteren Zeitpunkt erneut aufrufen.
 
 ## Entity-Relationship Diagram
 
@@ -82,51 +82,53 @@ erDiagram
 
 Die Tabelle `users` bildet die gemeinsame Grundlage für beide Nutzergruppen. Über das Attribut `role` wird zwischen Studierenden (`student`) und Unternehmen (`company`) unterschieden.
 
-Unternehmensspezifische Informationen werden getrennt von den allgemeinen Zugangsdaten in der Tabelle `companies` gespeichert. Bei der Registrierung eines Unternehmens wird automatisch ein zugehöriges Unternehmensprofil erstellt. Studierende benötigen hingegen kein zusätzliches Profil.
+Unternehmensspezifische Informationen werden getrennt von den allgemeinen Zugangsdaten in der Tabelle `companies` gespeichert. Bei der Registrierung eines Unternehmens wird automatisch ein entsprechendes Unternehmensprofil angelegt. Studierende benötigen hingegen kein zusätzliches Profil.
 
-Unternehmen können ihr öffentliches Unternehmensprofil bearbeiten sowie eigene Praktikumsanzeigen erstellen, bearbeiten und löschen. Die Rollen- und Eigentümerprüfung erfolgt innerhalb der Anwendungslogik.
+Unternehmen können ihr öffentliches Unternehmensprofil bearbeiten sowie eigene Praktikumsanzeigen erstellen, bearbeiten und löschen. Die Berechtigungen werden anhand der jeweiligen Benutzerrolle und der Eigentumsverhältnisse innerhalb der Anwendungslogik überprüft.
 
-Studierende können die Praktikumsübersicht, die Such- und Filterfunktionen sowie die Detailansichten auch ohne Benutzerkonto nutzen. Für die persönliche Favoritenverwaltung ist hingegen eine Registrierung und Anmeldung erforderlich.
+Die Praktikumsübersicht, Such- und Filterfunktionen sowie die Detailansichten sind auch ohne Benutzerkonto zugänglich. Für die Nutzung der persönlichen Favoritenverwaltung ist hingegen eine Registrierung und Anmeldung erforderlich.
 
 ### Internships
 
-Die Tabelle `internships` bildet das zentrale relationale Datenmodell für Praktikumsanzeigen ab. Sie dient insbesondere der dauerhaften Speicherung direkt von Unternehmen veröffentlichter Anzeigen.
+Die Tabelle `internships` bildet das zentrale Datenmodell für Praktikumsanzeigen. Sie dient insbesondere der Speicherung von Stellenangeboten, die direkt von Unternehmen veröffentlicht werden.
 
 Über das Attribut `source` kann zwischen unterschiedlichen Anzeigenquellen unterschieden werden. Direkt veröffentlichte Anzeigen werden der Quelle `direct` zugeordnet.
 
-Direkt veröffentlichte Praktikumsanzeigen müssen einem registrierten Unternehmen zugeordnet sein. Das Datenmodell sieht darüber hinaus die Möglichkeit vor, externe Anzeigen unabhängig von einem Unternehmensprofil anhand einer externen ID zu identifizieren.
+Direkt veröffentlichte Praktikumsanzeigen müssen einem registrierten Unternehmen zugeordnet sein. Das Datenmodell unterstützt darüber hinaus die Möglichkeit, externe Anzeigen anhand einer externen ID zu identifizieren, ohne dass zwingend ein Unternehmensprofil hinterlegt sein muss.
 
-Die aktuell über die Arbeitnow-API bezogenen Anzeigen werden jedoch separat zwischengespeichert und nicht dauerhaft in der Tabelle `internships` abgelegt. Für die gemeinsame Darstellung werden interne und externe Anzeigen innerhalb der Anwendungslogik zusammengeführt.
+Die aktuell über die Arbeitnow-API bezogenen Anzeigen werden jedoch separat zwischengespeichert und nicht dauerhaft in der Tabelle `internships` abgelegt. Für die gemeinsame Darstellung werden interne und externe Anzeigen innerhalb der Anwendungslogik zusammengeführt und an eine einheitliche Struktur angepasst.
 
-Das Attribut `location` ermöglicht die Angabe unterschiedlicher Praktikumsstandorte innerhalb Deutschlands. Die ursprüngliche Beschränkung auf Berlin wurde aufgehoben.
+Das Attribut `location` ermöglicht die Angabe unterschiedlicher Praktikumsstandorte innerhalb Deutschlands. Damit können Praktikumsangebote unabhängig von ihrem jeweiligen Bundesland erfasst und dargestellt werden.
 
-Datenbank-Constraints stellen sicher, dass die Angaben zur Praktikumsdauer und Vergütung konsistent sind. Weitere Validierungen erfolgen innerhalb der Anwendungslogik und der Eingabeformulare.
+Datenbank-Constraints gewährleisten die Einhaltung grundlegender Regeln, beispielsweise bei Angaben zur Praktikumsdauer und Vergütung. Ergänzende Validierungen werden innerhalb der Anwendungslogik und über die Eingabeformulare umgesetzt.
 
-Über `application_url` werden Links zum externen Bewerbungsprozess gespeichert. Bewerbungen selbst werden nicht innerhalb der Plattform verwaltet.
+Über das Attribut `application_url` werden Links zum jeweiligen externen Bewerbungsprozess hinterlegt. Die eigentliche Bewerbung wird nicht innerhalb der Plattform durchgeführt, sondern erfolgt über die angegebene externe Bewerbungsseite.
+
 
 ### Categories and Internship Categories
 
-Die Tabelle `categories` enthält 22 vordefinierte wirtschaftswissenschaftlich ausgerichtete Tätigkeitsbereiche. Diese werden zentral in `values.py` definiert und beim Start der Anwendung in der Datenbank angelegt, sofern sie noch nicht vorhanden sind.
+Die Tabelle `categories` enthält 22 vordefinierte wirtschaftswissenschaftlich ausgerichtete Tätigkeitsbereiche. Diese werden zentral in `values.py` definiert und beim Start der Anwendung in der Datenbank angelegt, sofern sie dort noch nicht vorhanden sind.
 
-Über die Zuordnungstabelle `internship_categories` können Praktikumsanzeigen mehreren Tätigkeitsbereichen zugeordnet werden. Dadurch lassen sich auch fachübergreifende Praktikumsanzeigen abbilden.
+Über die Zuordnungstabelle `internship_categories` können Praktikumsanzeigen einem oder mehreren Tätigkeitsbereichen zugeordnet werden. Dadurch lassen sich auch Stellenangebote abbilden, die mehrere fachliche Schwerpunkte umfassen.
 
-Bei direkt veröffentlichten Anzeigen wird über die Anwendungslogik ein Tätigkeitsbereich ausgewählt. Das Datenmodell unterstützt darüber hinaus die Zuordnung mehrerer Tätigkeitsbereiche.
+Bei direkt veröffentlichten Anzeigen wird über die Anwendungslogik ein Tätigkeitsbereich ausgewählt. Das Datenmodell ermöglicht darüber hinaus grundsätzlich die Zuordnung mehrerer Kategorien zu einer Praktikumsanzeige.
 
-Die vordefinierten Kategorien bilden eine einheitliche Grundlage für die Kategorisierung und Filterung der Praktikumsangebote.
+Die vordefinierten Kategorien schaffen eine einheitliche Grundlage für die Klassifizierung und Filterung der verfügbaren Praktikumsangebote.
 
-Der zusammengesetzte Primärschlüssel verhindert doppelte Kategoriezuordnungen. Beim Löschen einer Praktikumsanzeige werden die zugehörigen Kategoriezuordnungen entfernt.
+Der zusammengesetzte Primärschlüssel der Zuordnungstabelle verhindert doppelte Kategoriezuordnungen. Beim Löschen einer Praktikumsanzeige werden die zugehörigen Kategoriezuordnungen ebenfalls entfernt.
+
 
 ### Favorites
 
-Die Tabelle `favorites` bildet die Interaktion zwischen Studierenden und dem Praktikumsangebot ab. Interessante Praktikumsanzeigen können einem Benutzerkonto zugeordnet und für einen späteren Zugriff gespeichert werden.
+Die Tabelle `favorites` bildet die Verbindung zwischen Studierenden und den von ihnen gespeicherten Praktikumsanzeigen ab. Interessante Stellenangebote können einem Benutzerkonto zugeordnet und für einen späteren Zugriff gespeichert werden.
 
-Die Beziehung zwischen Benutzern und Praktikumsanzeigen stellt eine Many-to-Many-Beziehung dar. Ein Benutzer kann mehrere Praktikumsanzeigen als Favoriten speichern, während eine Praktikumsanzeige von mehreren Benutzern favorisiert werden kann.
+Zwischen Benutzern und Praktikumsanzeigen besteht eine Many-to-Many-Beziehung. Ein Benutzer kann mehrere Praktikumsanzeigen als Favoriten speichern, während eine Anzeige gleichzeitig von mehreren Benutzern favorisiert werden kann.
 
 Der zusammengesetzte Primärschlüssel verhindert, dass dieselbe Praktikumsanzeige von einem Benutzer mehrfach als Favorit gespeichert wird.
 
-Beim Löschen einer Praktikumsanzeige oder eines Benutzerkontos werden die zugehörigen Favoriten entfernt.
+Beim Löschen einer Praktikumsanzeige oder eines Benutzerkontos werden die entsprechenden Favoriteneinträge ebenfalls entfernt.
 
-Über die persönliche Favoritenübersicht können angemeldete Studierende gespeicherte Praktikumsanzeigen erneut aufrufen und bei Bedarf aus ihrer Favoritenliste entfernen.
+Über die persönliche Favoritenübersicht können angemeldete Studierende ihre gespeicherten Praktikumsanzeigen erneut aufrufen und bei Bedarf aus ihrer Favoritenliste entfernen.
 
 ## External Data Integration
 

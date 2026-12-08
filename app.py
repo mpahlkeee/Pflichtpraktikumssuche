@@ -3,6 +3,7 @@ from pathlib import Path
 
 from flask import Flask, abort, flash, redirect, render_template, request, session, url_for
 from flask_bootstrap import Bootstrap5
+from sqlalchemy import or_
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from anzeigen import (
@@ -141,9 +142,22 @@ def externe_anzeige_fuer_template(anzeige):
     }
 
 
+def suchbegriff_passt(anzeige, suchbegriffe):
+    felder = [
+        anzeige.get("title", ""),
+        anzeige.get("company_name", ""),
+        anzeige.get("location", ""),
+    ]
+    felder.extend(TAETIGKEITSBEREICHE.get(slug, "") for slug in anzeige.get("category_slugs", []))
+    suchtext = " ".join(felder).casefold()
+    return all(begriff.casefold() in suchtext for begriff in suchbegriffe)
+
+
 @app.route("/praktika")
 def praktika():
 
+    suchbegriff = request.args.get("suche", "").strip()
+    suchbegriffe = suchbegriff.split()
     kategorie = request.args.get("kategorie", "")
     verguetung = request.args.get("verguetung", "")
     arbeitsmodell = request.args.get("arbeitsmodell", "")
@@ -172,6 +186,19 @@ def praktika():
         or (dauer and dauer not in DAUEROPTIONEN)
     )
     abfrage = direkte_anzeigen_abfrage()
+    for begriff in suchbegriffe:
+        muster = (
+            "%"
+            + begriff.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+            + "%"
+        )
+        abfrage = abfrage.where(or_(
+            Internship.title.ilike(muster, escape="\\"),
+            Internship.company.has(Company.name.ilike(muster, escape="\\")),
+            Internship.location.ilike(muster, escape="\\"),
+            Internship.description.ilike(muster, escape="\\"),
+            Internship.categories.any(Category.name.ilike(muster, escape="\\")),
+        ))
 
     anzeigen = []
     ergebnisse_vollstaendig = True
@@ -213,7 +240,8 @@ def praktika():
                 standorte.setdefault(ort, anzeige["location"])
                 start_datum = anzeige.get("start_date")
                 if (
-                    (not standort or standort == ort)
+                    (not suchbegriffe or suchbegriff_passt(anzeige, suchbegriffe))
+                    and (not standort or standort == ort)
                     and (not kategorie or kategorie in anzeige["category_slugs"])
                     and (not verguetung or verguetung == anzeige.get("compensation_status"))
                     and (not arbeitsmodell or arbeitsmodell == anzeige.get("work_model"))
@@ -228,6 +256,7 @@ def praktika():
     return render_template(
         "praktika.html",
         anzeigen=anzeigen,
+        suchbegriff=suchbegriff,
         ergebnisse_vollstaendig=ergebnisse_vollstaendig,
         kategorien=CATEGORIES,
         standorte=dict(sorted(standorte.items())),

@@ -55,6 +55,6 @@ Durch die Eingrenzung auf BWL-Studierende und Unternehmen in Deutschland konzent
 7. [XING Recruiting – Auf welchen Plattformen schaltet man Stellenanzeigen für Werkstudenten und Praktikanten?](https://recruiting.xing.com/de/ratgeber/auf-welchen-plattformen-schaltet-man-stellenanzeigen-fuer-werkstudenten-und-praktikanten/)
 
 ## Raw Material
-[Anzahl BWL Studenten in Deutschland](material/02-up/BWL-Studenten.png)
+[Anzahl BWL Studenten in Deutschland](material/02-up/BWL-Studenten.jpeg)
 
 [Übersicht der Pflichtpraktika für BWL Studiengänge in Berlin](material/02-up/pflichtpraktika-uebersicht.pdf)

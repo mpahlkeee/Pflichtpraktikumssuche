@@ -157,7 +157,7 @@ Im Bereich API bin ich dafür verantwortlich, dass die API-Anbindung einen nachv
 ## Design Decisions that I led
 
 - [01: Vorgegebene Tätigkeitsbereiche](../design-decisions/dd-01.md)
-- [08: Einheitliches Datenmodell für Praktikumsanzeigen](../design-decisions/dd-08.md)
+- [08: Umgang mit fehlenden Angaben bei der Praktikumsfilterung](../design-decisions/dd-08.md)
 - [09: Auswahl geeigneter externer APIs](../design-decisions/dd-09.md)
 - [10: Abruf und Speicherung externer Praktikumsanzeigen](../design-decisions/dd-10.md)
 

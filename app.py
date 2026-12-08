@@ -1,8 +1,11 @@
 import os
 from pathlib import Path
 
-from flask import Flask, abort, flash, redirect, render_template, request, session, url_for
+from flask import Flask, abort, flash, jsonify, redirect, render_template, request, session, url_for
 from flask_bootstrap import Bootstrap5
+from openapi_core import OpenAPI
+from openapi_core.contrib.flask import FlaskOpenAPIRequest
+from openapi_core.contrib.flask.decorators import FlaskOpenAPIViewDecorator
 from sqlalchemy import or_
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -16,7 +19,6 @@ from anzeigen import (
     direkte_anzeigen_abrufen,
     unternehmen_abrufen,
 )
-from api import api
 from db import db
 from forms import (
     AnzeigeForm,
@@ -69,7 +71,6 @@ db.init_app(app)
 
 bootstrap = Bootstrap5(app)
 
-app.register_blueprint(api)
 
 # Datenbanktabellen und Tätigkeitsbereiche anlegen
 
@@ -781,6 +782,210 @@ def logout():
     )
 
     return redirect(url_for("index"))
+
+
+# REST-API und OpenAPI-Validierung
+
+class PraktifyOpenAPIRequest(FlaskOpenAPIRequest):
+
+    @property
+    def method(self):
+
+        # Flask bedient HEAD über die GET-Route.
+        return "get" if self.request.method == "HEAD" else super().method
+
+
+class ApiAnfragefehler:
+
+    def __call__(self, fehler):
+
+        return app.make_response((jsonify({"error": str(fehler[0])}), 400))
+
+
+class ApiValidierung(FlaskOpenAPIViewDecorator):
+
+    def handle_response(self, request, response, errors_handler):
+
+        # Fehler der Antwortvalidierung als Serverfehler behandeln.
+        return super().handle_response(request, response, self.antwortfehler)
+
+    def antwortfehler(self, fehler):
+
+        app.logger.error(
+            "OpenAPI-Response-Validierung fehlgeschlagen: %s",
+            fehler[0]
+        )
+
+        antwort = jsonify({
+            "error": "Die API-Antwort entspricht nicht der Spezifikation."
+        })
+        antwort.status_code = 500
+
+        return antwort
+
+
+openapi = OpenAPI.from_path(Path(__file__).with_name("openapi.yaml"))
+openapi_validiert = ApiValidierung(
+    openapi,
+    request_cls=PraktifyOpenAPIRequest,
+    errors_handler_cls=ApiAnfragefehler
+)
+
+
+# Tätigkeitsbereich serialisieren
+
+def kategorie_serialisieren(kategorie):
+
+    return {
+        "id": kategorie.id,
+        "slug": kategorie.slug,
+        "name": kategorie.name
+    }
+
+
+# Direkte Praktikumsanzeige serialisieren
+
+def praktikum_serialisieren(anzeige):
+
+    return {
+        "id": anzeige.id,
+        "source": "direct",
+        "title": anzeige.title,
+        "description": anzeige.description,
+        "company": anzeige.company.name,
+        "location": anzeige.location,
+        "requirements": anzeige.requirements,
+
+        "categories": [
+            kategorie_serialisieren(kategorie)
+            for kategorie in anzeige.categories
+        ],
+
+        "work_model": (
+            anzeige.work_model.value
+            if anzeige.work_model is not None
+            else None
+        ),
+
+        "compensation_status": (
+            anzeige.compensation_status.value
+            if anzeige.compensation_status is not None
+            else None
+        ),
+
+        "compensation_amount": (
+            float(anzeige.compensation_amount)
+            if anzeige.compensation_amount is not None
+            else None
+        ),
+
+        "duration_months": anzeige.duration_months,
+        "duration_min_weeks": anzeige.duration_min_weeks,
+        "duration_max_weeks": anzeige.duration_max_weeks,
+
+        "start_date": (
+            anzeige.start_date.isoformat()
+            if anzeige.start_date is not None
+            else None
+        ),
+
+        "application_url": anzeige.application_url
+    }
+
+
+# Externe Praktikumsanzeige serialisieren
+
+def externes_praktikum_serialisieren(anzeige, kategorien):
+
+    return {
+        "id": anzeige["external_id"],
+        "source": "arbeitnow",
+        "title": anzeige["title"],
+        "description": None,
+        "company": anzeige["company_name"],
+        "location": anzeige["location"],
+        "requirements": None,
+
+        "categories": [
+            kategorien[slug]
+            for slug in anzeige["category_slugs"]
+            if slug in kategorien
+        ],
+
+        "work_model": anzeige.get("work_model"),
+        "compensation_status": anzeige.get("compensation_status"),
+        "compensation_amount": None,
+
+        "duration_months": anzeige.get("duration_months"),
+        "duration_min_weeks": anzeige.get("duration_min_weeks"),
+        "duration_max_weeks": anzeige.get("duration_max_weeks"),
+
+        "start_date": (
+            anzeige["start_date"].isoformat()
+            if anzeige.get("start_date") is not None
+            else None
+        ),
+
+        "application_url": anzeige["application_url"]
+    }
+
+
+# Alle Tätigkeitsbereiche abrufen
+
+@app.route("/api/kategorien/")
+@openapi_validiert
+def kategorien_abrufen():
+
+    kategorien = db.session.scalars(db.select(Category).order_by(Category.name))
+
+    return jsonify([
+        kategorie_serialisieren(kategorie)
+        for kategorie in kategorien
+    ])
+
+
+# Alle Praktikumsanzeigen abrufen
+
+@app.route("/api/praktika/")
+@openapi_validiert
+def praktika_abrufen():
+
+    direkte_anzeigen = db.session.scalars(direkte_anzeigen_abfrage()).all()
+
+    ergebnisse = [
+        praktikum_serialisieren(anzeige)
+        for anzeige in direkte_anzeigen
+    ]
+
+    # Externe Arbeitnow-Anzeigen hinzufügen
+
+    if app.config["ARBEITNOW_LOKAL"]:
+
+        externe_anzeigen = zwischenstand_abrufen()
+
+        if externe_anzeigen is None:
+
+            return jsonify({
+                "error": "Arbeitnow-Daten sind vorübergehend nicht verfügbar."
+            }), 503
+
+        kategorien = {
+            kategorie.slug: kategorie_serialisieren(kategorie)
+            for kategorie in db.session.scalars(
+                db.select(Category)
+            )
+        }
+
+        for anzeige in externe_anzeigen:
+
+            ergebnisse.append(
+                externes_praktikum_serialisieren(
+                    anzeige,
+                    kategorien
+                )
+            )
+
+    return jsonify(ergebnisse)
 
 
 # Anwendung starten

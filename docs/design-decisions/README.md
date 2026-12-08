@@ -15,4 +15,5 @@
 - [11: Zentralisierte HTTP-404-Fehlerbehandlung](dd-11.md) (Mehmet Arif Baykal)
 - [12: Öffentlicher Zugriff auf Praktikumsdetailseiten](dd-12.md) (Mehmet Arif Baykal)
 - [13: Rollenbasierte Benutzerverwaltung](dd-13.md) (Lea Karadas)
-- [14: Gestaltung des Registrierungsprozesses](dd-14.md) (Leonie Apel)
+- [14: Gestaltung des Registrierungsprozesses](dd-14.md) (Lea Karadas)
+- [15: Auswahl der REST-API-Endpunkte](dd-15.md) (Leonie Apel)

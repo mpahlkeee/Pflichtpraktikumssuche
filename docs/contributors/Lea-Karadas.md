@@ -100,6 +100,8 @@ Die Suchfunktion wurde so umgesetzt, dass sie mit den bereits vorhandenen Filter
 - [04: Externer Bewerbungsprozess](../design-decisions/dd-04.md)
 - [05: Rollenabhängige Navigationsleiste für Unternehmen](../design-decisions/dd-05.md)
 - [13: Rollenbasierte Nutzerverwaltung](../design-decisions/dd-13.md)
+- [14: Gestaltung des Registrierungsprozesses](../design-decisions/dd-14.md)
+
 
 ---
 

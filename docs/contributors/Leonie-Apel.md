@@ -117,14 +117,6 @@ Meine Verantwortung besteht darin, die teamübergreifende Konsistenz der Produkt
 
 Dabei unterstütze ich die Integration der einzelnen Vertical Features in eine gemeinsame Anwendungsstruktur und achte darauf, dass technische Implementierung, fachliche Anforderungen und Projektdokumentation aufeinander abgestimmt sind.
 
-## Portfolio Ownership
-
-Ich übernehme Portfolio **D** in unserem **4-Personen-Team**.
-
-Meine Verantwortung besteht darin, die teamübergreifende Konsistenz der Produktregeln sicherzustellen, die Qualität und Vollständigkeit der gemeinsamen Projektdokumentation zu koordinieren und die finale Abgabe des Projekts vorzubereiten.
-
-Dabei unterstütze ich die Integration der einzelnen Vertical Features in eine gemeinsame Anwendungsstruktur und achte darauf, dass technische Implementierung, fachliche Anforderungen und Projektdokumentation aufeinander abgestimmt sind.
-
 | Portfolio Task | Proof |
 |---|---|
 | **Product Rules** | |
@@ -151,7 +143,6 @@ Dabei unterstütze ich die Integration der einzelnen Vertical Features in eine g
 | **Repository Delivery** | |
 | Coordinate release identification | *05.12.2026:* Abstimmung mit allen Teammitgliedern hinsichtlich noch ausstehender Implementierungs- und Dokumentationsaufgaben. |
 | | *XX.12.2026:* Abschließende Überprüfung, ob alle relevanten Features und Dokumentationsänderungen in den Main-Branch integriert wurden. |
-| |
 | Verify readme instructions | *07.12.2026:* Ausarbeitung einer einheitlichen und ausführlichen Installations- und Startanleitung für das gesamte Projekt, damit externe Personen die Anwendung selbstständig einrichten und ausführen können. [f67ee71](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/f67ee71), [README](https://github.com/mpahlkeee/Pflichtpraktikumssuche/blob/main/README.md) |
 | | *xxx.2026:* Aktualisierung der Projektbeschreibung entsprechend dem erweiterten Anwendungsumfang und der aktuellen Ausrichtung von Praktify.|
 | | *XX.12.2026:* Überprüfung der vollständigen Installationsanleitung durch einen Test in einer neuen lokalen Umgebung. |
@@ -161,7 +152,8 @@ Dabei unterstütze ich die Integration der einzelnen Vertical Features in eine g
 
 - [03: Eigene Stellenanzeigen für Unternehmen](https://github.com/mpahlkeee/Pflichtpraktikumssuche/blob/main/docs/design-decisions/dd-03.md)
 - [06: Mehrstufige Datenvalidierung](https://github.com/mpahlkeee/Pflichtpraktikumssuche/blob/main/docs/design-decisions/dd-06.md)
-- [14: Gestaltung des Registrierungsprozesses](https://github.com/mpahlkeee/Pflichtpraktikumssuche/blob/main/docs/design-decisions/dd-14.md)
+- [07: Öffentliche Unternehmensprofile](https://github.com/mpahlkeee/Pflichtpraktikumssuche/blob/main/docs/design-decisions/dd-07.md)
+- [15: Auswahl der Rest-API-Endpunkte](https://github.com/mpahlkeee/Pflichtpraktikumssuche/blob/main/docs/design-decisions/dd-15.md)
 ---
 
 ## AI Directory

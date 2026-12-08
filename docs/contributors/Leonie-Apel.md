@@ -88,6 +88,38 @@ Unternehmensprofile sind öffentlich zugänglich, können jedoch ausschließlich
 
 Die Verlinkung von der Praktikumsdetailseite zum Unternehmensprofil erfolgt zu einem späteren Zeitpunkt. Die öffentliche Praktikumsübersicht bleibt unverändert.
 
+### Implementierung einer eigenen REST-API
+
+Ich habe die Plattform  um eine eigene REST-API erweitert, über die ausgewählte Daten der Anwendung unabhängig von der bestehenden Benutzeroberfläche im JSON-Format abgerufen und durch andere Anwendungen weiterverarbeitet werden können.
+
+Hierfür wurden zwei GET-Endpunkte implementiert. Wenn die Flask-Anwendung lokal auf Port 5000 ausgeführt wird, können diese direkt über die folgenden URLs aufgerufen werden:
+
+- `http://127.0.0.1:5000/api/kategorien/` ermöglicht den Abruf aller vordefinierten BWL-spezifischen Tätigkeitsbereiche.
+- `http://127.0.0.1:5000/api/praktika/` ermöglicht den Abruf interner und externer Praktikumsanzeigen in einem einheitlichen JSON-Format.
+
+Der funktionale Nutzen der REST-API besteht darin, die Daten der Plattform auch für andere Anwendungen zugänglich zu machen. Beispielsweise könnten Hochschulen die verfügbaren Praktikumsanzeigen automatisiert abrufen und in ihre eigenen Karriereportale integrieren. Oder eine zukünftige mobile Anwendung könnte auf die Praktikumsanzeigen zugreifen, ohne eine eigene Datenbank mit denselben Stellenangeboten aufbauen zu müssen.
+Der Endpunkt für die Tätigkeitsbereiche ermöglicht es externen Anwendungen, die zentral definierten Kategorien zu übernehmen und beispielsweise für eigene Such- und Filterfunktionen zu verwenden.
+
+Das Feature umfasst die Implementierung der Backend-Logik, die Anbindung an die bestehende Datenbank, die Bereitstellung der Daten im JSON-Format sowie die standardisierte Beschreibung und Validierung der Schnittstelle.
+
+Zur Beschreibung der REST-API wurde eine OpenAPI-Spezifikation in der Datei `openapi.yaml` erstellt. Diese definiert die verfügbaren Endpunkte, die erwarteten Datenstrukturen sowie die möglichen HTTP-Antworten.
+
+Zusätzlich wurde mithilfe von OpenAPI Core eine automatisierte Validierung der eingehenden HTTP-Anfragen und ausgehenden HTTP-Antworten implementiert, um die Einhaltung der definierten Schnittstellenspezifikation sicherzustellen.
+
+#### Step-by-Step Walkthrough
+
+1. Die Flask-Anwendung lokal mit `flask run` starten.
+2. Überprüfen, ob die Anwendung auf Port 5000 ausgeführt wird.
+3. Den Browser öffnen.
+4. Über `http://127.0.0.1:5000/api/kategorien/` alle vordefinierten Tätigkeitsbereiche abrufen.
+5. Die zurückgegebenen Tätigkeitsbereiche im JSON-Format einsehen.
+6. Über `http://127.0.0.1:5000/api/praktika/` alle verfügbaren Praktikumsanzeigen abrufen.
+7. Die internen und externen Praktikumsanzeigen im JSON-Format einsehen.
+8. Die zurückgegebenen Datenstrukturen mit der OpenAPI-Spezifikation in `openapi.yaml` vergleichen.
+9. Die erfolgreiche Verarbeitung der HTTP-Anfragen anhand des HTTP-Statuscodes `200 OK` überprüfen.
+
+Die REST-API ermöglicht ausschließlich lesende Zugriffe. Das Erstellen, Bearbeiten und Löschen von Praktikumsanzeigen erfolgt weiterhin über die bestehende Benutzeroberfläche. Für eine tatsächliche Nutzung durch externe Anwendungen müsste Praktify auf einem öffentlich erreichbaren Server bereitgestellt werden.
+
 ### Activities and Proof
 
 | Activities | Proof, e.g., git commits | Sources used |
@@ -97,8 +129,6 @@ Die Verlinkung von der Praktikumsdetailseite zum Unternehmensprofil erfolgt zu e
 | Erstellung der Benutzeroberflächen zur Anzeigenverwaltung | [a7a6f36](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/a7a6f36) | [Bootstrap Documentation](https://getbootstrap.com/docs/5.3/) |
 | Implementierung der Eingabevalidierung und Zugriffsberechtigungen für Praktikumsanzeigen | [a7a6f36](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/a7a6f36) | – |
 | Definition und Zentralisierung BWL-spezifischer Tätigkeitsbereiche | [a7a6f36](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/a7a6f36) | ChatGPT (siehe AI Directory) |
-| Anpassung der `.gitignore` | [a7a6f36](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/a7a6f36) | – |
-| Dokumentation der KI-Nutzung im AI Directory | [c7ddc59](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/c7ddc59) | – |
 | Integration der Anzeigenverwaltung in den Main-Branch | [3fa2dd8](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/3fa2dd8), [Pull Request #3](https://github.com/mpahlkeee/Pflichtpraktikumssuche/pull/3) | – |
 | Implementierung der Backend-Logik und Flask-Routen für die Anzeige und Bearbeitung von Unternehmensprofilen | [2853dc5](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/2853dc5) | [HWR – Full Stack Web Development](https://hwrberlin.github.io/fswd/) |
 | Nutzung bestehender Datenbankbeziehungen zur automatischen Zuordnung der Praktikumsanzeigen zu Unternehmensprofilen | [2853dc5](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/2853dc5) | [HWR – Full Stack Web Development](https://hwrberlin.github.io/fswd/) |
@@ -106,6 +136,11 @@ Die Verlinkung von der Praktikumsdetailseite zum Unternehmensprofil erfolgt zu e
 | Erweiterung der Navigation um den Menüpunkt „Unternehmensprofil“ | [2853dc5](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/2853dc5) | – |
 | Erweiterung der Anzeigenverwaltung um den automatisch übernommenen Unternehmensnamen | [2853dc5](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/2853dc5) | – |
 | Integration der Unternehmensprofile in den Main-Branch | [5517b58](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/5517b58), [Pull Request #4](https://github.com/mpahlkeee/Pflichtpraktikumssuche/pull/4) | – |
+| Implementierung zweier GET-Endpunkte zum Abruf von Praktikumsanzeigen und Tätigkeitsbereichen | [2ae44b3](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/2ae44b3) | [HWR – Full Stack Web Development](https://hwrberlin.github.io/fswd/) |
+| Anbindung der REST-API an die bestehende Datenbank und Bereitstellung interner und externer Praktikumsanzeigen im JSON-Format | [2ae44b3](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/2ae44b3) | [HWR – Full Stack Web Development](https://hwrberlin.github.io/fswd/) |
+| Erstellung der OpenAPI-Spezifikation zur standardisierten Beschreibung der REST-API | [a547ec0](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/a547ec0), [2ae44b3](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/2ae44b3) | [HWR – Full Stack Web Development](https://hwrberlin.github.io/fswd/) |
+| Implementierung der automatisierten Validierung eingehender HTTP-Anfragen und ausgehender HTTP-Antworten | [a547ec0](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/a547ec0), [2ae44b3](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/2ae44b3) | [HWR – Full Stack Web Development](https://hwrberlin.github.io/fswd/) |
+| Integration der REST-API in den Main-Branch | [235abfa](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/235abfa), [Pull Request #11](https://github.com/mpahlkeee/Pflichtpraktikumssuche/pull/11) | – |
 
 ---
 
@@ -161,6 +196,11 @@ Dabei unterstütze ich die Integration der einzelnen Vertical Features in eine g
 | # | AI Tool | Purpose of Use | Affected Sections (Code + Docs) | Remarks, Procedure, Prompts |
 | --- | --- | --- | --- | --- |
 | 01 | ChatGPT | Identifikation, Strukturierung und Kategorisierung relevanter Tätigkeitsbereiche für BWL-Pflichtpraktika | `values.py`, Tätigkeitskategorien, Filterkriterien und API-Suchbegriffe | ChatGPT wurde zur Sammlung und Systematisierung relevanter betriebswirtschaftlicher Tätigkeitsbereiche eingesetzt. Zusätzlich wurden passende Suchbegriffe und Synonyme für die Zuordnung externer Praktikumsanzeigen vorgeschlagen. Die Ergebnisse dienten als Grundlage für die Definition einheitlicher Tätigkeitskategorien und Filtermöglichkeiten. Prompt: „Welche Tätigkeitsbereiche gibt es für BWL-Praktika? Erstelle mir eine Liste mit relevanten Begriffen.“ |
-| 02 | ChatGPT | Statische Codeüberprüfung und Identifikation möglicher Fehler und veralteter Codebestandteile | `app.py`, `db.py`, `models.py`, `anzeigen.py`, `forms.py`, HTML-Templates, `requirements.txt` | Unterstützung bei der Überprüfung der bisherigen Implementierung auf Inkonsistenzen zwischen Datenbankmodellen, Formularen, Flask-Routen und Templates. Bereitstellung von Terminalbefehlen zur Identifikation veralteter Datenbankabfragen, Formularfeldnamen und JavaScript-Implementierungen. Identifikation eines fehlerhaften Template-Dateinamens anhand der Git-Ausgabe. Es wurden keine automatisierten Funktionstests durchgeführt. |
-| 03 | ChatGPT | Unterstützung bei der Versionsverwaltung mit Git und Optimierung der Projektkonfiguration | `.gitignore`, Git-Repository, Branch `feature/anzeigenverwaltung` | Unterstützung bei der Interpretation von Terminalausgaben und der Überprüfung geänderter, gelöschter und neu erstellter Dateien. Generierung einer erweiterten `.gitignore` zum Ausschluss von Python-Cache-Dateien, virtuellen Umgebungen und sensiblen Konfigurationsdateien. Beratung zum Umgang mit lokalen Änderungen an der gemeinsam verwalteten SQLite-Datenbank und zur Vorbereitung des Commits. Die Terminalbefehle wurden eigenständig ausgeführt. |
-| 04 | ChatGPT | Unterstützung bei der Überprüfung der Funktionalitäten | Unternehmensprofil und Anzeigenverwaltung | Empfehlung zur Überprüfung des öffentlichen Profilzugriffs, der Bearbeitungsberechtigungen, der Pflichtfelder, der optionalen Beschreibung und der automatischen Aktualisierung des Unternehmensnamens in den Praktikumsanzeigen. Prompt: „Welche Funktionen und Zugriffsberechtigungen sollte ich nach der Implementierung des Unternehmensprofils überprüfen?“ |
+| 02 | ChatGPT | Statische Codeüberprüfung und Identifikation möglicher Fehler und veralteter Codebestandteile | `app.py`, `db.py`, `models.py`, `anzeigen.py`, `forms.py`, HTML-Templates, `requirements.txt` | Unterstützung bei der Überprüfung der bisherigen Implementierung auf Inkonsistenzen zwischen Datenbankmodellen, Formularen, Flask-Routen und Templates. Bereitstellung von Terminalbefehlen zur Identifikation veralteter Datenbankabfragen, Formularfeldnamen und JavaScript-Implementierungen. Identifikation eines fehlerhaften Template-Dateinamens anhand der Git-Ausgabe. |
+| 03 | ChatGPT | Unterstützung bei der Überprüfung der Funktionalitäten | Unternehmensprofil und Anzeigenverwaltung | Empfehlung zur Überprüfung des öffentlichen Profilzugriffs, der Bearbeitungsberechtigungen, der Pflichtfelder, der optionalen Beschreibung und der automatischen Aktualisierung des Unternehmensnamens in den Praktikumsanzeigen. Prompt: „Welche Funktionen und Zugriffsberechtigungen sollte ich nach der Implementierung des Unternehmensprofils überprüfen?“ |
+| 04 | ChatGPT | Unterstützung bei der Konzeption und Auswahl geeigneter REST-API-Endpunkte | `app.py`, `openapi.yaml`, Design Decisions | Diskussion verschiedener GET-Endpunkte unter Berücksichtigung der Kursanforderungen und ihres funktionalen Nutzens für externe Anwendungen. Prompt: „Welche GET-Endpunkte sind für unsere Anwendung sinnvoll? Wäge verschiedene Möglichkeiten unter Berücksichtigung der Kursanforderungen ab.“ |
+| 05 | ChatGPT | Unterstützung bei der Erstellung einer OpenAPI-Spezifikation und der Schnittstellenvalidierung | `openapi.yaml`, `app.py`, `requirements.txt` | Unterstützung bei der Definition der Endpunkte, Datenstrukturen und HTTP-Antworten sowie bei der Integration von OpenAPI Core. Prompt: „Wie implementiere ich die OpenAPI-Spezifikation und die Validierung der HTTP-Anfragen und HTTP-Antworten entsprechend den Tutorials?“ |
+| 06 | ChatGPT | Unterstützung bei der funktionalen Überprüfung der REST-API | `app.py`, `openapi.yaml` | Bereitstellung konkreter URLs und Terminalbefehle zum lokalen Aufruf der GET-Endpunkte sowie Unterstützung bei der Interpretation der JSON-Antworten und HTTP-Statuscodes. Prompt: „Wie kann ich überprüfen, ob beide GET-Endpunkte und die OpenAPI-Validierung richtig funktionieren?“ |
+| 07 | ChatGPT | Unterstützung bei der Fehleranalyse und Behebung lokaler Entwicklungsprobleme | Virtuelle Python-Umgebung, Flask-Anwendung, Arbeitnow-Import | Analyse von Terminalausgaben und Fehlermeldungen, insbesondere fehlender Python-Module und SSL-Zertifikatsfehler. Prompt: „Warum tritt diese Fehlermeldung beim Start der Flask-Anwendung auf?“ |
+| 08 | ChatGPT | Unterstützung bei der abschließenden Überprüfung der Kursanforderungen | Gesamtes Projekt, Projektdokumentation | Abgleich der bestehenden Implementierungen und Dokumentationsbestandteile mit den Anforderungen des Moduls Full Stack Web Development. Identifikation noch fehlender Bestandteile. Prompt: „Vergleiche den aktuellen Stand unseres Projekts mit den Anforderungen unter https://hwrberlin.github.io/fswd/ und https://hwrberlin.github.io/fswd/assessment.html. Welche Anforderungen sind bereits erfüllt und welche fehlen noch?“ |
+| 09 | ChatGPT | Unterstützung bei der Zuordnung von Git-Commits zu Entwicklungsaktivitäten | Vertical Feature Ownership, Activities and Proof | Analyse der bereitgestellten Git-Log-Ausgabe und Zuordnung der Commits zu den jeweiligen Implementierungsschritten anhand der Commit-Nachrichten und des bisherigen Entwicklungsverlaufs. Prompt: „Welche dieser Commits gehören zu welchen Implementierungsschritten und welche kann ich als Nachweis für meine jeweiligen Entwicklungsaktivitäten verwenden?“ |

@@ -6,7 +6,7 @@
 
 Pflichtpraktika sind Bestandteil vieler Studiengänge und sollen Studierenden ermöglichen, praktische Erfahrungen zu sammeln und theoretisches Wissen anzuwenden. Die Suche nach einem geeigneten Praktikumsplatz erfolgt häufig über verschiedene Jobportale, Unternehmenswebseiten oder hochschulinterne Angebote. Dabei sind nicht alle ausgeschriebenen Praktika automatisch als Pflichtpraktikum geeignet. Studierende müssen deshalb selbst überprüfen, ob die Angebote den Anforderungen ihrer Hochschule entsprechen.
 
-Die Betriebswirtschaftslehre (BWL) ist der beliebteste Studiengang in Berlin und an zahlreichen öffentlichen und privaten Hochschulen vertreten. Gleichzeitig bietet Berlin mit seiner vielfältigen Unternehmenslandschaft zahlreiche Praktikumsmöglichkeiten in Bereichen wie Marketing, Personalwesen, Controlling oder Finanzmanagement.
+Die Betriebswirtschaftslehre (BWL) ist der beliebteste Studiengang in Deutschland und an zahlreichen öffentlichen und privaten Hochschulen vertreten. Gleichzeitig bietet Deutschland mit seiner vielfältigen Unternehmenslandschaft zahlreiche Praktikumsmöglichkeiten in Bereichen wie Marketing, Personalwesen, Controlling oder Finanzmanagement.
 
 ## Analyse der Probleme
 
@@ -30,13 +30,13 @@ Insgesamt besteht das Problem für Unternehmen somit nicht nur darin, ihre Prakt
 
 ## Ergebnis und Zielgruppe
 
-Auf Grundlage dieser Erkenntnisse haben wir uns entschieden, unsere Zielgruppe auf **BWL-Studierende in Berlin** einzugrenzen. Die große Anzahl potenzieller Nutzerinnen und Nutzer, die verschiedenen wirtschaftlichen Tätigkeitsbereiche und die Vielzahl an Unternehmen machen diese Zielgruppe für unser Projekt besonders interessant.
+Auf Grundlage dieser Erkenntnisse haben wir uns entschieden, unsere Zielgruppe auf **BWL-Studierende in Deutschland** einzugrenzen. Die große Anzahl potenzieller Nutzerinnen und Nutzer, die verschiedenen wirtschaftlichen Tätigkeitsbereiche und die Vielzahl an Unternehmen machen diese Zielgruppe für unser Projekt besonders interessant.
 
 Insbesondere die unübersichtliche Verteilung von Praktikumsangeboten ist die zentrale Herausforderung für Studierende.
 
 Auf Unternehmensseite stehen dagegen vor allem die Sichtbarkeit von Stellenanzeigen, begrenzte Ressourcen und die gezielte Ansprache geeigneter Studierender im Vordergrund. Besonders kleinere Unternehmen und studentische Start-ups können Schwierigkeiten haben, ihre Praktikumsangebote auf großen Jobportalen sichtbar zu platzieren.
 
-Durch die Eingrenzung auf BWL-Studierende und Unternehmen in Berlin konzentrieren wir uns zunächst auf zwei klar definierte Zielgruppen, deren Herausforderungen bei der Suche und Vermittlung von Pflichtpraktika eng miteinander verbunden sind.
+Durch die Eingrenzung auf BWL-Studierende und Unternehmen in Deutschland konzentrieren wir uns zunächst auf zwei klar definierte Zielgruppen, deren Herausforderungen bei der Suche und Vermittlung von Pflichtpraktika eng miteinander verbunden sind.
 
 ## Quellen
 

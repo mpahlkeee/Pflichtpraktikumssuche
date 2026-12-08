@@ -5,6 +5,17 @@
 <h1 class="mb-4">Praktika finden</h1>
 
 <form method="get" action="{{ url_for('praktika') }}" class="row g-2 align-items-end mb-4">
+    <div class="col-12">
+        <label for="suche" class="form-label">Praktikumsstellen suchen</label>
+        <div class="input-group">
+            <input type="search" id="suche" name="suche" class="form-control"
+                   placeholder="Nach Praktikumsstellen suchen ..." value="{{ suchbegriff }}"
+                   aria-label="Nach Praktikumsstellen suchen">
+            <button type="submit" class="btn btn-primary" aria-label="Suchen">
+                <span aria-hidden="true">&#128269;</span> Suchen
+            </button>
+        </div>
+    </div>
     <div class="col-sm-auto">
         <label for="standort" class="form-label">Standort</label>
         <select id="standort" name="standort" class="form-select">
@@ -56,7 +67,7 @@
     </div>
     <div class="col-sm-auto">
         <button type="submit" class="btn btn-primary">Filtern</button>
-        {% if standort or kategorie or verguetung or arbeitsmodell or dauer or beginn %}
+        {% if suchbegriff or standort or kategorie or verguetung or arbeitsmodell or dauer or beginn %}
             <a href="{{ url_for('praktika') }}" class="btn btn-outline-secondary">Filter zurücksetzen</a>
         {% endif %}
     </div>
@@ -64,7 +75,7 @@
 
 {% set suchfilter = dict(standort=standort or none, kategorie=kategorie or none,
     verguetung=verguetung or none, arbeitsmodell=arbeitsmodell or none,
-    dauer=dauer or none, beginn=beginn or none) %}
+    dauer=dauer or none, beginn=beginn or none, suche=suchbegriff or none) %}
 
 {% for anzeige in anzeigen %}
     {% if anzeige.external_id is defined %}
@@ -115,6 +126,8 @@
             Bitte wähle für den Beginn ein gültiges Datum aus.
         {% elif not ergebnisse_vollstaendig %}
             Die Suche ist noch nicht vollständig. Bitte lade die Seite später neu.
+        {% elif suchbegriff %}
+            Leider wurden keine passenden Praktikumsstellen gefunden. Versuche es mit einem anderen Suchbegriff.
         {% elif kategorie and not (standort or verguetung or arbeitsmodell or dauer or beginn) %}
             Für den ausgewählten Tätigkeitsbereich wurden keine Praktika gefunden.
         {% elif standort or kategorie or verguetung or arbeitsmodell or dauer or beginn %}

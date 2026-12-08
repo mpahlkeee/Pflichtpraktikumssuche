@@ -52,6 +52,27 @@ Nutzer können sich mit ihrer E-Mail-Adresse und ihrem Passwort registrieren und
 6. Über die Logout-Funktion abmelden.
 
 
+### Suchfunktion für Praktikumsstellen
+
+Ich war außerdem für die Implementierung der Suchfunktion in der Praktika-Übersicht von Praktify verantwortlich. Ziel der Funktion ist es, Studierenden die gezielte Suche nach passenden Praktikumsstellen zu ermöglichen.
+
+Die Suchleiste wurde in die bestehende Praktika-Übersicht integriert und ermöglicht die Suche nach dem Titel der Praktikumsstelle, dem Unternehmen, dem Standort, der Beschreibung und der Kategorie. Dabei werden sowohl lokal gespeicherte Praktikumsangebote als auch externe Arbeitnow-Einträge berücksichtigt.
+
+Die Suche unterstützt Teilbegriffe und ignoriert Groß- und Kleinschreibung. Außerdem können mehrere Suchbegriffe miteinander kombiniert werden, sodass die Ergebnisse weiter eingegrenzt werden. Die Suchanfrage wird über eine GET-Anfrage an die bestehende Flask-Route übergeben und serverseitig mithilfe von SQLAlchemy verarbeitet.
+
+Die Suchfunktion wurde so umgesetzt, dass sie mit den bereits vorhandenen Filtern zusammenarbeitet. Bei einer leeren Suchanfrage werden weiterhin alle entsprechenden Praktikumsangebote angezeigt. Werden keine passenden Ergebnisse gefunden, erscheint eine entsprechende Hinweismeldung.
+
+### Schritt-für-Schritt-Durchführung in der App
+
+1. Praktify öffnen.
+2. Zur Praktika-Übersichtsseite navigieren.
+3. Einen Suchbegriff in die Suchleiste eingeben, beispielsweise eine Stellenbezeichnung, ein Unternehmen oder einen Standort.
+4. Die Suche über den Suchbutton starten.
+5. Die passenden Praktikumsangebote werden angezeigt.
+6. Bei Bedarf die Suche mit den vorhandenen Filtern kombinieren.
+7. Wenn keine passenden Ergebnisse vorhanden sind, wird eine entsprechende Meldung angezeigt.
+ 
+
 ## Nachweis der Eigenleistung
 
 | Aktivitäten | Nachweis, z. B. Git-Commits | Verwendete Quellen |
@@ -65,7 +86,11 @@ Nutzer können sich mit ihrer E-Mail-Adresse und ihrem Passwort registrieren und
 | Benutzerrollen und Zugriffsrechte | [Commit 3b49796](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/3b49796) | Projekt-Tutorials |
 | Login- und Registrierungsoberfläche | [Commit 3b49796](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/3b49796) | Projekt-Tutorials und HTML-Dokumentation | | [Commit 3b49796](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/3b49796) | Flask-Dokumentation |
 | Rollenabhängige Navigation | [Commit e7332cc](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/e7332cc) | Projekt-Tutorials und bestehende Projektstruktur |
-| Anpassung der Navigation für Unternehmen (Entfernung der Favoriten) | [Commit e7332cc](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/e7332cc) | Bestehende Projektstruktur und Benutzerrollen |
+| Anpassung der Navigation für Unternehmen (Entfernung der Favoriten) | [Commit e7332cc](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/e7332cc) | Bestehende Projektstruktur und Benutzerrollen | 
+| Implementierung der Suchleiste für Praktikumsstellen in der Praktika-Übersicht | [Commit 664f815 – Implement searchbar for Internships](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/664f815) | HWR-Projekt-Tutorial, HTML- und Flask-Dokumentation |
+| Serverseitige Verarbeitung der Suchanfragen mit Flask und SQLAlchemy | [Commit 664f815](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/664f815) | HWR-Projekt-Tutorial, Flask- und SQLAlchemy-Dokumentation |
+| Erweiterung der Suche auf lokale und externe Praktikumsangebote von Arbeitnow | [Commit 664f815](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/664f815) | Bestehende Projektstruktur, Arbeitnow-Daten |
+| Kombination der Suchfunktion mit den vorhandenen Filtern sowie Anzeige einer Meldung bei keinen Treffern | [Commit 664f815](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/664f815) | Bestehende Projektstruktur |
 ---
 ## Portfolio Ownership
 

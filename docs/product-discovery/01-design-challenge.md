@@ -2,7 +2,7 @@
 
 # Design Challenge
 
-Wie können wir BWL-Studenten in Berlin, die ein Pflichtpraktikum absolvieren müssen, dabei helfen, passende Praktikumsstellen zu finden, die sowohl ihren Studienanforderungen als auch ihren persönlichen Interessen entsprechen?
+Wie können wir BWL-Studenten in Deutschland, die ein Pflichtpraktikum absolvieren müssen, dabei helfen, passende Praktikumsstellen zu finden, die sowohl ihren Studienanforderungen als auch ihren persönlichen Interessen entsprechen?
 
 
 ## Raw Material

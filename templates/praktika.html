@@ -118,20 +118,11 @@
     </article>
 {% else %}
     <div class="alert alert-info">
-        {% if ungueltige_kategorie %}
-            Dieser Tätigkeitsbereich ist unbekannt. Bitte wähle einen Tätigkeitsbereich aus der Liste.
-        {% elif ungueltiger_filter %}
-            Mindestens ein Filterwert ist unbekannt. Bitte verwende die angebotenen Optionen.
-        {% elif ungueltiger_beginn %}
-            Bitte wähle für den Beginn ein gültiges Datum aus.
-        {% elif not ergebnisse_vollstaendig %}
+        {% if not ergebnisse_vollstaendig %}
             Die Suche ist noch nicht vollständig. Bitte lade die Seite später neu.
-        {% elif suchbegriff %}
-            Leider wurden keine passenden Praktikumsstellen gefunden. Versuche es mit einem anderen Suchbegriff.
-        {% elif kategorie and not (standort or verguetung or arbeitsmodell or dauer or beginn) %}
-            Für den ausgewählten Tätigkeitsbereich wurden keine Praktika gefunden.
-        {% elif standort or kategorie or verguetung or arbeitsmodell or dauer or beginn %}
-            Für die ausgewählten Filter wurden keine Praktika gefunden.
+        {% elif suchbegriff or standort or kategorie or verguetung or arbeitsmodell or dauer or beginn %}
+            Es wurden keine passenden Praktikumsstellen gefunden.
+            Bitte passe deine Suche oder Filter an.
         {% else %}
             Zurzeit sind keine Praktika verfügbar.
         {% endif %}

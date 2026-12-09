@@ -4,19 +4,20 @@
 
 ## Target Users and Their Problems
 
-Im Rahmen unserer Product Discovery haben wir uns mit den Herausforderungen rund um die Suche nach Pflichtpraktika beschäftigt. Ursprünglich haben wir uns dafür entschieden, unsere Plattform Praktify auf BWL-Studierende in Berlin zu spezialisieren, die im Rahmen ihres Studiums ein Pflichtpraktikum absolvieren müssen.
+Im Rahmen unserer Product Discovery haben wir uns intensiv mit den Herausforderungen bei der Suche nach Pflichtpraktika auseinandergesetzt. Dabei wurde deutlich, dass insbesondere Studierende wirtschaftswissenschaftlicher Studiengänge Schwierigkeiten haben, passende Praktikumsstellen zu finden, die sowohl ihren fachlichen Interessen als auch den Vorgaben ihrer Hochschule entsprechen.
 
-Im weiteren Verlauf der Produktentwicklung haben wir den geografischen Fokus auf ganz Deutschland erweitert. Dadurch möchten wir Studierenden eine größere Auswahl an geeigneten Praktikumsstellen ermöglichen und gleichzeitig mehr Unternehmen erreichen. Die fachliche Spezialisierung auf betriebswirtschaftliche Tätigkeitsbereiche bleibt dabei bestehen.
+Ausgehend von dieser Problemstellung haben wir Praktify entwickelt. Während die ursprüngliche Idee zunächst auf BWL-Studierende in Berlin ausgerichtet war, wurde der geografische Fokus im Laufe der Produktentwicklung auf ganz Deutschland erweitert. Praktify soll Studierenden bundesweit den Zugang zu passenden Praktikumsangeboten erleichtern und gleichzeitig Unternehmen aus allen Regionen Deutschlands eine gezielte Möglichkeit bieten, potenzielle Praktikanten zu erreichen.
 
-Die Unternehmensvielfalt in Deutschland bietet BWL-Studierenden zahlreiche Möglichkeiten, praktische Erfahrungen in unterschiedlichen wirtschaftlichen Tätigkeitsfeldern zu sammeln. Dazu gehören beispielsweise Marketing, Personalmanagement, Controlling, Finance, Vertrieb, Einkauf und Projektmanagement. Gleichzeitig macht gerade die große Vielfalt an Unternehmen und Stellenangeboten die Suche nach einem geeigneten Praktikum anspruchsvoll.
+Der fachliche Schwerpunkt liegt weiterhin auf betriebswirtschaftlichen Tätigkeitsbereichen. Dazu zählen beispielsweise Marketing, Personalmanagement, Controlling, Finance, Vertrieb, Einkauf und Projektmanagement. Durch diese Spezialisierung unterscheidet sich Praktify von allgemeinen Job- und Praktikumsportalen.
 
 Anstatt eine weitere allgemeine Praktikumsplattform zu entwickeln, möchten wir ein konkretes Problem einer klar definierten Zielgruppe lösen. Durch die Konzentration auf betriebswirtschaftliche Pflichtpraktika können wir die Stellenangebote gezielt auf die fachlichen Interessen der Studierenden und die besonderen Anforderungen eines Pflichtpraktikums ausrichten.
+
 
 ### Demand Side: BWL-Studierende auf der Suche nach einem Pflichtpraktikum
 
 **Wer sind sie?**
 
-Unsere primäre Zielgruppe sind BWL-Studierende sowie Studierende verwandter wirtschaftswissenschaftlicher Studiengänge, die aufgrund ihrer Studienordnung verpflichtet sind, ein Praktikum zu absolvieren. Sie suchen einen Praktikumsplatz in Deutschland, der sowohl zu ihren fachlichen Interessen als auch zu den formalen Vorgaben ihrer Hochschule passt.
+Unsere primäre Zielgruppe sind Studierende der Betriebswirtschaftslehre sowie verwandter wirtschaftswissenschaftlicher Studiengänge an Hochschulen und Universitäten in ganz Deutschland. Sie müssen im Rahmen ihres Studiums ein Pflichtpraktikum absolvieren und suchen dafür eine geeignete Stelle, die sowohl zu ihren fachlichen Interessen als auch zu den formalen Anforderungen ihrer Hochschule passt.
 
 Dabei kommen unterschiedliche betriebswirtschaftliche Tätigkeitsbereiche infrage, beispielsweise:
 
@@ -31,62 +32,79 @@ Dabei kommen unterschiedliche betriebswirtschaftliche Tätigkeitsbereiche infrag
 
 **Ihre konkreten Probleme:**
 
-- **Fehlende Spezialisierung:** Allgemeine Jobportale wie LinkedIn oder Stepstone bieten zahlreiche Praktikumsstellen, sind jedoch nicht speziell auf BWL-Pflichtpraktika ausgerichtet. Studierende müssen viele Angebote selbst nach ihrer fachlichen Eignung durchsuchen.
-- **Schwierigkeit, passende Stellen zu finden:** Betriebswirtschaftliche Praktika werden unter unterschiedlichen Stellenbezeichnungen veröffentlicht. Dadurch ist es teilweise schwierig, passende Angebote zu erkennen, insbesondere wenn diese nicht ausdrücklich als BWL-Praktikum gekennzeichnet sind.
+- **Fehlende Spezialisierung:** Allgemeine Jobportale wie LinkedIn oder Stepstone bieten eine große Auswahl an Praktikumsstellen, sind jedoch nicht speziell auf betriebswirtschaftliche Pflichtpraktika ausgerichtet. Studierende müssen daher selbst herausfinden, welche Angebote für ihren Studiengang relevant sind.
+- **Schwierigkeit, passende Stellen zu finden:** Betriebswirtschaftliche Praktika werden unter unterschiedlichen Stellenbezeichnungen veröffentlicht. Dadurch ist es teilweise schwierig, geeignete Angebote zu erkennen, insbesondere wenn diese nicht ausdrücklich als BWL-Praktikum gekennzeichnet sind.
 - **Unklare Eignung als Pflichtpraktikum:** Bei vielen Stellenanzeigen ist nicht eindeutig erkennbar, ob das Unternehmen Pflichtpraktikanten einstellt und ob die angebotene Stelle die Anforderungen der jeweiligen Hochschule erfüllt.
 - **Unterschiedliche Hochschulvorgaben:** Je nach Hochschule und Studiengang unterscheiden sich die Anforderungen hinsichtlich Praktikumsdauer, Zeitraum und fachlicher Ausrichtung. Studierende müssen deshalb häufig selbst überprüfen, ob eine Stelle für ihr Pflichtpraktikum geeignet ist.
-- **Zeitaufwendige Suche:** Praktikumsangebote sind auf zahlreichen Jobportalen und Unternehmenswebsites verteilt. Studierende müssen verschiedene Plattformen durchsuchen und viele Stellenanzeigen einzeln überprüfen.
-- **Fehlende Orientierung:** Durch die große Auswahl an betriebswirtschaftlichen Tätigkeitsfeldern fällt es nicht immer leicht, ein Praktikum zu finden, das sowohl den eigenen Interessen als auch den beruflichen Vorstellungen entspricht.
+- **Zeitaufwendige Suche:** Geeignete Praktikumsangebote sind über zahlreiche Jobportale und Unternehmenswebsites in ganz Deutschland verteilt. Studierende müssen verschiedene Plattformen durchsuchen und viele Stellenanzeigen einzeln überprüfen. Die Suche auf mehreren Plattformen kostet Zeit und erschwert den Überblick.
+- **Fehlende Orientierung:** Die große Auswahl an betriebswirtschaftlichen Tätigkeitsfeldern macht es teilweise schwierig, ein Praktikum zu finden, das sowohl den persönlichen Interessen als auch den beruflichen Vorstellungen entspricht.
 - **Fehlende Übersicht:** Interessante Stellenangebote sind auf unterschiedlichen Plattformen verteilt, wodurch das Speichern, Vergleichen und erneute Aufrufen relevanter Angebote erschwert wird.
 
 ### Supply Side: Unternehmen in Deutschland
 
 **Wer sind sie?**
 
-Unsere zweite Zielgruppe sind Unternehmen in Deutschland, die Praktikumsplätze in betriebswirtschaftlichen Bereichen anbieten und gezielt BWL-Studierende erreichen möchten. Dazu gehören sowohl etablierte Unternehmen und mittelständische Betriebe als auch Startups und Scaleups aus unterschiedlichen Branchen.
+Unsere zweite Zielgruppe sind Unternehmen aus ganz Deutschland, die Praktikumsplätze in betriebswirtschaftlichen Bereichen anbieten und gezielt BWL-Studierende ansprechen möchten.
 
-Durch die deutschlandweite Ausrichtung der Plattform können Unternehmen aus verschiedenen Regionen ihre Praktikumsstellen veröffentlichen und Studierende unabhängig von deren Hochschulstandort erreichen.
+Dazu zählen sowohl große und etablierte Unternehmen als auch mittelständische Betriebe, Startups und Scaleups aus unterschiedlichen Branchen und Regionen.
+
+Durch die deutschlandweite Ausrichtung von Praktify können Unternehmen ihre Praktikumsstellen unabhängig von ihrem Standort veröffentlichen und Studierende an Hochschulen und Universitäten im gesamten Bundesgebiet erreichen.
 
 **Ihre konkreten Probleme:**
 
-- **Begrenzte Reichweite:** Unternehmen veröffentlichen ihre Praktikumsstellen häufig auf allgemeinen Jobportalen. Dadurch erreichen sie nicht immer gezielt BWL-Studierende, die aktiv ein Pflichtpraktikum suchen.
-- **Unpassende Bewerbungen:** Allgemeine Praktikumsausschreibungen sprechen unterschiedliche Zielgruppen an. Unternehmen erhalten dadurch möglicherweise Bewerbungen von Personen, deren Studienrichtung oder Praktikumsart nicht zu den Anforderungen der Stelle passt.
+- **Begrenzte Reichweite:** Unternehmen veröffentlichen ihre Praktikumsstellen häufig auf allgemeinen Jobportalen. Dadurch erreichen sie nicht immer gezielt Studierende, die aktiv nach einem betriebswirtschaftlichen Pflichtpraktikum suchen.
+- **Unpassende Bewerbungen:** Allgemeine Praktikumsausschreibungen sprechen unterschiedliche Zielgruppen an. Dadurch können Bewerbungen eingehen, deren Studienrichtung oder Praktikumsart nicht zu den Anforderungen der ausgeschriebenen Stelle passt.
 - **Zusätzlicher Prüfungsaufwand:** Unternehmen müssen eingehende Bewerbungen individuell prüfen, um festzustellen, ob die Bewerber tatsächlich ein Pflichtpraktikum absolvieren müssen und ob der gewünschte Zeitraum zu den Anforderungen der Stelle passt.
-- **Fehlende Spezialisierung:** Allgemeine Jobportale bieten nur eingeschränkte Möglichkeiten, gezielt BWL-Studierende in Deutschland zu erreichen, die ein Pflichtpraktikum suchen.
+- **Fehlende Spezialisierung:** Allgemeine Jobportale bieten nur begrenzte Möglichkeiten, gezielt BWL-Studierenden in Deutschland zu erreichen, die ein Pflichtpraktikum suchen.
+
 
 ## Our Platform Solution
 
-Unsere Plattform Praktify hat das Ziel, die Suche nach betriebswirtschaftlichen Pflichtpraktika in Deutschland einfacher und effizienter zu gestalten. Sie bringt BWL-Studierende, die ein Pflichtpraktikum suchen, und Unternehmen, die entsprechende Praktikumsstellen anbieten, zusammen.
+Praktify ist eine spezialisierte Plattform, die die Suche nach betriebswirtschaftlichen Pflichtpraktika in ganz Deutschland vereinfachen soll. Sie verbindet Studierende wirtschaftswissenschaftlicher Studiengänge mit Unternehmen, die entsprechende Praktikumsplätze anbieten.
 
-Dafür werden relevante Stellenanzeigen an einem zentralen Ort gebündelt. Die Angebote stammen sowohl aus der angebundenen Arbeitnow-API als auch von Unternehmen, die ihre Praktikumsstellen direkt auf Praktify veröffentlichen.
+Hierfür werden relevante Stellenanzeigen an einem zentralen Ort gebündelt. Die Angebote stammen sowohl aus der angebundenen Arbeitnow-API als auch von Unternehmen, die ihre Praktikumsstellen direkt auf Praktify veröffentlichen.
 
-Studierende können mithilfe einer Suchfunktion gezielt nach Praktikumsstellen suchen und die Ergebnisse anhand verschiedener Kriterien filtern. Interessante Stellenanzeigen können als Favoriten gespeichert und zu einem späteren Zeitpunkt erneut aufgerufen werden.
+Studierende können mithilfe einer Suchfunktion gezielt nach passenden Praktikumsstellen suchen und die Ergebnisse anhand verschiedener Kriterien filtern. Interessante Stellenanzeigen lassen sich außerdem als Favoriten speichern und zu einem späteren Zeitpunkt erneut aufrufen.
 
-Der Fokus liegt auf der Ausrichtung der Stellenangebote auf betriebswirtschaftliche Tätigkeitsbereiche und die Anforderungen von Pflichtpraktika. Dadurch müssen Studierende weniger Zeit mit der Suche nach fachfremden oder ungeeigneten Angeboten verbringen.
+Im Mittelpunkt steht die fachliche Ausrichtung auf betriebswirtschaftliche Tätigkeitsbereiche und die besonderen Anforderungen eines Pflichtpraktikums. Dadurch erhalten Studierende eine übersichtlichere Auswahl relevanter Angebote und müssen weniger Zeit für die Recherche auf verschiedenen Plattformen aufwenden.
 
-Unternehmen erhalten gleichzeitig die Möglichkeit, ihre Praktikumsstellen selbstständig zu veröffentlichen, zu verwalten und gezielt BWL-Studierende in Deutschland anzusprechen.
+Unternehmen aus allen Regionen Deutschlands können ihre Praktikumsstellen eigenständig veröffentlichen und verwalten. Auf diese Weise erhalten sie die Möglichkeit, ihre Angebote einer klar definierten Zielgruppe zu präsentieren und gezielt potenzielle Praktikanten anzusprechen.
 
 ### Solution for the Demand Side
 
-Unsere Plattform richtet sich auf der Nachfrageseite an BWL-Studierende, die ein Pflichtpraktikum in Deutschland suchen.
+Praktify unterstützt BWL-Studierende und Studierende verwandter wirtschaftswissenschaftlicher Studiengänge dabei, geeignete Pflichtpraktika in ganz Deutschland zu finden.
 
-Das Problem besteht darin, dass sie auf verschiedenen Plattformen nach geeigneten Stellen suchen müssen und dabei viel Zeit verlieren. Praktify adressiert dieses Problem, indem relevante Praktikumsangebote aus betriebswirtschaftlichen Bereichen an einem zentralen Ort gesammelt werden.
+Bisher müssen viele Studierende verschiedene Jobportale und Unternehmenswebsites durchsuchen, um passende Angebote zu entdecken. Dabei ist häufig nicht direkt erkennbar, ob eine Stelle fachlich geeignet ist oder grundsätzlich als Pflichtpraktikum infrage kommt.
 
-Über die Suchfunktion können Studierende individuelle Suchbegriffe eingeben und gezielt nach interessanten Praktikumsstellen suchen. Zusätzlich können die Angebote nach verschiedenen Kriterien gefiltert werden, beispielsweise nach Tätigkeitsbereich, Praktikumsdauer, Startzeitpunkt, Arbeitsmodell und Vergütung.
+Praktify setzt genau an dieser Herausforderung an und bündelt relevante Praktikumsangebote aus betriebswirtschaftlichen Tätigkeitsbereichen auf einer zentralen Plattform.
+
+Über die integrierte Suchfunktion können Studierende gezielt nach bestimmten Begriffen suchen. Ergänzend lassen sich die Ergebnisse anhand verschiedener Kriterien eingrenzen:
+
+- Tätigkeitsbereich
+- Standort
+- Startzeitpunkt
+- Praktikumsdauer
+- Arbeitsmodell
+- Vergütung
 
 In der Detailansicht einer Praktikumsstelle können Studierende die verfügbaren Informationen einsehen und überprüfen, ob das Angebot zu ihren Interessen und den Anforderungen ihrer Hochschule passt.
 
-Die Praktikumsübersicht, die Such- und Filterfunktionen sowie die Detailansichten können auch ohne Registrierung genutzt werden.
+Die Praktikumsübersicht sowie die Such-, Filter- und Detailfunktionen können ohne vorherige Registrierung genutzt werden.
 
-Registrierte und angemeldete Studierende können interessante Stellen als Favoriten speichern, über eine persönliche Favoritenübersicht erneut aufrufen und bei Bedarf entfernen. Über hinterlegte Bewerbungslinks gelangen die Studierenden anschließend zum jeweiligen externen Bewerbungsprozess.
+Registrierte und angemeldete Studierende haben zusätzlich die Möglichkeit, interessante Stellen als Favoriten zu speichern. In ihrer persönlichen Favoritenübersicht können sie diese erneut aufrufen und nicht mehr relevante Angebote entfernen.
 
-Dadurch wird die Suche nach einem geeigneten Pflichtpraktikum übersichtlicher und der Aufwand für die Recherche auf verschiedenen Plattformen reduziert.
+Wurde eine passende Stelle gefunden, gelangen die Studierenden über den hinterlegten Bewerbungslink direkt zum externen Bewerbungsprozess des jeweiligen Unternehmens.
+
+Praktify schafft damit eine zentrale und übersichtliche Anlaufstelle, die den Rechercheaufwand reduziert und Studierende bei der Suche nach einem passenden Pflichtpraktikum unterstützt.
+
 
 ### Solution for the Supply Side
 
-Auf der Angebotsseite richtet sich unsere Plattform an Unternehmen in Deutschland, die Pflichtpraktikumsstellen in betriebswirtschaftlichen Bereichen anbieten und geeignete Studierende erreichen möchten.
+Auf der Angebotsseite richtet sich Praktify an Unternehmen aus ganz Deutschland, die betriebswirtschaftliche Praktikumsstellen anbieten und gezielt geeignete Studierende erreichen möchten.
 
-Unternehmen können ihre eigenen Stellenanzeigen auf Praktify veröffentlichen und verwalten. Dabei können sie relevante Informationen zur Praktikumsstelle hinterlegen, beispielsweise:
+Unternehmen erhalten die Möglichkeit, ihre Praktikumsangebote eigenständig auf der Plattform zu veröffentlichen und zu verwalten. Hierfür können sie ein Unternehmensprofil anlegen und relevante Informationen zu ihren Stellenanzeigen hinterlegen.
+
+Dazu gehören insbesondere:
 
 - Stellenbezeichnung und Tätigkeitsbereich
 - Aufgabenbeschreibung
@@ -97,13 +115,14 @@ Unternehmen können ihre eigenen Stellenanzeigen auf Praktify veröffentlichen u
 - Vergütung
 - Externer Bewerbungslink
 
-Darüber hinaus können Unternehmen ein eigenes Unternehmensprofil verwalten, in dem sie ihren Unternehmensnamen, eine Beschreibung und ihre Website hinterlegen.
+Darüber hinaus können Unternehmen ihr eigenes Profil verwalten und Informationen wie den Unternehmensnamen, eine Beschreibung sowie die Unternehmenswebsite hinterlegen.
 
-Durch die Spezialisierung auf betriebswirtschaftliche Pflichtpraktika erhalten Unternehmen eine zusätzliche Möglichkeit, ihre Angebote gezielt einer relevanten Zielgruppe zu präsentieren.
+Durch die Spezialisierung auf betriebswirtschaftliche Pflichtpraktika können Unternehmen ihre Stellenangebote einer relevanten Zielgruppe präsentieren, anstatt ausschließlich auf allgemeine Jobportale angewiesen zu sein.
 
-Insbesondere kleinere Unternehmen und Startups können dadurch ihre Praktikumsstellen sichtbar machen und Studierende erreichen, die sich gezielt für betriebswirtschaftliche Tätigkeiten interessieren.
+Insbesondere kleinere Unternehmen und Startups erhalten dadurch eine zusätzliche Möglichkeit, ihre Praktikumsangebote sichtbar zu machen und Studierende aus verschiedenen Regionen Deutschlands anzusprechen.
 
-Die Stellenanzeigen werden zentral auf Praktify dargestellt und können von Studierenden über die Such- und Filterfunktionen gefunden sowie als Favoriten gespeichert werden. Die eigentliche Bewerbung erfolgt anschließend über den unternehmenseigenen Bewerbungsprozess.
+Die eigentliche Bewerbung erfolgt anschließend über den vom Unternehmen hinterlegten externen Bewerbungslink. Somit behalten Unternehmen die Kontrolle über ihren Bewerbungsprozess und können eingehende Bewerbungen über ihre eigenen Systeme bearbeiten.
+
 
 ## Happy Paths
 

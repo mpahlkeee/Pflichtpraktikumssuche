@@ -218,6 +218,12 @@ class AnzeigeLoeschenForm(FlaskForm):
     submit = SubmitField("Löschen")
 
 
+class FavoritenAktionForm(FlaskForm):
+    """Kleines Formular für CSRF-geschützte Favoritenaktionen."""
+
+    pass
+
+
 def email_feld():
     return StringField(
         "E-Mail",

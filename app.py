@@ -24,12 +24,13 @@ from forms import (
     AnzeigeForm,
     AnzeigeLoeschenForm,
     BeginnFilterForm,
+    FavoritenAktionForm,
     LoginForm,
     RegistrierungForm,
     UnternehmensprofilForm,
 )
 from imports.arbeitnow import ZWISCHENSTAND, zwischenstand_abrufen
-from models import Category, Company, Internship, User
+from models import Category, Company, ExternalFavorite, Favorite, Internship, User
 from values import (
     ARBEITSMODELLOPTIONEN,
     CATEGORIES,
@@ -254,9 +255,26 @@ def praktika():
                 ):
                     anzeigen.append(externe_anzeige_fuer_template(anzeige))
 
+    benutzer_id = session.get("user_id")
+    benutzer = db.session.get(User, benutzer_id) if benutzer_id else None
+    gespeicherte_anzeigen_ids = set()
+    gespeicherte_externe_ids = set()
+    if benutzer is not None and benutzer.role == Role.STUDENT:
+        gespeicherte_anzeigen_ids = set(db.session.scalars(
+            db.select(Favorite.internship_id).where(Favorite.user_id == benutzer.id)
+        ))
+        gespeicherte_externe_ids = set(db.session.scalars(
+            db.select(ExternalFavorite.external_id).where(
+                ExternalFavorite.user_id == benutzer.id
+            )
+        ))
+
     return render_template(
         "praktika.html",
         anzeigen=anzeigen,
+        gespeicherte_anzeigen_ids=gespeicherte_anzeigen_ids,
+        gespeicherte_externe_ids=gespeicherte_externe_ids,
+        favoriten_form=FavoritenAktionForm(),
         suchbegriff=suchbegriff,
         ergebnisse_vollstaendig=ergebnisse_vollstaendig,
         kategorien=CATEGORIES,
@@ -284,18 +302,47 @@ def praktikum_detail(anzeige_id):
 
 @app.route("/praktikum/arbeitnow/<slug>")
 def praktikum_detail_extern(slug):
-    if not app.config["ARBEITNOW_LOKAL"]:
-        abort(404)
+    anzeige = None
+    arbeitnow_nicht_verfuegbar = False
+    if app.config["ARBEITNOW_LOKAL"]:
+        anzeigen = zwischenstand_abrufen()
+        if anzeigen is None:
+            arbeitnow_nicht_verfuegbar = True
+        else:
+            anzeige = next(
+                (eintrag for eintrag in anzeigen if eintrag["external_id"] == slug),
+                None,
+            )
 
-    anzeigen = zwischenstand_abrufen()
-    if anzeigen is None:
-        abort(503, description="Das Praktikum ist vorübergehend nicht verfügbar. Bitte lade die Seite später neu.")
+    gespeichertes_fallback = False
+    if anzeige is None:
+        benutzer = db.session.get(User, session.get("user_id")) if session.get("user_id") else None
+        gespeicherter_favorit = (
+            db.session.get(ExternalFavorite, (benutzer.id, slug))
+            if benutzer is not None and benutzer.role == Role.STUDENT
+            else None
+        )
+        if gespeicherter_favorit is None:
+            if arbeitnow_nicht_verfuegbar:
+                abort(503, description="Arbeitnow-Daten sind vorübergehend nicht verfügbar.")
+            abort(404)
+        anzeige = {
+            "external_id": gespeicherter_favorit.external_id,
+            "title": gespeicherter_favorit.title,
+            "company_name": gespeicherter_favorit.company_name,
+            "location": "",
+            "category_slugs": [],
+            "application_url": gespeicherter_favorit.application_url,
+        }
+        gespeichertes_fallback = True
 
-    anzeige = next((eintrag for eintrag in anzeigen if eintrag["external_id"] == slug), None)
-    return praktikum_detail_rendern(externe_anzeige_fuer_template(anzeige) if anzeige else None)
+    return praktikum_detail_rendern(
+        externe_anzeige_fuer_template(anzeige),
+        gespeichertes_fallback=gespeichertes_fallback,
+    )
 
 
-def praktikum_detail_rendern(anzeige):
+def praktikum_detail_rendern(anzeige, gespeichertes_fallback=False):
     if anzeige is None:
         abort(404, description="Das gesuchte Praktikum wurde nicht gefunden.")
 
@@ -303,9 +350,26 @@ def praktikum_detail_rendern(anzeige):
     if kategorie not in TAETIGKEITSBEREICHE:
         kategorie = None
 
+    benutzer_id = session.get("user_id")
+    benutzer = db.session.get(User, benutzer_id) if benutzer_id else None
+    ist_favorit = False
+    externe_id = anzeige.get("external_id") if isinstance(anzeige, dict) else None
+    if benutzer is not None and benutzer.role == Role.STUDENT:
+        if externe_id:
+            ist_favorit = db.session.get(
+                ExternalFavorite, (benutzer.id, externe_id)
+            ) is not None
+        else:
+            ist_favorit = db.session.get(
+                Favorite, (benutzer.id, anzeige.id)
+            ) is not None
+
     return render_template(
         "praktikum_detail.html",
         anzeige=anzeige,
+        ist_favorit=ist_favorit,
+        gespeichertes_fallback=gespeichertes_fallback,
+        favoriten_form=FavoritenAktionForm(),
         kategorie=kategorie,
         standort=request.args.get("standort") or None,
         verguetung=request.args.get("verguetung") or None,
@@ -323,8 +387,174 @@ def nicht_gefunden(error):
 
 @app.route("/favoriten")
 def favoriten():
+    benutzer = student_benutzer_abrufen()
+    if benutzer is None:
+        flash("Bitte melde dich als Studierende/r an, um Favoriten zu sehen.", "warning")
+        return redirect(url_for("login"))
 
-    return render_template("favoriten.html")
+    gespeicherte_favoriten = []
+    lokale_favoriten = db.session.scalars(
+        db.select(Favorite).where(Favorite.user_id == benutzer.id)
+    )
+    for favorit in lokale_favoriten:
+        anzeige = favorit.internship
+        gespeicherte_favoriten.append({
+            "title": anzeige.title,
+            "company_name": anzeige.company.name,
+            "detail_url": url_for("praktikum_detail", anzeige_id=anzeige.id),
+            "application_url": anzeige.application_url,
+            "source": "lokal",
+            "id": anzeige.id,
+        })
+
+    externe_favoriten = db.session.scalars(
+        db.select(ExternalFavorite).where(ExternalFavorite.user_id == benutzer.id)
+    )
+    for favorit in externe_favoriten:
+        gespeicherte_favoriten.append({
+            "title": favorit.title,
+            "company_name": favorit.company_name,
+            "detail_url": url_for("praktikum_detail_extern", slug=favorit.external_id),
+            "application_url": favorit.application_url,
+            "source": "arbeitnow",
+            "id": favorit.external_id,
+        })
+
+    gespeicherte_favoriten.sort(key=lambda favorit: favorit["title"].casefold())
+    return render_template(
+        "favoriten.html",
+        favoriten=gespeicherte_favoriten,
+        favoriten_form=FavoritenAktionForm(),
+    )
+
+
+def student_benutzer_abrufen():
+    benutzer_id = session.get("user_id")
+    if not benutzer_id:
+        return None
+
+    benutzer = db.session.get(User, benutzer_id)
+    if benutzer is None:
+        session.clear()
+        return None
+    if benutzer.role != Role.STUDENT:
+        abort(403)
+    return benutzer
+
+
+def favoriten_weiterleitung(ziel, quelle, anzeige_id=None, slug=None):
+    if ziel == "favoriten":
+        return redirect(url_for("favoriten"))
+    if ziel == "detail":
+        if quelle == "arbeitnow":
+            return redirect(url_for("praktikum_detail_extern", slug=slug))
+        return redirect(url_for("praktikum_detail", anzeige_id=anzeige_id))
+    return redirect(url_for("praktika"))
+
+
+@app.route("/favoriten/lokal/<int:anzeige_id>/hinzufuegen", methods=["POST"])
+def lokalen_favoriten_hinzufuegen(anzeige_id):
+    benutzer = student_benutzer_abrufen()
+    if benutzer is None:
+        flash("Bitte melde dich an, um Favoriten zu speichern.", "warning")
+        return redirect(url_for("login"))
+    if not FavoritenAktionForm().validate_on_submit():
+        abort(400)
+    anzeige = db.session.get(Internship, anzeige_id)
+    if anzeige is None:
+        abort(404)
+    favorit = db.session.get(Favorite, (benutzer.id, anzeige.id))
+    if favorit is None:
+        db.session.add(Favorite(user_id=benutzer.id, internship_id=anzeige.id))
+        db.session.commit()
+        flash("Praktikum wurde zu deinen Favoriten hinzugefügt.", "success")
+    else:
+        flash("Dieses Praktikum ist bereits gespeichert.", "info")
+    return favoriten_weiterleitung(
+        request.form.get("zurueck"), "lokal", anzeige_id=anzeige.id
+    )
+
+
+@app.route("/favoriten/lokal/<int:anzeige_id>/entfernen", methods=["POST"])
+def lokalen_favoriten_entfernen(anzeige_id):
+    benutzer = student_benutzer_abrufen()
+    if benutzer is None:
+        flash("Bitte melde dich an, um Favoriten zu verwalten.", "warning")
+        return redirect(url_for("login"))
+    if not FavoritenAktionForm().validate_on_submit():
+        abort(400)
+    favorit = db.session.get(Favorite, (benutzer.id, anzeige_id))
+    if favorit is not None:
+        db.session.delete(favorit)
+        db.session.commit()
+        flash("Praktikum wurde aus deinen Favoriten entfernt.", "success")
+    return favoriten_weiterleitung(
+        request.form.get("zurueck"), "lokal", anzeige_id=anzeige_id
+    )
+
+
+@app.route("/favoriten/arbeitnow/<slug>/hinzufuegen", methods=["POST"])
+def externen_favoriten_hinzufuegen(slug):
+    benutzer = student_benutzer_abrufen()
+    if benutzer is None:
+        flash("Bitte melde dich an, um Favoriten zu speichern.", "warning")
+        return redirect(url_for("login"))
+    if not FavoritenAktionForm().validate_on_submit():
+        abort(400)
+    if not app.config["ARBEITNOW_LOKAL"]:
+        abort(404)
+    externe_anzeigen = zwischenstand_abrufen()
+    if externe_anzeigen is None:
+        abort(503, description="Arbeitnow-Daten sind vorübergehend nicht verfügbar.")
+    anzeige = next(
+        (eintrag for eintrag in externe_anzeigen if eintrag["external_id"] == slug),
+        None,
+    )
+    if anzeige is None:
+        abort(404)
+    if not all((anzeige.get("title"), anzeige.get("company_name"), anzeige.get("application_url"))):
+        abort(400)
+
+    favorit = db.session.get(ExternalFavorite, (benutzer.id, slug))
+    if favorit is None:
+        db.session.add(ExternalFavorite(
+            user_id=benutzer.id,
+            external_id=slug,
+            title=anzeige["title"],
+            company_name=anzeige["company_name"],
+            application_url=anzeige["application_url"],
+        ))
+        db.session.commit()
+        flash("Praktikum wurde zu deinen Favoriten hinzugefügt.", "success")
+    else:
+        flash("Dieses Praktikum ist bereits gespeichert.", "info")
+    return favoriten_weiterleitung(
+        request.form.get("zurueck"), "arbeitnow", slug=slug
+    )
+
+
+@app.route("/favoriten/arbeitnow/<slug>/entfernen", methods=["POST"])
+def externen_favoriten_entfernen(slug):
+    benutzer = student_benutzer_abrufen()
+    if benutzer is None:
+        flash("Bitte melde dich an, um Favoriten zu verwalten.", "warning")
+        return redirect(url_for("login"))
+    if not FavoritenAktionForm().validate_on_submit():
+        abort(400)
+    favorit = db.session.get(ExternalFavorite, (benutzer.id, slug))
+    if favorit is not None:
+        db.session.delete(favorit)
+        db.session.commit()
+        flash("Praktikum wurde aus deinen Favoriten entfernt.", "success")
+    if request.form.get("zurueck") == "detail":
+        externe_anzeigen = zwischenstand_abrufen() if app.config["ARBEITNOW_LOKAL"] else []
+        if externe_anzeigen is None or not any(
+            anzeige["external_id"] == slug for anzeige in externe_anzeigen
+        ):
+            return redirect(url_for("favoriten"))
+    return favoriten_weiterleitung(
+        request.form.get("zurueck"), "arbeitnow", slug=slug
+    )
 
 
 # Anmeldung und Registrierung

@@ -11,6 +11,21 @@
     <div class="card-body p-4">
         <header class="mb-4">
             <h1 class="mb-2">{{ anzeige.title }}</h1>
+            {% if session.get("user_id") and session.get("role") == "student" %}
+                {% if anzeige.external_id is defined %}
+                    <form method="post" action="{{ url_for('externen_favoriten_entfernen' if ist_favorit else 'externen_favoriten_hinzufuegen', slug=anzeige.external_id) }}" class="mb-3">
+                {% else %}
+                    <form method="post" action="{{ url_for('lokalen_favoriten_entfernen' if ist_favorit else 'lokalen_favoriten_hinzufuegen', anzeige_id=anzeige.id) }}" class="mb-3">
+                {% endif %}
+                    {{ favoriten_form.csrf_token }}
+                    <input type="hidden" name="zurueck" value="{{ 'favoriten' if gespeichertes_fallback else 'detail' }}">
+                    <button class="btn btn-outline-danger" type="submit"
+                            aria-label="{{ 'Aus Favoriten entfernen' if ist_favorit else 'Zu Favoriten hinzufügen' }}">
+                        <span aria-hidden="true">{{ '♥' if ist_favorit else '♡' }}</span>
+                        {{ 'Aus Favoriten entfernen' if ist_favorit else 'Zu Favoriten hinzufügen' }}
+                    </button>
+                </form>
+            {% endif %}
             {% if anzeige.company %}
                 <p class="lead mb-1">{{ anzeige.company.name }}</p>
             {% endif %}

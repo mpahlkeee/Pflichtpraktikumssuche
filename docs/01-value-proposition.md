@@ -126,9 +126,11 @@ Die eigentliche Bewerbung erfolgt anschließend über den vom Unternehmen hinter
 
 ## Happy Paths
 
-Die Plattform verbindet BWL-Studierende, die ein Pflichtpraktikum in Deutschland suchen, mit Unternehmen, die entsprechende Praktikumsplätze anbieten. Die Studierenden können passende Angebote suchen, filtern, speichern, vergleichen und sich anschließend direkt beim jeweiligen Unternehmen bewerben. Unternehmen können ihre Stellenanzeigen veröffentlichen, verwalten und gezielt für die definierte Zielgruppe sichtbar machen.
+Praktify verbindet Studierende, die ein betriebswirtschaftliches Pflichtpraktikum in Deutschland suchen, mit Unternehmen, die entsprechende Praktikumsplätze anbieten.
 
-Der eigentliche Bewerbungsprozess findet außerhalb von Praktify statt. Die Plattform unterstützt somit den Prozess von der Veröffentlichung einer Praktikumsstelle bis zur Weiterleitung interessierter Studierender zum externen Bewerbungsprozess.
+Die Plattform unterstützt beide Zielgruppen bei ihren jeweiligen Aufgaben: Studierende können passende Angebote suchen, filtern und speichern, während Unternehmen ihre Praktikumsstellen veröffentlichen und verwalten können.
+
+Der eigentliche Bewerbungsprozess findet außerhalb von Praktify statt. Die Plattform begleitet somit den Weg von der Veröffentlichung einer Praktikumsstelle bis zur Weiterleitung interessierter Studierender zum externen Bewerbungsprozess des Unternehmens.
 
 ### Demand-Side Happy Path
 
@@ -136,19 +138,19 @@ Der eigentliche Bewerbungsprozess findet außerhalb von Praktify statt. Die Plat
 
 **1. Einstieg – Plattform aufrufen**
 
-Der Student oder die Studentin öffnet Praktify und gelangt über die Navigation zur zentralen Praktikumsübersicht. Für die reine Suche nach Praktikumsstellen ist keine vorherige Registrierung oder Anmeldung erforderlich.
+Der Student oder die Studentin öffnet Praktify und gelangt über die Navigation zur zentralen Praktikumsübersicht. Eine Registrierung oder Anmeldung ist für die Suche nach Praktikumsstellen nicht erforderlich.
 
 **2. Praktikumsangebote entdecken**
 
-In der zentralen Stellenübersicht werden verfügbare Praktikumsangebote in Deutschland aus betriebswirtschaftlichen Tätigkeitsbereichen angezeigt.
+In der zentralen Stellenübersicht werden verfügbare Praktikumsangebote aus betriebswirtschaftlichen Tätigkeitsbereichen angezeigt. Die Plattform berücksichtigt dabei Angebote aus unterschiedlichen Regionen Deutschlands.
 
-Die Angebote stammen sowohl aus der angebundenen Arbeitnow-API als auch von Unternehmen, die ihre Stellen direkt auf Praktify veröffentlicht haben.
+Die Stellenanzeigen stammen sowohl aus der angebundenen Arbeitnow-API als auch von Unternehmen, die ihre Praktikumsstellen direkt auf Praktify veröffentlichen.
 
 **3. Stellen suchen und filtern**
 
-Die Studierenden können über die Suchfunktion individuelle Suchbegriffe eingeben und gezielt nach relevanten Praktikumsstellen suchen.
+Über die integrierte Suchfunktion können Studierende gezielt nach bestimmten Begriffen und Praktikumsstellen suchen.
 
-Mithilfe der Filterfunktionen lassen sich die Ergebnisse zusätzlich nach verschiedenen Kriterien eingrenzen:
+Zusätzlich lassen sich die Ergebnisse anhand verschiedener Kriterien eingrenzen:
 
 - Betriebswirtschaftlicher Tätigkeitsbereich
 - Standort
@@ -157,47 +159,58 @@ Mithilfe der Filterfunktionen lassen sich die Ergebnisse zusätzlich nach versch
 - Arbeitsmodell
 - Vergütung
 
-Dadurch können gezielt Stellen gefunden werden, die sowohl zu den persönlichen Interessen als auch zu den Anforderungen des Pflichtpraktikums passen.
+Dadurch können Studierende die angezeigten Angebote an ihre persönlichen Vorstellungen und Anforderungen anpassen.
 
 **4. Details einer Praktikumsstelle ansehen**
 
-In der Detailansicht können weitere Informationen zur Stelle eingesehen werden. Dazu gehören beispielsweise die Aufgabenbeschreibung, Anforderungen, der Standort, die Praktikumsdauer, das Arbeitsmodell und die Vergütung.
+Über die Detailansicht können weitere Informationen zur jeweiligen Praktikumsstelle eingesehen werden. Dazu zählen beispielsweise die Aufgabenbeschreibung, die Anforderungen, der Standort, die Praktikumsdauer, das Arbeitsmodell und die Vergütung.
 
-So können Studierende besser einschätzen, ob die Stelle zu ihrem Profil und ihren Vorstellungen passt. Der Umfang der verfügbaren Informationen kann abhängig von der Herkunft der Stellenanzeige variieren.
+Auf dieser Grundlage können Studierende einschätzen, ob die Stelle zu ihren fachlichen Interessen und persönlichen Vorstellungen passt. Ob das Praktikum von der jeweiligen Hochschule anerkannt wird, muss individuell geprüft werden.
 
 **5. Praktikumsstelle als Favorit speichern (optional)**
 
 Interessante Praktikumsstellen können nach erfolgreicher Registrierung und Anmeldung als Favoriten gespeichert werden.
 
-Über die persönliche Favoritenübersicht können Studierende ihre gespeicherten Angebote erneut aufrufen, miteinander vergleichen oder nicht mehr relevante Anzeigen entfernen.
+In der persönlichen Favoritenübersicht lassen sich die gespeicherten Angebote erneut aufrufen, vergleichen und bei Bedarf entfernen.
 
 **6. Bewerbung starten**
 
-Wenn eine passende Praktikumsstelle gefunden wurde, wird der hinterlegte Bewerbungslink aufgerufen. Praktify leitet die Studierenden zum externen Bewerbungsprozess des Unternehmens weiter, wo die Bewerbung entsprechend den Vorgaben des Unternehmens eingereicht werden kann.
+Wurde eine passende Praktikumsstelle gefunden, können Studierende über den hinterlegten Bewerbungslink zum externen Bewerbungsprozess des Unternehmens gelangen.
+
+Dort reichen sie ihre Bewerbung entsprechend den Vorgaben des jeweiligen Unternehmens ein.
 
 **Erfolgreiches Ergebnis:**
 
-Die Studierenden haben eine passende Praktikumsstelle in Deutschland gefunden, die relevanten Informationen geprüft und wurden zum Bewerbungsprozess des Unternehmens weitergeleitet. Weitere interessante Stellen können in der persönlichen Favoritenübersicht gespeichert bleiben.
+Die Studierenden haben eine passende Praktikumsstelle in Deutschland gefunden, die verfügbaren Informationen geprüft und wurden zum Bewerbungsprozess des Unternehmens weitergeleitet.
 
-Durch die Spezialisierung auf BWL-Pflichtpraktika sowie die Such-, Filter- und Favoritenfunktionen wird die Suche übersichtlicher gestaltet und der Aufwand für die Recherche auf unterschiedlichen Jobportalen reduziert.
+Weitere interessante Stellen können in der persönlichen Favoritenübersicht gespeichert bleiben.
+
+Durch die zentrale Bündelung relevanter Angebote sowie die Such-, Filter- und Favoritenfunktionen wird die Praktikumssuche übersichtlicher und der Rechercheaufwand auf verschiedenen Plattformen reduziert.
+
 
 ### Supply-Side Happy Path
 
-**Ziel:** Ein Unternehmen in Deutschland möchte eine Pflichtpraktikumsstelle im betriebswirtschaftlichen Bereich auf Praktify veröffentlichen, verwalten und gezielt für BWL-Studierende sichtbar machen.
+**Ziel:** Ein Unternehmen aus Deutschland möchte eine betriebswirtschaftliche Pflichtpraktikumsstelle auf Praktify veröffentlichen, verwalten und für geeignete Studierende sichtbar machen.
 
 **1. Einstieg – Registrierung und Anmeldung**
 
-Das Unternehmen öffnet Praktify und registriert sich mit der entsprechenden Benutzerrolle als Unternehmen. Nach erfolgreicher Anmeldung erhält das Unternehmen Zugriff auf die Verwaltung seines Unternehmensprofils und seiner eigenen Praktikumsanzeigen.
+Das Unternehmen öffnet Praktify und registriert sich mit der entsprechenden Benutzerrolle als Unternehmen.
+
+Nach erfolgreicher Anmeldung erhält es Zugriff auf den Unternehmensbereich und kann dort sein Unternehmensprofil sowie die eigenen Praktikumsanzeigen verwalten.
 
 **2. Unternehmensprofil verwalten**
 
-Im Unternehmensbereich kann das Unternehmen sein Profil verwalten. Hierbei können der Unternehmensname, eine Beschreibung des Unternehmens und die Unternehmenswebsite hinterlegt beziehungsweise bearbeitet werden.
+Im Unternehmensbereich kann das Unternehmen sein Profil erstellen und bearbeiten.
 
-Dadurch erhalten Studierende einen ersten Überblick über das Unternehmen und dessen veröffentlichte Praktikumsstellen.
+Dabei können Informationen wie der Unternehmensname, eine Beschreibung des Unternehmens und die Unternehmenswebsite hinterlegt werden.
+
+Dadurch erhalten Studierende einen ersten Eindruck vom Unternehmen und können sich über dessen Tätigkeitsbereiche informieren.
 
 **3. Neue Praktikumsstelle erstellen**
 
-Über den Bereich „Meine Anzeigen“ kann eine neue Stellenanzeige erstellt werden. Das Unternehmen trägt die relevanten Informationen zur Praktikumsstelle ein. Dazu gehören beispielsweise:
+Über den Bereich „Meine Anzeigen“ kann das Unternehmen eine neue Praktikumsstelle erstellen.
+
+Hierfür werden die relevanten Informationen zur ausgeschriebenen Stelle eingetragen. Dazu gehören beispielsweise:
 
 - Stellenbezeichnung und Beschreibung
 - Betriebswirtschaftlicher Tätigkeitsbereich
@@ -207,29 +220,37 @@ Dadurch erhalten Studierende einen ersten Überblick über das Unternehmen und d
 - Arbeitsmodell und Vergütung
 - Externer Bewerbungslink
 
-Nach erfolgreicher Validierung wird die Stellenanzeige gespeichert und erscheint anschließend in der zentralen Praktikumsübersicht.
+Nach erfolgreicher Eingabe und Validierung werden die Angaben gespeichert. Die Stellenanzeige erscheint anschließend in der zentralen Praktikumsübersicht und ist für interessierte Studierende sichtbar.
 
 **4. Veröffentlichte Stellen verwalten**
 
-Das Unternehmen kann seine veröffentlichten Praktikumsstellen im Bereich „Meine Anzeigen“ einsehen. Bei Bedarf lassen sich bestehende Anzeigen bearbeiten oder nicht mehr verfügbare Stellen löschen. Dadurch bleiben die veröffentlichten Angebote möglichst aktuell.
+Im Bereich „Meine Anzeigen“ kann das Unternehmen seine veröffentlichten Praktikumsstellen einsehen und verwalten.
 
-Die Verwaltung ist ausschließlich auf die eigenen Stellenanzeigen beschränkt.
+Bei Bedarf können bestehende Anzeigen bearbeitet oder nicht mehr verfügbare Stellen gelöscht werden. Dadurch kann das Unternehmen seine Stellenangebote aktuell halten.
+
+Die Verwaltung beschränkt sich dabei auf die eigenen veröffentlichten Stellenanzeigen.
 
 **5. Studierende erreichen**
 
-Die veröffentlichte Stellenanzeige wird für BWL-Studierende sichtbar, die in Deutschland nach einem Pflichtpraktikum suchen.
+Die veröffentlichte Stellenanzeige wird auf Praktify für Studierende aus ganz Deutschland sichtbar, die nach einem betriebswirtschaftlichen Pflichtpraktikum suchen.
 
-Interessierte Studierende können die Anzeige über die Praktikumsübersicht sowie die Such- und Filterfunktionen entdecken, die Details der Stelle aufrufen, die Anforderungen überprüfen und die Anzeige als Favorit speichern.
+Interessierte Studierende können die Anzeige über die Praktikumsübersicht sowie die Such- und Filterfunktionen entdecken, die Stellenbeschreibung aufrufen und prüfen, ob das Angebot ihren Vorstellungen entspricht.
+
+Bei Interesse können sie die Stelle zusätzlich als Favorit speichern.
 
 **6. Bewerbung durch interessierte Studierende**
 
 Interessierte Studierende rufen den hinterlegten Bewerbungslink auf und werden zum externen Bewerbungsprozess des Unternehmens weitergeleitet.
 
-Dort reichen sie ihre Bewerbung direkt beim Unternehmen ein. Das Unternehmen kann die eingehenden Bewerbungen anschließend über seinen eigenen Bewerbungsprozess bearbeiten.
+Dort können sie ihre Bewerbung direkt beim Unternehmen einreichen. Die weitere Bearbeitung der Bewerbungen erfolgt anschließend über den unternehmenseigenen Bewerbungsprozess.
 
 **Erfolgreiches Ergebnis:**
 
-Das Unternehmen hat seine Pflichtpraktikumsstelle erfolgreich auf Praktify veröffentlicht und für eine klar definierte Zielgruppe sichtbar gemacht. Durch die Spezialisierung auf betriebswirtschaftliche Tätigkeitsbereiche und die deutschlandweite Ausrichtung kann das Unternehmen gezielt Studierende erreichen, die ein geeignetes Pflichtpraktikum suchen. Gleichzeitig behält das Unternehmen die Kontrolle über seine Stellenanzeigen und den eigenen Bewerbungsprozess.
+Das Unternehmen hat seine Praktikumsstelle erfolgreich auf Praktify veröffentlicht und für eine relevante Zielgruppe sichtbar gemacht.
+
+Durch die Spezialisierung auf betriebswirtschaftliche Tätigkeitsbereiche und die deutschlandweite Ausrichtung erhält das Unternehmen eine zusätzliche Möglichkeit, passende Studierende unabhängig von deren Hochschulstandort zu erreichen.
+
+Gleichzeitig behält es die Kontrolle über seine Stellenanzeigen, das Unternehmensprofil und den eigenen Bewerbungsprozess.
 
 
 ## Initial Target Scope (as per Assignment)

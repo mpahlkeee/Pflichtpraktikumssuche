@@ -86,15 +86,15 @@ Dadurch können Studierende weiterhin auf grundlegende Informationen ihrer gespe
 9. Melden Sie sich ab und rufen Sie die Favoritenübersicht über die URL `/favoriten` auf. Sie werden zur Anmeldung weitergeleitet.
 10. Melden Sie sich mit einem Unternehmenskonto an und rufen Sie die URL `/favoriten` auf. Der Zugriff wird mit HTTP 403 verweigert.
 
-### Eigentumsnachweise
+### Eigentumsnachweisen
 
 | **Aktivitäten** | **Beweis, z. B. git Commits** | **Verwendete Quellen** |
 |---|---|---|
 | Implementierung einer dynamischen Flask-Route zum Abrufen eines Praktikums anhand seiner ID | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | HWR FS-WD Tutorial, Flask-Routing und Datenbankabfragen |
 | Implementierung der Praktikumsdetailseite zur Darstellung aller gespeicherten Informationen einer Anzeige | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | HWR-FS-WD-Tutorial, Jinja2-Templates und `render_template()` |
-| Ergänzung von Links in der Praktikumsübersicht zur jeweiligen Detailseite | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | HWR-FS-WD-Tutorial, Flask `url_for()` |
-| Implementierung einer Fehlerbehandlung für nicht vorhandene Praktika mit HTTP 404 | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | HWR-FS-WD-Tutorial, Flask-Fehlerbehandlung |
-| Erstellung einer verständlichen 404-Fehlerseite mit Rückweg zur Praktikumsübersicht | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | Bestehende Projektstruktur und Jinja2-Templates |
+| Ergänzung von Links in der Praktikumsübersicht zur jeweiligen Detailseite | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | HWR-FS-WD-Tutorial |
+| Implementierung einer Fehlerbehandlung für nicht vorhandene Praktika mit HTTP 404 | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | HWR-FS-WD-Tutorial |
+| Erstellung einer verständlichen 404-Fehlerseite mit Rückweg zur Praktikumsübersicht | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | - |
 | Implementierung der Speicherung lokaler Favoriten durch eine Verknüpfung zwischen Benutzerkonto und Praktikumsanzeige in der Tabelle `favorites` | [7c1ca64](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/7c1ca64) | HWR FS-WD Tutorial |
 | Erweiterung des Datenmodells um die Tabelle `external_favorites` zur separaten Speicherung externer Favoriten | [7c1ca64](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/7c1ca64) | HWR-FS-WD-Tutorial |
 | Implementierung der Speicherung ausgewählter Informationen externer Anzeigen, insbesondere Anzeigen-ID, Titel, Unternehmensname und Bewerbungslink | [7c1ca64](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/7c1ca64) | - |

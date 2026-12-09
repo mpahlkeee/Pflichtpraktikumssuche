@@ -92,8 +92,24 @@ Die Suchfunktion wurde so umgesetzt, dass sie mit den bereits vorhandenen Filter
 | Erweiterung der Suche auf lokale und externe Praktikumsangebote von Arbeitnow | [Commit 664f815](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/664f815) | Bestehende Projektstruktur, Arbeitnow-Daten |
 | Kombination der Suchfunktion mit den vorhandenen Filtern sowie Anzeige einer Meldung bei keinen Treffern | [Commit 664f815](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/664f815) | Bestehende Projektstruktur |
 ---
-## Portfolio Ownership
 
+# Portfolio B – Lea Karadas
+## Portfolio Ownership
+Ich übernehme Portfolio B in unserem 4-Personen-Team. Meine Verantwortung umfasst die Ausarbeitung und Weiterentwicklung des App Scopes sowie die Mitarbeit bei der Integration des Datenmodells. Dabei achte ich darauf, dass die Produktidee, die Zielgruppe und der Funktionsumfang von Praktify klar definiert sind. Außerdem arbeite ich gemeinsam mit meinen Teammitgliedern an der Abstimmung der Datenbankstruktur und überprüfe deren Übereinstimmung mit den Anforderungen und der tatsächlichen Implementierung.
+## App Scope
+| Portfolio Task | Proof |
+|---|---|
+| **Synthesize discovery findings** | **29.10.2026:** Überarbeitung des Lösungsvorschlags für Praktify, um den Zusammenhang zwischen dem Problem der Zielgruppe und der geplanten Lösung klarer darzustellen. [Commit: c2afde1](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/c2afde1) <br><br>  **29.10.2026:** Überarbeitung der Projektziele und Konkretisierung der grundlegenden Ausrichtung von Praktify. [Commit: 3071adf](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/3071adf) <br><br> **09.11.2026:** Überarbeitung der Design Challenge, um das Problem und die Herausforderungen der Zielgruppe genauer zu beschreiben. [Commit: e1d2d6f](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/e1d2d6f) |
+| **Maintain the value proposition** | **02.11.2026:** Überarbeitung des Value Proposition Textes, um den Mehrwert von Praktify deutlicher herauszustellen und die Beschreibung an der Produktidee auszurichten. [Commit: ac32bed](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/ac32bed) |
+| **Control project scope** | **29.10.2026:** Überarbeitung der README mit weiteren Projektinformationen, um die Ausrichtung und den geplanten Funktionsumfang von Praktify verständlicher darzustellen. [Commit: ce8c6cc](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/ce8c6cc) <br><br> **24.11.2026:** Mitarbeit an der Menüleiste und Navigation der Anwendung. [Commit: 6e3b113](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/6e3b113) <br><br> **25.11.2026:** Implementierung der Registrierung und Anmeldung mit rollenbasierter Benutzerverwaltung. [Commit: 3b49796](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/3b49796) <br><br> **27.11.2026:** Anpassung der Navigation, sodass Unternehmen keinen Zugriff auf den Menüpunkt „Favoriten“ haben. [Commit: e7332cc](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/e7332cc) <br><br> **29.11.2026:** Überarbeitung der Designentscheidung zur rollenbasierten Navigation. [Commit: 1c9889a](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/1c9889a) <br><br> **08.12.2026:** Implementierung einer Suchleiste für Praktikumsanzeigen. [Commit: 664f815](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/664f815) |
+| **Maintain feedback response** | Hier können konkrete Rückmeldungen aus Tests oder Besprechungen ergänzt werden. Wichtig ist, welche Rückmeldung berücksichtigt oder bewusst nicht umgesetzt wurde und warum. |
+## Data Integration
+| Portfolio Task | Proof |
+|---|---|
+| **Integrate the data model** | **08.12.2026:** Gemeinsame Abstimmung des Datenmodells mit Leonie. Dabei wurden die benötigten Entitäten, Tabellen, Beziehungen und Kardinalitäten besprochen. Leonie hat die vereinbarten Änderungen anschließend implementiert. Ich habe mich an der Abstimmung beteiligt und die Dokumentation des Datenmodells überarbeitet. [Commit: e7a7b85](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/e7a7b85) |
+| **Coordinate data constraints** | Überprüfung der SQLite-Datenbank mit DB Browser for SQLite. Dabei habe ich mir die vorhandenen Tabellen und deren Struktur angesehen, um die Datenbank im Hinblick auf die Anforderungen der Anwendung besser nachvollziehen und überprüfen zu können. |
+| **Review schema changes** | **08.12.2026:** Überarbeitung der Datenmodelldokumentation mit genaueren Beschreibungen der Entitäten, Beziehungen, Kardinalitäten und Datenbankstrukturen. Zusätzlich wurden die externe Datenintegration über die Arbeitnow API und der geografische Umfang der Anwendung dokumentiert. [Commit: e7a7b85](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/e7a7b85) |
+| **Verify database readiness** | Überprüfung der SQLite-Datenbank mit DB Browser for SQLite, um die vorhandene Datenbankstruktur und die Tabellen zu kontrollieren. Außerdem wurde die Dokumentation des Datenmodells mit der bestehenden Umsetzung abgeglichen. |
 ---
 ## Design Decisions that I led
 

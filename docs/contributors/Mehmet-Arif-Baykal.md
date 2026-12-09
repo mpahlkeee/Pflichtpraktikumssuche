@@ -90,7 +90,7 @@ Dadurch können Studierende weiterhin auf grundlegende Informationen ihrer gespe
 
 | **Aktivitäten** | **Beweis, z. B. git Commits** | **Verwendete Quellen** |
 |---|---|---|
-| Implementierung einer dynamischen Flask-Route zum Abrufen eines Praktikums anhand seiner ID | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | [HWR FS-WD Tutorial, Flask-Routing und Datenbankabfragen |
+| Implementierung einer dynamischen Flask-Route zum Abrufen eines Praktikums anhand seiner ID | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | HWR FS-WD Tutorial, Flask-Routing und Datenbankabfragen |
 | Implementierung der Praktikumsdetailseite zur Darstellung aller gespeicherten Informationen einer Anzeige | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | HWR-FS-WD-Tutorial, Jinja2-Templates und `render_template()` |
 | Ergänzung von Links in der Praktikumsübersicht zur jeweiligen Detailseite | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | HWR-FS-WD-Tutorial, Flask `url_for()` |
 | Implementierung einer Fehlerbehandlung für nicht vorhandene Praktika mit HTTP 404 | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | HWR-FS-WD-Tutorial, Flask-Fehlerbehandlung |

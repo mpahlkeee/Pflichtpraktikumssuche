@@ -86,12 +86,12 @@ Dadurch können Studierende weiterhin auf grundlegende Informationen ihrer gespe
 9. Melden Sie sich ab und rufen Sie die Favoritenübersicht über die URL `/favoriten` auf. Sie werden zur Anmeldung weitergeleitet.
 10. Melden Sie sich mit einem Unternehmenskonto an und rufen Sie die URL `/favoriten` auf. Der Zugriff wird mit HTTP 403 verweigert.
 
-### Eigentumsnachweisen
+### Eigentumsnachweise
 
 | **Aktivitäten** | **Beweis, z. B. git Commits** | **Verwendete Quellen** |
 |---|---|---|
-| Implementierung einer dynamischen Flask-Route zum Abrufen eines Praktikums anhand seiner ID | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | HWR FS-WD Tutorial, Flask-Routing und Datenbankabfragen |
-| Implementierung der Praktikumsdetailseite zur Darstellung aller gespeicherten Informationen einer Anzeige | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | HWR-FS-WD-Tutorial, Jinja2-Templates und `render_template()` |
+| Implementierung einer dynamischen Flask-Route zum Abrufen eines Praktikums anhand seiner ID | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | HWR FS-WD Tutorial |
+| Implementierung der Praktikumsdetailseite zur Darstellung aller gespeicherten Informationen einer Anzeige | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | HWR-FS-WD-Tutorial |
 | Ergänzung von Links in der Praktikumsübersicht zur jeweiligen Detailseite | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | HWR-FS-WD-Tutorial |
 | Implementierung einer Fehlerbehandlung für nicht vorhandene Praktika mit HTTP 404 | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | HWR-FS-WD-Tutorial |
 | Erstellung einer verständlichen 404-Fehlerseite mit Rückweg zur Praktikumsübersicht | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | - |

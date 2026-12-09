@@ -2,10 +2,47 @@
 
 {% block content %}
 
-<h1>Favoriten</h1>
+<h1 class="mb-4">Favoriten</h1>
 
-<p>
-    Gespeicherte Praktika werden hier angezeigt.
-</p>
+{% for favorit in favoriten %}
+    <article class="card mb-3">
+        <div class="card-body d-flex flex-wrap justify-content-between align-items-start gap-3">
+            <div>
+                <h2 class="card-title h4">
+                    <a class="text-decoration-none" href="{{ favorit.detail_url }}">
+                        {{ favorit.title }}
+                    </a>
+                </h2>
+                <p class="mb-2">{{ favorit.company_name }}</p>
+                <a class="btn btn-outline-primary btn-sm" href="{{ favorit.detail_url }}">
+                    Details ansehen
+                </a>
+                {% if favorit.application_url %}
+                    <a class="btn btn-primary btn-sm" href="{{ favorit.application_url }}"
+                       target="_blank" rel="noopener noreferrer">
+                        Zur Bewerbung
+                    </a>
+                {% endif %}
+            </div>
+            {% if favorit.source == "arbeitnow" %}
+                <form method="post" action="{{ url_for('externen_favoriten_entfernen', slug=favorit.id) }}">
+            {% else %}
+                <form method="post" action="{{ url_for('lokalen_favoriten_entfernen', anzeige_id=favorit.id) }}">
+            {% endif %}
+                {{ favoriten_form.csrf_token }}
+                <input type="hidden" name="zurueck" value="favoriten">
+                <button class="btn btn-outline-danger" type="submit"
+                        aria-label="Aus Favoriten entfernen" title="Aus Favoriten entfernen">
+                    <span aria-hidden="true">♥</span>
+                </button>
+            </form>
+        </div>
+    </article>
+{% else %}
+    <div class="alert alert-info">
+        Du hast noch keine Favoriten gespeichert.
+        <a href="{{ url_for('praktika') }}" class="alert-link">Praktikumsstellen ansehen</a>
+    </div>
+{% endfor %}
 
 {% endblock %}

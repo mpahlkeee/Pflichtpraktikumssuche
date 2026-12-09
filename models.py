@@ -48,6 +48,13 @@ class User(db.Model):
         passive_deletes=True,
     )
 
+    external_favorites = db.relationship(
+        "ExternalFavorite",
+        back_populates="user",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
+
 
 # Unternehmen
 
@@ -260,4 +267,25 @@ class Favorite(db.Model):
     internship = db.relationship(
         "Internship",
         back_populates="favorites",
+    )
+
+
+# Externe Favoriten speichern nur die Angaben, die zum Wiederfinden nötig sind.
+class ExternalFavorite(db.Model):
+    __tablename__ = "external_favorites"
+
+    user_id = db.Column(
+        db.Integer,
+        db.ForeignKey("users.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+
+    external_id = db.Column(db.Text, primary_key=True)
+    title = db.Column(db.Text, nullable=False)
+    company_name = db.Column(db.Text, nullable=False)
+    application_url = db.Column(db.Text, nullable=False)
+
+    user = db.relationship(
+        "User",
+        back_populates="external_favorites",
     )

@@ -85,8 +85,8 @@
     {% endif %}
     <article class="card mb-3">
         <div class="card-body">
-            <div class="d-flex flex-wrap justify-content-between gap-3">
-                <div>
+            <div class="d-flex align-items-start gap-3">
+                <div class="flex-grow-1">
                     <h2 class="card-title h4">
                         <a class="text-decoration-none"
                            href="{{ detail_url }}">
@@ -103,10 +103,29 @@
                         <p class="mb-2">Praktikumsbeginn: {{ anzeige.start_date.strftime('%d.%m.%Y') }}</p>
                     {% endif %}
                 </div>
-                <a class="btn btn-outline-primary align-self-start"
-                   href="{{ detail_url }}">
-                    Details ansehen
-                </a>
+                <div class="d-flex align-items-start gap-2 flex-shrink-0">
+                    <a class="btn btn-outline-primary"
+                       href="{{ detail_url }}">
+                        Details ansehen
+                    </a>
+                {% if session.get("user_id") and session.get("role") == "student" %}
+                    {% if anzeige.external_id is defined %}
+                        {% set ist_favorit = anzeige.external_id in gespeicherte_externe_ids %}
+                        <form class="mb-0" method="post" action="{{ url_for('externen_favoriten_entfernen' if ist_favorit else 'externen_favoriten_hinzufuegen', slug=anzeige.external_id) }}">
+                    {% else %}
+                        {% set ist_favorit = anzeige.id in gespeicherte_anzeigen_ids %}
+                        <form class="mb-0" method="post" action="{{ url_for('lokalen_favoriten_entfernen' if ist_favorit else 'lokalen_favoriten_hinzufuegen', anzeige_id=anzeige.id) }}">
+                    {% endif %}
+                        {{ favoriten_form.csrf_token }}
+                        <input type="hidden" name="zurueck" value="liste">
+                        <button class="btn btn-outline-danger align-self-start" type="submit"
+                                aria-label="{{ 'Aus Favoriten entfernen' if ist_favorit else 'Zu Favoriten hinzufügen' }}"
+                                title="{{ 'Aus Favoriten entfernen' if ist_favorit else 'Zu Favoriten hinzufügen' }}">
+                            <span aria-hidden="true">{{ '♥' if ist_favorit else '♡' }}</span>
+                        </button>
+                    </form>
+                {% endif %}
+                </div>
             </div>
             {% if anzeige.description %}
                 <p class="mb-2">{{ anzeige.description|truncate(220) }}</p>

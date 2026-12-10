@@ -111,20 +111,13 @@ def dauer_passt(dauer, monate, wochen_min=None, wochen_max=None):
     _, minimum, maximum = DAUEROPTIONEN[dauer]
 
     if monate is not None:
-        # Die Umrechnung gilt nur für die Suche.
         monatsdauer_in_wochen = monate * 4
-        if wochen_min is not None and monatsdauer_in_wochen < wochen_min:
-            return False
-        if wochen_max is not None and monatsdauer_in_wochen > wochen_max:
-            return False
-        if wochen_min is None or wochen_max is None:
-            return minimum <= monatsdauer_in_wochen <= maximum
+        return minimum <= monatsdauer_in_wochen <= maximum
 
-    return (
-        wochen_min is not None
-        and wochen_max is not None
-        and minimum <= wochen_min <= wochen_max <= maximum
-    )
+    if wochen_min is not None and wochen_max is not None:
+        return minimum <= wochen_min <= wochen_max <= maximum
+
+    return False
 
 
 @app.route("/")
@@ -222,17 +215,14 @@ def praktika():
             abfrage = abfrage.filter_by(work_model=arbeitsmodell)
 
         for anzeige in db.session.execute(abfrage).scalars():
-            if (
-                (not dauer or dauer_passt(
-                    dauer, anzeige.duration_months,
-                    anzeige.duration_min_weeks, anzeige.duration_max_weeks,
-                ))
-                and (
-                    beginn_datum is None
-                    or anzeige.start_date == beginn_datum
-                )
-            ):
-                anzeigen.append(anzeige)
+          if (
+             (not dauer or dauer_passt(dauer, anzeige.duration_months))
+             and (
+                 beginn_datum is None
+                or anzeige.start_date == beginn_datum
+            )
+        ):
+            anzeigen.append(anzeige)
 
         if app.config["ARBEITNOW_LOKAL"]:
             externe_anzeigen = zwischenstand_abrufen()
@@ -1110,9 +1100,8 @@ def praktikum_serialisieren(anzeige):
         ),
 
         "duration_months": anzeige.duration_months,
-        "duration_min_weeks": anzeige.duration_min_weeks,
-        "duration_max_weeks": anzeige.duration_max_weeks,
-
+        "duration_min_weeks": None,
+        "duration_max_weeks": None,
         "start_date": (
             anzeige.start_date.isoformat()
             if anzeige.start_date is not None

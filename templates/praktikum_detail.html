@@ -51,7 +51,10 @@
             </section>
         {% endif %}
 
-        {% set dauer_in_wochen = anzeige.duration_min_weeks and anzeige.duration_max_weeks %}
+        {% set dauer_in_wochen = anzeige.duration_min_weeks is defined
+            and anzeige.duration_max_weeks is defined
+            and anzeige.duration_min_weeks
+            and anzeige.duration_max_weeks %}
         {% if anzeige.work_model or anzeige.start_date or anzeige.duration_months
             or dauer_in_wochen or anzeige.compensation_status %}
             <section class="mb-4">

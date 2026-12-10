@@ -92,21 +92,6 @@ class Internship(db.Model):
     __tablename__ = "internships"
 
     __table_args__ = (
-        db.CheckConstraint(
-            "duration_min_weeks IS NULL OR duration_min_weeks > 0",
-            name="ck_internships_duration_min",
-        ),
-
-        db.CheckConstraint(
-            "duration_max_weeks IS NULL OR duration_max_weeks > 0",
-            name="ck_internships_duration_max",
-        ),
-
-        db.CheckConstraint(
-            "duration_min_weeks IS NULL OR duration_max_weeks IS NULL "
-            "OR duration_min_weeks <= duration_max_weeks",
-            name="ck_internships_duration_order",
-        ),
 
         db.CheckConstraint(
             "length(trim(location)) > 0",
@@ -160,8 +145,6 @@ class Internship(db.Model):
         enum_column(WorkModel, "ck_internships_work_model")
     )
 
-    duration_min_weeks = db.Column(db.Integer)
-    duration_max_weeks = db.Column(db.Integer)
     duration_months = db.Column(db.Integer)
 
     compensation_status = db.Column(

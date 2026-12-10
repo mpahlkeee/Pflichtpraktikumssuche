@@ -70,9 +70,17 @@ Bei direkt veröffentlichten Anzeigen wird in der Tabelle `favorites` eine Verkn
 
 Da externe Praktikumsanzeigen nicht vollständig in der SQLite-Datenbank gespeichert werden, wurde für diese eine separate Tabelle `external_favorites` implementiert. In dieser werden neben der Benutzer-ID die externe Anzeigen-ID, der Titel, der Unternehmensname und der Bewerbungslink gespeichert.
 
-Beim Aufrufen eines externen Favoriten wird zunächst geprüft, ob die Anzeige noch im aktuellen Arbeitnow-Import vorhanden ist. Ist dies der Fall, werden die verfügbaren Informationen aus dem JSON-Zwischenspeicher angezeigt. Andernfalls wird eine reduzierte Detailansicht auf Grundlage der gespeicherten Informationen bereitgestellt.
+Beim Aufrufen eines externen Favoriten wird zunächst geprüft, ob die Anzeige noch im aktuellen Arbeitnow-Import vorhanden ist. Ist dies der Fall, werden die verfügbaren Informationen aus dem JSON-Zwischenspeicher angezeigt.
 
-Dadurch können Studierende weiterhin auf grundlegende Informationen ihrer gespeicherten externen Praktikumsanzeigen zugreifen, auch wenn diese nicht mehr im aktuellen Arbeitnow-Import enthalten sind. Die weitere Verfügbarkeit der Stelle und des Bewerbungslinks kann dabei nicht garantiert werden.
+Ist der Zwischenspeicher vorübergehend nicht verfügbar oder die Anzeige darin nicht auffindbar, kann für einen noch gespeicherten Favoriten eine reduzierte Detailansicht auf Grundlage der gespeicherten Informationen bereitgestellt werden.
+
+### Automatische Bereinigung externer Favoriten
+
+Bei einem vollständigen, erfolgreichen und nicht leeren Arbeitnow-Import werden die gespeicherten externen Favoriten mit dem neu importierten Anzeigenbestand abgeglichen.
+
+Favoriten, deren externe Anzeigen-ID nicht mehr im aktuellen Anzeigenbestand enthalten ist, werden automatisch entfernt. Dadurch wird verhindert, dass veraltete Anzeigen dauerhaft in den persönlichen Favoritenlisten verbleiben.
+
+Bei fehlgeschlagenen, unvollständigen oder leeren Importen bleiben die bisherigen Favoriten erhalten. Interne Favoriten sind von dieser Bereinigung nicht betroffen.
 
 ### Schritt-für-Schritt-Anleitung zur Überprüfung
 

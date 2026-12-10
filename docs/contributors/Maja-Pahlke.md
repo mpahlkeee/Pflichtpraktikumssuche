@@ -48,14 +48,16 @@ Die Flask-Anwendung bildet die Grundlage für die Verarbeitung von Benutzeranfra
 
 ### Filterfunktionen
 
-Studierende können die verfügbaren Pflichtpraktikumsanzeigen nach verschiedenen Kriterien filtern. Dadurch wird die Suche nach passenden Praktikumsstellen erleichtert und die Übersichtlichkeit der Ergebnisse verbessert.
+Studierende können die verfügbaren Pflichtpraktikumsanzeigen nach verschiedenen Kriterien filtern. Dadurch wird die Suche nach passenden Praktikumsstellen erleichtert.
 
 Das Feature umfasst die Implementierung der Backend-Logik, die Anpassung der Benutzeroberfläche sowie die Verarbeitung der Filteroptionen über GET-Parameter.
 
 Neben den vorgegebenen Tätigkeitsbereichen wurden Filtermöglichkeiten für Standort, Vergütung, Arbeitsmodell, Praktikumsdauer und Beginn umgesetzt.
 
-Die ausgewählten Filteroptionen bleiben nach dem Absenden des Formulars erhalten. Außerdem können die Filter zurückgesetzt werden. 
+Bei der Filterung werden mehrere ausgewählte Kriterien miteinander kombiniert, sodass nur Praktikumsanzeigen angezeigt werden, die den gewählten Bedingungen entsprechen. Die ausgewählten Filter bleiben nach dem Absenden des Formulars erhalten und können über die Zurücksetzen-Funktion entfernt werden.
 
+Fehlende Informationen werden nicht automatisch durch angenommene Werte ersetzt. Ist beispielsweise keine Vergütung angegeben, wird die Anzeige bei einer gezielten Suche nach vergüteten oder unvergüteten Praktika nicht berücksichtigt. Ohne entsprechenden Vergütungsfilter kann sie weiterhin angezeigt werden.
+ 
 #### Step-by-Step Walkthrough
 
 1. Über die Navigation die Praktikumssuche aufrufen.
@@ -67,8 +69,6 @@ Die ausgewählten Filteroptionen bleiben nach dem Absenden des Formulars erhalte
 7. Zur Praktikumssuche zurückkehren.
 8. Die Filter zurücksetzen, um wieder alle verfügbaren Anzeigen anzuzeigen.
 
-Die Filterung erfolgt über GET-Parameter. Es werden nur Praktikumsanzeigen angezeigt, die den ausgewählten Kriterien entsprechen.
-
 ### Anbindung externer Stellenangebote über die Arbeitnow-API
 
 Über die Arbeitnow-API werden externe Stellenangebote für die Praktikumssuche bereitgestellt. Dadurch wird das Angebot der direkt von Unternehmen veröffentlichten Praktikumsanzeigen ergänzt.
@@ -78,6 +78,8 @@ Das Feature umfasst die technische Anbindung der API, die Verarbeitung der zurü
 Bei der Umsetzung wurde berücksichtigt, dass die API auch Stellenangebote zurückgibt, die nicht den Anforderungen unserer Plattform entsprechen. Daher ist eine Überprüfung und Filterung der externen Angebote notwendig.
 
 Zusätzlich wurde die Zuordnung externer Stellenangebote zu den zentral definierten Tätigkeitsbereichen untersucht, um eine einheitliche Darstellung der Praktikumsanzeigen zu ermöglichen.
+
+Vor der Implementierung wurden verschiedene kostenfreie APIs untersucht. Dabei zeigte sich, dass einige Schnittstellen keine oder nur wenige geeignete Praktikumsanzeigen lieferten. Um den Entwicklungsaufwand überschaubar zu halten, entschieden wir uns für die Anbindung einer einzelnen API. Bei der anschließenden Überprüfung der Arbeitnow-Ergebnisse stellte sich heraus, dass die ursprüngliche Beschränkung auf Berlin zu wenige passende Angebote lieferte. Deshalb wurde der Suchbereich auf Deutschland erweitert.
 
 #### Step-by-Step Walkthrough
 
@@ -123,6 +125,7 @@ Die Navigation richtet sich nach der jeweiligen Benutzerrolle.
 | Implementierung zusätzlicher Filtermöglichkeiten für Vergütung, Arbeitsmodell und Praktikumsdauer | `9218796` | [HWR – Full Stack Web Development](https://hwrberlin.github.io/fswd/) |
 | Korrektur der Filterung nach dem genauen Praktikumsbeginn | `1efd02b` | [HWR – Full Stack Web Development](https://hwrberlin.github.io/fswd/) |
 | Implementierung der Arbeitnow-API-Anbindung | `137b616` | [Arbeitnow-API-Dokumentation](https://documenter.getpostman.com/view/18545278/UVJbJdKh), [HWR – Full Stack Web Development](https://hwrberlin.github.io/fswd/) |
+| Ergänzung des fehlenden Arbeitnow-Importmoduls | `b6623a1` | [Arbeitnow-API-Dokumentation](https://documenter.getpostman.com/view/18545278/UVJbJdKh) |
 | Implementierung der Startseite | `6fa9b9b` | [HWR – Full Stack Web Development](https://hwrberlin.github.io/fswd/)|
 | Implementierung der Navigationsrouten | `6c26c7a` | [HWR – Full Stack Web Development](https://hwrberlin.github.io/fswd/)|
 
@@ -149,15 +152,15 @@ Im Bereich API bin ich dafür verantwortlich, dass die API-Anbindung einen nachv
 | Portfolio Task | Proof |
 |---|---|
 | Define the API purpose | **19.11.:** Entscheidung zur Einbindung externer Stellenangebote und zur Verwendung vorgegebener Tätigkeitsbereiche. <br> **06.–07.12.:** Konkretisierung der externen Datenanbindung über die Arbeitnow-API zur Ergänzung der von Unternehmen erstellten Praktikumsanzeigen (`137b616`). |
-| Integrate API behavior | **06.–07.12.:** Implementierung der Arbeitnow-API-Anbindung (`137b616`). <br> |
-| Verify API readiness | **07.12.:** Überprüfung der API-Integration und Korrektur des fehlenden Importmoduls (`b6623a1`). |
-
+| Integrate API behavior | **06.–07.12.:** Implementierung der Arbeitnow-API-Anbindung und Integration der externen Stellenangebote in die bestehende Praktikumssuche (`137b616`). |
+| Verify API readiness | **06.–07.12.:** Test verschiedener externer APIs. Einige Schnittstellen lieferten keine oder zu wenige geeignete Praktikumsanzeigen. Bei der Überprüfung der Arbeitnow-API zeigte sich außerdem, dass die Beschränkung auf Berlin zu wenige Ergebnisse lieferte. Daraufhin wurde der Suchbereich auf Deutschland erweitert. Zusätzlich wurde ein fehlendes Importmodul ergänzt (`b6623a1`). |
 ---
 
 ## Design Decisions that I led
 
 - [01: Vorgegebene Tätigkeitsbereiche](../design-decisions/dd-01.md)
 - [08: Umgang mit fehlenden Angaben bei der Praktikumsfilterung](../design-decisions/dd-08.md)
+- [07: Einheitliches Datenmodell für Praktikumsanzeigen](../design-decisions/dd-07.md)
 - [09: Auswahl geeigneter externer APIs](../design-decisions/dd-09.md)
 - [10: Abruf und Speicherung externer Praktikumsanzeigen](../design-decisions/dd-10.md)
 
@@ -171,3 +174,7 @@ Im Bereich API bin ich dafür verantwortlich, dass die API-Anbindung einen nachv
 | 02 | ChatGPT | Verständnis der Praktikumssuche und Filterlogik | `app.py`, `templates/praktika.html` | Erklärung von GET-Parametern, Filterbedingungen und der Verarbeitung von Formulareingaben. Prompt sinngemäß: „Wie funktioniert die Filterung von Praktikumsanzeigen über GET-Parameter in Flask und wie bleiben ausgewählte Filter erhalten?“ |
 | 03 | ChatGPT | Verständnis der Anbindung externer Stellenangebote | Arbeitnow-API-Integration | Erklärung grundlegender Konzepte zur Verarbeitung externer API-Daten und zum Umgang mit fehlenden Angaben. Prompt sinngemäß: „Wie werden Daten aus einer externen API verarbeitet und wie kann man mit fehlenden Angaben umgehen, ohne falsche Werte anzuzeigen?“ |
 | 04 | ChatGPT | Zuordnung von Git-Commits zu dokumentierten Tätigkeiten | `docs/contributors/Maja-Pahlke.md` | Unterstützung bei der Zuordnung selbst bereitgestellter Commit-Hashes zu den implementierten Funktionen. Prompt sinngemäß: „Ordne meine Git-Commits den jeweiligen Tätigkeiten in meiner Activities-and-Proof-Tabelle zu.“ |
+| 05 | ChatGPT | Unterstützung bei der Formulierung und Überarbeitung der Projektdokumentation | `docs/contributors/Maja-Pahlke.md`, `docs/design-decisions/` | Unterstützung bei der sprachlichen Strukturierung und Formulierung selbst erarbeiteter Inhalte, insbesondere der API-Tests und technischen Entscheidungen. Prompt sinngemäß: „Überprüfe meine Projektdokumentation auf fehlende Informationen und Wiederholungen und formuliere passende Ergänzungen.“ |
+| 06 | ChatGPT | Unterstützung bei der Untersuchung externer APIs | API-Anbindung, docs/design-decisions/dd-09.md | Diskussion der Unterschiede zwischen externen Stellenanzeigen-APIs und der Kriterien für ihre Auswahl. Prompt sinngemäß: „Welche Unterschiede bestehen zwischen verschiedenen Jobsuche-APIs und worauf sollte bei ihrer Auswahl geachtet werden?“ |
+| 07 | ChatGPT | Verständnis von Flask-Projektstrukturen | app.py, models.py, db.py | Erklärung der Aufgaben verschiedener Python-Dateien und der Zusammenarbeit zwischen Flask-Anwendung, Datenmodellen und Datenbank. Prompt sinngemäß: „Welche Aufgaben übernimmt models.py und wie funktioniert die Datenbankanbindung in Flask?“ |
+| 08 | ChatGPT | Verständnis von Benutzerrollen und Zugriffsbeschränkungen | app.py, Navigation | Erklärung der Unterscheidung zwischen Studierenden, Unternehmen und nicht angemeldeten Besuchern sowie der rollenabhängigen Zugriffskontrolle. Prompt sinngemäß: „Wie funktioniert die rollenabhängige Navigation in Flask und wie wird der Zugriff auf bestimmte Funktionen eingeschränkt?“ |

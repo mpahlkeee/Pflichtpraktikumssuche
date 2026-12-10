@@ -2,7 +2,7 @@
 
 # Praktify
 
-Praktify ist eine Web-App, die sich speziell an **BWL-Studierende in Deutschland** richtet, die im Rahmen ihres Studiums ein Pflichtpraktikum absolvieren müssen. Die Plattform bündelt Praktikumsstellen verschiedener Unternehmen an einem zentralen Ort.Das Ziel der Web-App ist es, den Suchprozess zu vereinfachen, den Zeitaufwand für Studierende zu reduzieren und sie mit passenden Unternehmen und Praktikumsmöglichkeiten zu verbinden.
+Praktify ist eine Web-App, die sich speziell an **BWL-Studierende in Deutschland** richtet, die im Rahmen ihres Studiums ein Pflichtpraktikum absolvieren müssen. Die Plattform bündelt Praktikumsstellen verschiedener Unternehmen an einem zentralen Ort. Das Ziel der Web-App ist es, den Suchprozess zu vereinfachen, den Zeitaufwand für Studierende zu reduzieren und sie mit passenden Unternehmen und Praktikumsmöglichkeiten zu verbinden.
 
 <img width="1254" height="1254" alt="image" src="https://github.com/user-attachments/assets/c323708b-57c6-414f-94e3-5aab40bcfee3" />
 

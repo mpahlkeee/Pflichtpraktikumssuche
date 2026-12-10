@@ -52,38 +52,91 @@ Die Implementierung umfasst sowohl das Backend mit Flask und den Datenbankzugrif
 5. Über den Bewerbungslink können Nutzer*innen zur entsprechenden Bewerbungsseite gelangen, sofern ein Link hinterlegt ist.
 6. Testen Sie die Fehlerbehandlung, indem Sie eine nicht vorhandene Praktikums-ID in der URL aufrufen. In diesem Fall wird eine verständliche 404-Fehlerseite angezeigt.
 
+## Favoritenfunktion
+
+Ich war für die Implementierung der Favoritenfunktion verantwortlich. Das Feature ermöglicht es angemeldeten Studierenden, Praktikumsanzeigen zu speichern, zu einem späteren Zeitpunkt erneut aufzurufen und aus ihrer persönlichen Favoritenliste zu entfernen.
+
+Die Favoritenfunktion unterstützt sowohl direkt von Unternehmen veröffentlichte Praktikumsanzeigen als auch externe Praktikumsanzeigen der Arbeitnow-API.
+
+Die Implementierung umfasst sowohl das Backend mit Flask und die Speicherung der Favoriten mithilfe von SQLAlchemy als auch die Darstellung im Frontend mithilfe von Jinja2-Templates. Zusätzlich wurden entsprechende Schaltflächen in der Praktikumsübersicht und auf den Detailseiten sowie eine separate Favoritenübersicht implementiert.
+
+Durch eine serverseitige Rollen- und Zugriffsprüfung wird sichergestellt, dass ausschließlich angemeldete Studierende die Favoritenfunktion nutzen und auf ihre eigenen gespeicherten Anzeigen zugreifen können.
+
+### Speicherung lokaler und externer Favoriten
+
+Die Speicherung der Favoriten unterscheidet sich abhängig von der Herkunft der Praktikumsanzeige.
+
+Bei direkt veröffentlichten Anzeigen wird in der Tabelle `favorites` eine Verknüpfung zwischen dem Benutzerkonto und der bestehenden Praktikumsanzeige über `user_id` und `internship_id` hergestellt. Die eigentliche Praktikumsanzeige wird dabei nicht erneut gespeichert.
+
+Da externe Praktikumsanzeigen nicht vollständig in der SQLite-Datenbank gespeichert werden, wurde für diese eine separate Tabelle `external_favorites` implementiert. In dieser werden neben der Benutzer-ID die externe Anzeigen-ID, der Titel, der Unternehmensname und der Bewerbungslink gespeichert.
+
+Beim Aufrufen eines externen Favoriten wird zunächst geprüft, ob die Anzeige noch im aktuellen Arbeitnow-Import vorhanden ist. Ist dies der Fall, werden die verfügbaren Informationen aus dem JSON-Zwischenspeicher angezeigt. Andernfalls wird eine reduzierte Detailansicht auf Grundlage der gespeicherten Informationen bereitgestellt.
+
+Dadurch können Studierende weiterhin auf grundlegende Informationen ihrer gespeicherten externen Praktikumsanzeigen zugreifen, auch wenn diese nicht mehr im aktuellen Arbeitnow-Import enthalten sind. Die weitere Verfügbarkeit der Stelle und des Bewerbungslinks kann dabei nicht garantiert werden.
+
+### Schritt-für-Schritt-Anleitung zur Überprüfung
+
+1. Registrieren Sie sich als Studierende*r oder melden Sie sich mit einem bestehenden Studierendenkonto an.
+2. Öffnen Sie die Praktikumsübersicht in der Anwendung.
+3. Wählen Sie eine Praktikumsanzeige aus und klicken Sie auf das Herz-Symbol, um die Anzeige als Favorit zu speichern.
+4. Öffnen Sie über die Navigationsleiste den Bereich „Favoriten“.
+5. Überprüfen Sie, ob die gespeicherte Praktikumsanzeige in der persönlichen Favoritenübersicht angezeigt werden.
+7. Öffnen Sie eine gespeicherte Praktikumsanzeige über die Favoritenübersicht, um erneut auf die Detailseite zu gelangen.
+8. Entfernen Sie eine Anzeige aus den Favoriten und überprüfen Sie, ob diese nicht mehr in der Favoritenübersicht erscheint.
+9. Melden Sie sich ab und rufen Sie die Favoritenübersicht über die URL `/favoriten` auf. Sie werden zur Anmeldung weitergeleitet.
+10. Melden Sie sich mit einem Unternehmenskonto an und rufen Sie die URL `/favoriten` auf. Der Zugriff wird mit HTTP 403 verweigert.
+
 ### Eigentumsnachweise
 
 | **Aktivitäten** | **Beweis, z. B. git Commits** | **Verwendete Quellen** |
 |---|---|---|
-| Implementierung einer dynamischen Flask-Route zum Abrufen eines Praktikums anhand seiner ID | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | [HWR FS-WD Tutorial](https://hwrberlin.github.io/fswd/), Flask-Routing und Datenbankabfragen |
-| Implementierung der Praktikumsdetailseite zur Darstellung aller gespeicherten Informationen einer Anzeige | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | HWR-FS-WD-Tutorial, Jinja2-Templates und `render_template()` |
-| Ergänzung von Links in der Praktikumsübersicht zur jeweiligen Detailseite | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | HWR-FS-WD-Tutorial, Flask `url_for()` |
-| Implementierung einer Fehlerbehandlung für nicht vorhandene Praktika mit HTTP 404 | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | HWR-FS-WD-Tutorial, Flask-Fehlerbehandlung |
-| Erstellung einer verständlichen 404-Fehlerseite mit Rückweg zur Praktikumsübersicht | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | Bestehende Projektstruktur und Jinja2-Templates |
+| Implementierung einer dynamischen Flask-Route zum Abrufen eines Praktikums anhand seiner ID | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | HWR FS-WD Tutorial |
+| Implementierung der Praktikumsdetailseite zur Darstellung aller gespeicherten Informationen einer Anzeige | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | HWR-FS-WD-Tutorial |
+| Ergänzung von Links in der Praktikumsübersicht zur jeweiligen Detailseite | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | HWR-FS-WD-Tutorial |
+| Implementierung einer Fehlerbehandlung für nicht vorhandene Praktika mit HTTP 404 | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | HWR-FS-WD-Tutorial |
+| Erstellung einer verständlichen 404-Fehlerseite mit Rückweg zur Praktikumsübersicht | [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) | - |
+| Implementierung der Speicherung lokaler Favoriten durch eine Verknüpfung zwischen Benutzerkonto und Praktikumsanzeige in der Tabelle `favorites` | [7c1ca64](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/7c1ca64) | HWR FS-WD Tutorial |
+| Erweiterung des Datenmodells um die Tabelle `external_favorites` zur separaten Speicherung externer Favoriten | [7c1ca64](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/7c1ca64) | HWR-FS-WD-Tutorial |
+| Implementierung der Speicherung ausgewählter Informationen externer Anzeigen, insbesondere Anzeigen-ID, Titel, Unternehmensname und Bewerbungslink | [7c1ca64](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/7c1ca64) | - |
+| Implementierung der Flask-Routen zum Speichern und Entfernen lokaler und externer Favoriten | [7c1ca64](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/7c1ca64) | HWR-FS-WD-Tutorial |
+| Implementierung einer persönlichen Favoritenübersicht zur gemeinsamen Darstellung lokaler und externer Favoriten | [7c1ca64](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/7c1ca64) | HWR-FS-WD-Tutorial |
+| Integration der Favoriten-Schaltflächen in die Praktikumsübersicht und die Praktikumsdetailseiten | [7c1ca64](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/7c1ca64) | HWR-FS-WD-Tutorial|
+| Implementierung einer serverseitigen Rollen- und Zugriffsprüfung zur Beschränkung der Favoritenfunktion auf angemeldete Studierende | [7c1ca64](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/7c1ca64) | HWR-FS-WD-Tutorial |
+| Implementierung der Prüfung, ob eine gespeicherte externe Anzeige weiterhin im aktuellen Arbeitnow-Import vorhanden ist | [7c1ca64](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/7c1ca64) | - |
+| Implementierung einer reduzierten Detailansicht für nicht mehr im aktuellen Arbeitnow-Import enthaltene Favoriten auf Grundlage der gespeicherten Informationen | [7c1ca64](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/7c1ca64) | - |
+
 
 
 ---
 ## Portfolio Ownership
 
-Ich übernehme Portfolio **A** in unserem **4-Personen-Team**.
+Ich übernehme Portfolio **C** in unserem **4-Personen-Team**.
 
-Meine Verantwortung umfasst die Koordination des Discovery Process
-sowie die Planung, Integration und Überprüfung der REST API.
-Dabei stelle ich sicher, dass die Beiträge aller Teammitglieder
-aufeinander abgestimmt sind und ein konsistentes Gesamtergebnis bilden.
+Meine Verantwortung umfasst die Koordination der User Experience sowie die Sicherstellung eines konsistenten Softwaredesigns und einer einheitlichen Codestruktur.
+
+Dabei liegt der Fokus auf einem verständlichen Nutzerablauf, einer konsistenten Navigation, einer einheitlichen Benutzeroberfläche sowie der Integration der einzelnen Features in die bestehende Anwendung.
 
 | Portfolio Task | Proof |
 | --- | --- |
-| **Discovery Process** | |
-| Plan discovery activities | *08.11.2026* Koordination der Zielgruppenanalyse und Planung geeigneter Methoden zur Untersuchung der Probleme von Studierenden bei der Pflichtpraktikumssuche. | [Product Discovery](https://github.com/mpahlkeee/Pflichtpraktikumssuche/tree/main/docs/product-discovery) |
-| Maintain discovery evidence | *08.11.2026* Koordination der Sammlung und Dokumentation von Rechercheergebnissen, Nutzerfeedback und weiteren Erkenntnissen innerhalb des Teams. [Discovery Material](https://github.com/mpahlkeee/Pflichtpraktikumssuche/tree/main/docs/product-discovery/material) |
-| | *30.11.2026:* Besprechung der Usability-Tests zur Anmeldung und Registrierung durch das Team. [Testing Material](https://github.com/mpahlkeee/Pflichtpraktikumssuche/tree/main/docs/product-discovery/material/04-te) |
-| Identify discovery gaps | *10.11.2026* Identifikation offener Fragestellungen und Überprüfung, welche Annahmen über die Zielgruppe durch tatsächliche Erkenntnisse gestützt werden. |
-| **API** | |
-| Define the API purpose | *07.12.2026:* Auseinandersetzung mit der Unterscheidung zwischen der Integration externer Stellenanzeigen und der Bereitstellung einer eigenen REST API. |
-| Integrate API behavior | *07.12.2026:* Abstimmung der API mit dem bestehenden Datenmodell und der Geschäftslogik. Sicherstellung einheitlicher JSON-Antworten, HTTP-Statuscodes und Fehlerbehandlungen. |
-| Verify API readiness | xxx.2026 Überprüfung der implementierten API-Endpunkte anhand erfolgreicher und fehlerhafter Anfragen. Sicherstellung der Funktionsfähigkeit in der finalen Version der Anwendung. |
+| **User Experience** | |
+| Maintain the central user journey | *29.10.2026:* Mitwirkung an der Analyse der Zielgruppe und ihrer Probleme bei der Pflichtpraktikumssuche. [4bea526](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/4bea526) |
+| | *02.11.2026:* Überarbeitung und Ergänzung der identifizierten Nutzerprobleme als Grundlage für die Gestaltung des Nutzerablaufs. [aeb4607](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/aeb4607), [fb68ccf](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/fb68ccf) |
+| | *19.11.2026:* Gemeinsame Abstimmung des zentralen Nutzerablaufs von der Praktikumssuche über die Detailansicht bis zur externen Bewerbung. |
+| | *30.11.2026:* Erweiterung des zentralen Nutzerablaufs durch die Implementierung der Praktikumsdetailseite. [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) |
+| | *07.12.2026:* Dokumentation der Designentscheidung zum öffentlichen Zugriff auf die Praktikumsübersicht und die Praktikumsdetailseiten ohne vorherige Anmeldung. [3cb72ac](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/3cb72ac) |
+| | *09.12.2026:* Erweiterung des Nutzerablaufs um die Möglichkeit, lokale und externe Praktikumsanzeigen als Favoriten zu speichern und erneut aufzurufen. [7c1ca64](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/7c1ca64) |
+| Integrate navigation and page structure | *24.11.2026:* Abstimmung der Navigationsstruktur und der unterschiedlichen Navigationsmöglichkeiten für Studierende, Unternehmen und nicht angemeldete Nutzer*innen. |
+| Integrate forms and feedback | *27.11.2026:* Abstimmung einer einheitlichen Darstellung von Formularen, Fehlermeldungen und Rückmeldungen unter Verwendung von Bootstrap. |
+| | *30.11.2026:* Implementierung einer verständlichen 404-Fehlerseite für nicht vorhandene Praktikumsanzeigen. [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) |
+| | *09.12.2026:* Integration der Formulare zum Speichern und Entfernen von Favoriten sowie visuelle Kennzeichnung gespeicherter Anzeigen durch Herz-Symbole. [7c1ca64](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/7c1ca64) |
+| Maintain UI terminology | *19.11.2026:* Abstimmung der einheitlichen Verwendung des Produktnamens „Praktify“ sowie zentraler Begriffe wie „Praktika“, „Favoriten“, „Meine Anzeigen“ und „Unternehmensprofil“. |
+| **Design + Code Coherence** | |
+| Enforce software-design boundaries | *20.11.2026:* Abstimmung der grundlegenden Projektstruktur und der Trennung zwischen Flask-Routen, Geschäftslogik, Datenmodellen, Formularen und Templates. |
+| | *30.11.2026:* Implementierung der Praktikumsdetailseite innerhalb der bestehenden Flask-Anwendungsstruktur unter Verwendung von Flask-Routing, Datenbankabfragen und Jinja2-Templates. [bc12452](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/bc12452) |
+| | *07.12.2026:* Gemeinsame Besprechung der Einhaltung der technischen Kursvorgaben hinsichtlich der verwendeten Technologien und der bestehenden Softwarearchitektur.|
+| Integrate cross-cutting code conventions | *24.11.2026:* Abstimmung einheitlicher Benennungskonventionen für Funktionen, Variablen und Flask-Routen sowie der Wiederverwendung bestehender Komponenten. |
+| Monitor code integration | *19.11.2026:* Gemeinsame Abstimmung der Vorgehensweise zur Versionsverwaltung mit Git und GitHub, insbesondere zur Erstellung separater Feature-Branches, zur Nutzung von Pull Requests und zum Zusammenführen der Änderungen in den Main-Branch, um Merge-Konflikte zu vermeiden und eine konsistente Codebasis sicherzustellen. |*27.11.2026 :* Gemeinsame Abstimmung des Implementierungsfortschritts und der Abhängigkeiten zwischen den einzelnen Features der Teammitglieder. |
+| | *09.12.2026:* Abschließende gemeinsame Überprüfung der Integration der einzelnen Features. |
 ---
 
 ## Design Decisions that I led

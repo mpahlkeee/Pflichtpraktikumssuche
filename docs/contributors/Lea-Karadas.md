@@ -79,6 +79,7 @@ Die Suchfunktion wurde so umgesetzt, dass sie mit den bereits vorhandenen Filter
 | --- | --- | --- |
 | Registrierung von Studierenden | [Commit 3b49796](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/3b49796) | Projekt-Tutorials und Flask-Dokumentation |
 | Registrierung von Unternehmen | [Commit 3b49796](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/3b49796) | Projekt-Tutorials und Flask-Dokumentation |
+| Validierung der Registrierungsdaten und Passworteingaben | [Commit 3b49796](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/3b49796) | HWR-Projekt-Tutorial: Flask und Formulare |
 | Login und Authentifizierung | [Commit 3b49796](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/3b49796) | Projekt-Tutorials und Flask-Dokumentation |
 | Sichere Passwortspeicherung | [Commit 3b49796](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/3b49796) | Projekt-Tutorials |
 | Sessionverwaltung | [Commit 3b49796](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/3b49796) | Projekt-Tutorials und Flask-Dokumentation |
@@ -91,6 +92,7 @@ Die Suchfunktion wurde so umgesetzt, dass sie mit den bereits vorhandenen Filter
 | Serverseitige Verarbeitung der Suchanfragen mit Flask und SQLAlchemy | [Commit 664f815](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/664f815) | HWR-Projekt-Tutorial, Flask- und SQLAlchemy-Dokumentation |
 | Erweiterung der Suche auf lokale und externe Praktikumsangebote von Arbeitnow | [Commit 664f815](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/664f815) | Bestehende Projektstruktur, Arbeitnow-Daten |
 | Kombination der Suchfunktion mit den vorhandenen Filtern sowie Anzeige einer Meldung bei keinen Treffern | [Commit 664f815](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/664f815) | Bestehende Projektstruktur |
+| Erstellung und Gestaltung der Menüleiste mit Verlinkungen zu den wichtigsten Seiten | [Commit 6e3b113](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/6e3b113) | HWR-Projekt-Tutorial: HTML + CSS und User Interface |
 ---
 
 # Portfolio B – Lea Karadas

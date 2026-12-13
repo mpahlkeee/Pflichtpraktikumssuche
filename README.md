@@ -149,7 +149,7 @@ Die Initialisierung der Datenbank erfolgt über die Anwendung, eine separate Ins
 Änderungen an den Daten werden lokal gespeichert.
 
 
-## 7. Funktionen der Anwendung testen
+## 8. Funktionen der Anwendung testen
 
 Die Anwendung unterscheidet zwischen zwei Benutzerrollen:
 
@@ -160,7 +160,7 @@ Um die verschiedenen Funktionen der Anwendung zu testen,
 empfehlen wir, jeweils ein Benutzerkonto pro Rolle anzulegen.
 
 
-## 8. Rollen und Zugriffsberechtigungen testen
+## 9. Rollen und Zugriffsberechtigungen testen
 
 Die Anwendung verfügt über rollenbasierte Zugriffsberechtigungen.
 Folgende Szenarien können getestet werden:
@@ -187,7 +187,7 @@ Folgende Szenarien können getestet werden:
 | Fremde Praktikumsanzeigen löschen | Nein | Nein | Nein |
 
 
-## 14. Eigene REST-API
+## 10. Eigene REST-API
 
 Die REST-API ermöglicht den strukturierten Abruf von
 Anwendungsdaten im JSON-Format.
@@ -195,13 +195,13 @@ Anwendungsdaten im JSON-Format.
 Sie ist unabhängig von der grafischen Benutzeroberfläche
 nutzbar und erfordert keine Anmeldung.
 
-### 14.1 Basis-URL
+### 10.1 Basis-URL
 
 ```text
 http://127.0.0.1:5000/api
 ```
 
-### 14.2 Verfügbare Endpunkte
+### 10.2 Verfügbare Endpunkte
 
 | HTTP-Methode | Endpunkt | Beschreibung |
 | --- | --- | --- |

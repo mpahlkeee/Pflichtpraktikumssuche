@@ -195,18 +195,12 @@ Anwendungsdaten im JSON-Format.
 Sie ist unabhängig von der grafischen Benutzeroberfläche
 nutzbar und erfordert keine Anmeldung.
 
-### 10.1 Basis-URL
-
-```text
-http://127.0.0.1:5000/api
-```
-
-### 10.2 Verfügbare Endpunkte
+## Verfügbare Endpunkte
 
 | HTTP-Methode | Endpunkt | Beschreibung |
 | --- | --- | --- |
-| GET | `/api/kategorien/` | Alle Tätigkeitsbereiche abrufen |
-| GET | `/api/praktika/` | Alle verfügbaren Praktikumsanzeigen abrufen |
+| GET | `http://127.0.0.1:5000/api/kategorien/` | Alle Tätigkeitsbereiche abrufen |
+| GET | `http://127.0.0.1:5000/api/praktika/` | Alle verfügbaren Praktikumsanzeigen abrufen |
 
 Die REST-API ist auf lesende Zugriffe ausgerichtet.
 Das Erstellen, Bearbeiten und Löschen von

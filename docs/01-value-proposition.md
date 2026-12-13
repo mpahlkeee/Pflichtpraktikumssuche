@@ -70,6 +70,16 @@ Im Mittelpunkt steht die fachliche Ausrichtung auf betriebswirtschaftliche Täti
 
 Unternehmen aus allen Regionen Deutschlands können ihre Praktikumsstellen eigenständig veröffentlichen und verwalten. Auf diese Weise erhalten sie die Möglichkeit, ihre Angebote einer klar definierten Zielgruppe zu präsentieren und gezielt potenzielle Praktikanten anzusprechen.
 
+### Berücksichtigung allgemeiner Praktikumsangebote
+
+Neben ausdrücklich ausgeschriebenen Pflichtpraktika berücksichtigt Praktify auch allgemeine Praktikumsangebote aus betriebswirtschaftlichen Tätigkeitsbereichen.
+
+Da Unternehmen nicht immer angeben, ob ein Praktikum als Pflichtpraktikum absolviert werden kann, werden entsprechende Angebote nicht grundsätzlich ausgeschlossen.
+
+Die Eignung als Pflichtpraktikum muss gegebenenfalls beim Unternehmen und bei der jeweiligen Hochschule geklärt werden.
+
+Werkstudentenstellen und reguläre Stellenangebote werden bei der Verarbeitung externer Anzeigen nach Möglichkeit ausgeschlossen.
+
 ### Solution for the Demand Side
 
 Praktify unterstützt BWL-Studierende und Studierende verwandter wirtschaftswissenschaftlicher Studiengänge dabei, geeignete Pflichtpraktika in ganz Deutschland zu finden.

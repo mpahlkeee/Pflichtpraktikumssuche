@@ -34,7 +34,11 @@ PRAKTIKUM = re.compile(
     r"\b(?:(?:pflicht)?praktik(?:um|a|ant\w*)|intern(?:ship)?s?)\b",
     re.I,
 )
-
+# Werkstudentenstellen erkennen
+WERKSTUDENT = re.compile(
+    r"\b(?:werkstudent\w*|working[\s-]+student\w*|studentische[\s-]+hilfskraft)\b",
+    re.I,
+)
 
 # Deutsche und englische Bezeichnungen für Pflichtpraktika
 PFLICHT_BEGRIFFE = [
@@ -305,8 +309,14 @@ def praktikum_pruefen(angebot, text=None):
     titel = angebot.get("title") or ""
     tags = angebot.get("tags") or []
     stellenarten = angebot.get("job_types") or []
+
+    # Werkstudentenstellen ausschließen
+    if WERKSTUDENT.search(titel):
+        return "keine_praktika"
+
     merkmale = " ".join([titel] + tags + stellenarten)
     pflicht_im_titel = bool(PFLICHTPRAKTIKUM.search(titel))
+
     if not PRAKTIKUM.search(merkmale) and not pflicht_im_titel:
         return "keine_praktika"
 

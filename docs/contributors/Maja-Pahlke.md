@@ -134,6 +134,10 @@ Die Navigation richtet sich nach der jeweiligen Benutzerrolle.
 | Ergänzung des fehlenden Arbeitnow-Importmoduls | `b6623a1` | [Arbeitnow-API-Dokumentation](https://documenter.getpostman.com/view/18545278/UVJbJdKh) |
 | Implementierung der Startseite | `6fa9b9b` | [HWR – Full Stack Web Development](https://hwrberlin.github.io/fswd/)|
 | Implementierung der Navigationsrouten | `6c26c7a` | [HWR – Full Stack Web Development](https://hwrberlin.github.io/fswd/)|
+| Erweiterung der Arbeitnow-Importfilter zur Berücksichtigung allgemeiner Praktika | `8c35aff` |
+| Anpassung der Standortprüfung zur Berücksichtigung von Remote-Praktika mit deutschem Standort | `8c35aff` |
+| Ergänzung einer Prüfung zum Ausschluss von Werkstudentenstellen | `8337292` |
+| Überprüfung der angepassten Importlogik | `8c35aff`, `8337292` | 
 
 ---
 

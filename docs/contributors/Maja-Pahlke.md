@@ -48,7 +48,7 @@ Die Flask-Anwendung bildet die Grundlage für die Verarbeitung von Benutzeranfra
 
 ### Filterfunktionen
 
-Studierende können die verfügbaren Pflichtpraktikumsanzeigen nach verschiedenen Kriterien filtern. Dadurch wird die Suche nach passenden Praktikumsstellen erleichtert.
+Studierende können die verfügbaren Praktikumsanzeigen nach verschiedenen Kriterien filtern. Neben ausdrücklich ausgeschriebenen Pflichtpraktika werden auch allgemeine Praktikumsangebote berücksichtigt, sofern sie den Anforderungen unserer Plattform entsprechen. Dadurch wird die Suche nach passenden Praktikumsstellen erleichtert.
 
 Das Feature umfasst die Implementierung der Backend-Logik, die Anpassung der Benutzeroberfläche sowie die Verarbeitung der Filteroptionen über GET-Parameter.
 
@@ -80,6 +80,12 @@ Bei der Umsetzung wurde berücksichtigt, dass die API auch Stellenangebote zurü
 Zusätzlich wurde die Zuordnung externer Stellenangebote zu den zentral definierten Tätigkeitsbereichen untersucht, um eine einheitliche Darstellung der Praktikumsanzeigen zu ermöglichen.
 
 Vor der Implementierung wurden verschiedene kostenfreie APIs untersucht. Dabei zeigte sich, dass einige Schnittstellen keine oder nur wenige geeignete Praktikumsanzeigen lieferten. Um den Entwicklungsaufwand überschaubar zu halten, entschieden wir uns für die Anbindung einer einzelnen API. Bei der anschließenden Überprüfung der Arbeitnow-Ergebnisse stellte sich heraus, dass die ursprüngliche Beschränkung auf Berlin zu wenige passende Angebote lieferte. Deshalb wurde der Suchbereich auf Deutschland erweitert.
+
+Bei weiteren Tests stellte sich heraus, dass die ursprüngliche Beschränkung auf ausdrücklich erkannte Pflichtpraktika ebenfalls zu wenige Ergebnisse lieferte. Deshalb wurde die Importlogik angepasst, sodass auch allgemeine Praktika berücksichtigt werden, sofern sie den festgelegten betriebswirtschaftlichen Tätigkeitsbereichen entsprechen.
+
+Zusätzlich wurde die Standortprüfung angepasst, um auch Remote-Praktika mit einem erkennbaren deutschen Standort berücksichtigen zu können.
+
+Bei der Überprüfung der importierten Anzeigen wurden außerdem Werkstudentenstellen festgestellt, die fälschlicherweise als Praktika erkannt wurden. Deshalb wurde eine zusätzliche Prüfung des Stellentitels eingeführt, um solche Angebote auszuschließen.
 
 #### Step-by-Step Walkthrough
 
@@ -153,7 +159,7 @@ Im Bereich API bin ich dafür verantwortlich, dass die API-Anbindung einen nachv
 |---|---|
 | Define the API purpose | **19.11.:** Entscheidung zur Einbindung externer Stellenangebote und zur Verwendung vorgegebener Tätigkeitsbereiche. <br> **06.–07.12.:** Konkretisierung der externen Datenanbindung über die Arbeitnow-API zur Ergänzung der von Unternehmen erstellten Praktikumsanzeigen (`137b616`). |
 | Integrate API behavior | **06.–07.12.:** Implementierung der Arbeitnow-API-Anbindung und Integration der externen Stellenangebote in die bestehende Praktikumssuche (`137b616`). |
-| Verify API readiness | **06.–07.12.:** Test verschiedener externer APIs. Einige Schnittstellen lieferten keine oder zu wenige geeignete Praktikumsanzeigen. Bei der Überprüfung der Arbeitnow-API zeigte sich außerdem, dass die Beschränkung auf Berlin zu wenige Ergebnisse lieferte. Daraufhin wurde der Suchbereich auf Deutschland erweitert. Zusätzlich wurde ein fehlendes Importmodul ergänzt (`b6623a1`). |
+| Verify API readiness | **06.–07.12.:** Test verschiedener externer APIs. Einige Schnittstellen lieferten keine oder zu wenige geeignete Praktikumsanzeigen. Bei der Überprüfung der Arbeitnow-API zeigte sich außerdem, dass die Beschränkung auf Berlin zu wenige Ergebnisse lieferte. Daraufhin wurde der Suchbereich auf Deutschland erweitert. Zusätzlich wurde ein fehlendes Importmodul ergänzt (`b6623a1`). <br><br> **13.12.:** Erneute Überprüfung der Importfilter. Bei 4.515 verarbeiteten Anzeigen wurden zunächst nur zwei geeignete Praktikumsstellen gefunden. Daraufhin wurde die Beschränkung auf ausdrücklich erkannte Pflichtpraktika aufgehoben. Ein erneuter Import ergab 28 geeignete Anzeigen. Bei der anschließenden Überprüfung wurden fälschlicherweise übernommene Werkstudentenstellen festgestellt und eine zusätzliche Prüfung des Stellentitels ergänzt. Der abschließende Import verarbeitete 4.513 Anzeigen, von denen 25 die festgelegten Kriterien erfüllten. |
 ---
 
 ## Design Decisions that I led
@@ -178,3 +184,5 @@ Im Bereich API bin ich dafür verantwortlich, dass die API-Anbindung einen nachv
 | 06 | ChatGPT | Unterstützung bei der Untersuchung externer APIs | API-Anbindung, docs/design-decisions/dd-09.md | Diskussion der Unterschiede zwischen externen Stellenanzeigen-APIs und der Kriterien für ihre Auswahl. Prompt sinngemäß: „Welche Unterschiede bestehen zwischen verschiedenen Jobsuche-APIs und worauf sollte bei ihrer Auswahl geachtet werden?“ |
 | 07 | ChatGPT | Verständnis von Flask-Projektstrukturen | app.py, models.py, db.py | Erklärung der Aufgaben verschiedener Python-Dateien und der Zusammenarbeit zwischen Flask-Anwendung, Datenmodellen und Datenbank. Prompt sinngemäß: „Welche Aufgaben übernimmt models.py und wie funktioniert die Datenbankanbindung in Flask?“ |
 | 08 | ChatGPT | Verständnis von Benutzerrollen und Zugriffsbeschränkungen | app.py, Navigation | Erklärung der Unterscheidung zwischen Studierenden, Unternehmen und nicht angemeldeten Besuchern sowie der rollenabhängigen Zugriffskontrolle. Prompt sinngemäß: „Wie funktioniert die rollenabhängige Navigation in Flask und wie wird der Zugriff auf bestimmte Funktionen eingeschränkt?“ |
+| 09 | ChatGPT | Allgemeine Fehlersuche bei API-Importen | `imports/arbeitnow.py` | Erklärung möglicher Fehlerursachen und systematischer Testverfahren. Prompt sinngemäß: „Welche allgemeinen Ursachen kann es haben, wenn ein API-Import Daten abruft, aber keine passenden Ergebnisse findet? Erkläre mir, wie ich den Fehler eigenständig untersuchen kann.“ |
+| 10 | ChatGPT | Verständnis von Datenformaten | API-Anbindung | Erklärung verschiedener Datenformate. Prompt sinngemäß: „Was ist JSON und wie wird es in Webanwendungen verwendet?“ |

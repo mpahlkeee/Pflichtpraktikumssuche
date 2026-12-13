@@ -166,7 +166,7 @@ DEUTSCHE_STAEDTE = {
     "osnabrück", "paderborn", "potsdam", "regensburg",
     "rostock", "saarbrücken", "schwerin", "stuttgart",
     "trier", "ulm", "wiesbaden", "wolfsburg", "wuppertal",
-    "würzburg",
+    "würzburg","gräfelfing",
 }
 
 
@@ -346,9 +346,22 @@ def praktikum_pruefen(angebot, text=None):
 
 
 def deutscher_standort(angebot):
-    # Ein Remote-Treffer mit einer Stadt im Feed kann vollständig ortsunabhängig sein.
-    if angebot.get("remote") is not False:
+    teile = [" ".join(teil.split()) for teil in (angebot.get("location") or "").split(",")]
+    stadt = teile[0]
+    schluessel = standort_schluessel(stadt)
+
+    if schluessel in KEINE_STADT or not ORTSNAME.fullmatch(stadt):
         return None
+
+    if len(teile) == 1 and schluessel in DEUTSCHE_STAEDTE:
+        return standort_anzeige(stadt)
+
+    if len(teile) == 2 and standort_schluessel(teile[1]) in LAENDERKENNUNG:
+        # Mehrfachstandorte und reine Arbeitsmodellangaben sind keine Stadt.
+        if not re.search(r"\b(?:oder|or|und|and|remote|office|homeoffice|hybrid)\b", stadt, re.I):
+            return standort_anzeige(stadt)
+
+    return None
 
     teile = [" ".join(teil.split()) for teil in (angebot.get("location") or "").split(",")]
     stadt = teile[0]
@@ -451,7 +464,7 @@ def filterdaten_lesen(text, pflichtstatus):
 def angebot_aufbereiten(angebot):
     text = beschreibung_als_text(angebot.get("description") or "")
     pflichtstatus = praktikum_pruefen(angebot, text)
-    if pflichtstatus not in {"pflichtpraktika", "pflichtpraktikum_moeglich"}:
+    if pflichtstatus == "keine_praktika":
         return None
     standort = deutscher_standort(angebot)
     if not standort:

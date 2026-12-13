@@ -23,6 +23,4 @@ venv/
 /database.db-journal
 /database.db-wal
 /database.db-shm
-
-# Gemeinsame Datenbank
-!/database.db
+2

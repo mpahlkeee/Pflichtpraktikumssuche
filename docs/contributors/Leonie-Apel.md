@@ -180,6 +180,7 @@ Dabei unterstütze ich die Integration der einzelnen Vertical Features in eine g
 | | *13.12.2026:* Abschließende Überprüfung, ob alle relevanten Features und Dokumentationsänderungen in den Main-Branch integriert wurden. |
 | Verify readme instructions | *07.12.2026:* Ausarbeitung einer einheitlichen und ausführlichen Installations- und Startanleitung für das gesamte Projekt, damit externe Personen die Anwendung selbstständig einrichten und ausführen können. [f67ee71](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/f67ee71), [README](https://github.com/mpahlkeee/Pflichtpraktikumssuche/blob/main/README.md) |
 | | *09.12.2026:* Aktualisierung der README entsprechend dem erweiterten Anwendungsumfang und der aktuellen Ausrichtung von Praktify. [e808160](https://github.com/mpahlkeee/Pflichtpraktikumssuche/commit/e808160), [README](https://github.com/mpahlkeee/Pflichtpraktikumssuche/blob/main/README.md)  |
+| | *12.12.2026:* Ausprobieren der README in einer neuen Entwicklungsumgebung. | 
 
 ---
 

@@ -110,13 +110,11 @@ Zusätzlich wurde mithilfe von OpenAPI Core eine automatisierte Validierung der 
 
 1. Die Flask-Anwendung lokal mit `flask run` starten.
 2. Überprüfen, ob die Anwendung auf Port 5000 ausgeführt wird.
-3. Den Browser öffnen.
-4. Über `http://127.0.0.1:5000/api/kategorien/` alle vordefinierten Tätigkeitsbereiche abrufen.
-5. Die zurückgegebenen Tätigkeitsbereiche im JSON-Format einsehen.
-6. Über `http://127.0.0.1:5000/api/praktika/` alle verfügbaren Praktikumsanzeigen abrufen.
-7. Die internen und externen Praktikumsanzeigen im JSON-Format einsehen.
-8. Die zurückgegebenen Datenstrukturen mit der OpenAPI-Spezifikation in `openapi.yaml` vergleichen.
-9. Die erfolgreiche Verarbeitung der HTTP-Anfragen anhand des HTTP-Statuscodes `200 OK` überprüfen.
+3. Über `http://127.0.0.1:5000/api/kategorien/` im Browser alle vordefinierten Tätigkeitsbereiche abrufen.
+4. Die zurückgegebenen Tätigkeitsbereiche im JSON-Format einsehen.
+5. Über `http://127.0.0.1:5000/api/praktika/` alle verfügbaren Praktikumsanzeigen abrufen.
+6. Die internen und externen Praktikumsanzeigen im JSON-Format einsehen.
+7. Die erfolgreiche Verarbeitung der HTTP-Anfragen anhand des HTTP-Statuscodes `200 OK` überprüfen.
 
 Die REST-API ermöglicht ausschließlich lesende Zugriffe. Das Erstellen, Bearbeiten und Löschen von Praktikumsanzeigen erfolgt weiterhin über die bestehende Benutzeroberfläche. Für eine tatsächliche Nutzung durch externe Anwendungen müsste Praktify auf einem öffentlich erreichbaren Server bereitgestellt werden.
 
